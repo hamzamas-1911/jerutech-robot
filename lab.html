@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مختبر Jerutech · لقاء 7</title>
+<title>مختبر Jerutech</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
@@ -75,6 +75,15 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .box .v{font-family:var(--mono);font-weight:700;font-size:19px;padding:8px 8px 4px;word-break:break-all}
 .box .t{font-size:12px;color:var(--muted);padding-bottom:6px;direction:rtl}
 .box.chg{background:#FFF1D6}
+.box.lst{max-width:100%}
+.cells{display:flex;flex-wrap:wrap;padding:8px 10px 4px;direction:ltr}
+.lc{border:2px solid var(--c);min-width:52px;text-align:center;margin:0 -2px 6px 0;background:#fff;transition:background .25s}
+.lc .lv{font-family:var(--mono);font-weight:700;font-size:18px;padding:6px 9px;white-space:nowrap}
+.lc .li{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--c);padding:1px 0}
+.lc.chg{background:#FFE2A8}
+.lc.emp .lv{font-family:Tajawal,sans-serif;color:var(--muted);font-weight:700}
+.dr{display:flex;gap:8px;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;padding:5px 10px;border-bottom:1px solid var(--line)}
+.dr.chg{background:#FFE2A8}.dr .da{color:var(--muted)}
 .room{border:3px dashed var(--orange);background:#FFF9EE;border-radius:14px;padding:22px 10px 10px;position:relative;margin-top:16px}
 .room .lab{position:absolute;top:-14px;right:12px;background:var(--orange);color:var(--ink);font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px}
 .room .ret{position:absolute;top:-14px;left:12px;background:var(--dark);color:#fff;font-weight:800;font-size:14px;padding:2px 10px;border-radius:8px;direction:rtl}
@@ -113,7 +122,7 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .bar-i{height:14px;border-radius:99px;background:var(--orange);transform-origin:right;transition:transform .5s}
 /* explain */
 .xp .ed pre,.xp .ed textarea,.xp .ed .gut{font-size:26px;line-height:1.6}
-.xp .box .v{font-size:26px}.xp .box .n{font-size:18px}.xp .note{font-size:22px}.xp .out{font-size:24px}
+.xp .box .v{font-size:26px}.xp .box .n{font-size:18px}.xp .lc .lv{font-size:26px;padding:8px 14px}.xp .lc .li{font-size:16px}.xp .dr{font-size:24px}.xp .note{font-size:22px}.xp .out{font-size:24px}
 .xlist button{display:block;width:100%;text-align:right;border:0;background:transparent;padding:8px 10px;border-radius:10px;font-weight:700;min-height:40px}
 .xlist button.on{background:#FFF4E0}
 .xlist .g{font-size:13px;color:var(--muted);font-weight:800;margin:10px 4px 4px}
@@ -130,19 +139,19 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 const SUPABASE_URL = "https://jswqfjlmrfkvhqrpheox.supabase.co";
 const SUPABASE_KEY = "sb_publishable_42AAgZsi3aM3avJsuh4bKg_PmuDwbYY";
 const TABLE = "rb_docs";
-const PRE = "lab7/";
+const ROOT = "lab7/"; // namespace name kept from meeting 7, so its data and the roster stay
 const PYO = "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/";
 const MENTOR_KEY = "MjQ2OA==";
 const TEAM_COLORS = ["#1F8A87","#F0A030","#7A4FB0","#2F6FB3","#E5534B","#1E7A44","#B03A6E","#5E6E6C","#8A5208","#0E4B4A"];
 const TYPE_C = { int:"#1F8A87", float:"#7A4FB0", str:"#B06A0A", bool:"#B03A6E", list:"#2F6FB3", dict:"#1E7A44", func:"#4A5C5A", none:"#8A9997", other:"#4A5C5A" };
 const TYPE_T = { int:"عدد صحيح", float:"عدد عشري", str:"نص", bool:"صح/غلط", list:"قائمة", dict:"قاموس", func:"دالة", none:"ولا إشي", other:"" };
 
-/* ---------------- content: tasks and explain snippets (session 7) ---------------- */
-const SECTIONS = [
+/* ---------------- content: meeting 7 (for + functions) ---------------- */
+const SECTIONS_7 = [
   { id: "for", title: "تطبيق for", sub: "فردي · والجار بيساعد", race: false },
   { id: "race", title: "سباق الدوال", sub: "فرق · نقاطك بتروح لفريقك", race: true }
 ];
-const TASKS = [
+const TASKS_7 = [
   /* ---- for (individual) ---- */
   { id: "f1", sec: "for", kind: "predict", lvl: "base", title: "العدّاد",
     prompt: "شو رح يطبع الكود؟ اكتبوا توقّعكم، وبعدين شغّلوا. (كل رقم بسطر، أو بينهم مسافة.)",
@@ -220,7 +229,7 @@ const LVL = { base: { t: "أساس", c: "#4A5C5A", bg: "#EEF3F3" }, bronze: { t:
   silver: { t: "فضي", c: "#4E5B61", bg: "#E8ECEE" }, gold: { t: "ذهبي", c: "#7A5A00", bg: "#FBF0C8" } };
 const KIND = { predict: "توقّع وشغّل", choice: "توقّع واختار", parsons: "رتّب الأسطر", edit: "عدّل", fill: "كمّل الناقص", fix: "صلّح الخطأ", write: "اكتب وافحص" };
 
-const EXPLAIN = [
+const EXPLAIN_7 = [
   { g: "مراجعة", items: [
     { t: "أ · المتغير علبة", c: "x = 10\nx = x + 1\nprint(x)" },
     { t: "ب · النوع مهم", c: "print(\"ha\" * 3)\nprint(2 * 3)" },
@@ -247,7 +256,592 @@ const EXPLAIN = [
     { t: "5 · print بدل return", c: "def double(x):\n    print(x * 2)\n\ny = double(3)\nprint(y)" },
     { t: "6 · if جوّا دالة", c: "def fan(temp):\n    if temp >= 28:\n        return \"Fan on\"\n    else:\n        return \"Fan off\"\n\nprint(fan(30))\nprint(fan(20))" } ] }
 ];
+const MEETINGS = {};
+MEETINGS[7] = { n: 7, date: "2026-12-06", title: "for والدوال", sections: SECTIONS_7, tasks: TASKS_7, explain: EXPLAIN_7 };
 
+/* ---------------- content: meeting 8 (lists), generated by m8.py ---------------- */
+MEETINGS[8] = {
+ "n": 8,
+ "date": "2026-12-13",
+ "title": "القوائم",
+ "sections": [
+  {
+   "id": "list",
+   "title": "تطبيق القوائم",
+   "sub": "فردي · والجار بيساعد",
+   "race": false
+  },
+  {
+   "id": "loop",
+   "title": "تطبيق for على قائمة",
+   "sub": "فردي · والجار بيساعد",
+   "race": false
+  },
+  {
+   "id": "race",
+   "title": "سباق القوائم",
+   "sub": "فرق · نقاطك بتروح لفريقك",
+   "race": true
+  }
+ ],
+ "tasks": [
+  {
+   "id": "l1",
+   "sec": "list",
+   "kind": "predict",
+   "lvl": "base",
+   "title": "أي خانة؟",
+   "prompt": "شو رح يطبع الكود؟ اكتبوا توقّعكم، وبعدين شغّلوا.",
+   "code": "fruits = [\"apple\", \"banana\", \"cherry\"]\nprint(fruits[1])",
+   "expect": "banana",
+   "hints": [
+    "الترقيم بيبلّش من 0.",
+    "`fruits[0]` هي apple. شو بعدها؟"
+   ]
+  },
+  {
+   "id": "l2",
+   "sec": "list",
+   "kind": "choice",
+   "lvl": "base",
+   "title": "كم خانة؟",
+   "prompt": "شو رح يطبع الكود؟ اختاروا، وبعدين شغّلوا.",
+   "code": "nums = [4, 8, 15]\nnums.append(16)\nprint(len(nums))",
+   "choices": [
+    "3",
+    "4",
+    "16",
+    "[4, 8, 15, 16]"
+   ],
+   "answer": 1,
+   "hints": [
+    "`append` بتزيد خانة وحدة بالآخر.",
+    "`len` بتعدّ الخانات، مش بتجمعهم."
+   ]
+  },
+  {
+   "id": "l3",
+   "sec": "list",
+   "kind": "fix",
+   "lvl": "base",
+   "title": "خانة مش موجودة",
+   "prompt": "الكود بيعطي خطأ. بدنا يطبع آخر يوم بالقائمة (`Tue`). صلّحوا الرقم.",
+   "code": "days = [\"Sun\", \"Mon\", \"Tue\"]\nprint(days[3])",
+   "expectOut": "Tue",
+   "hints": [
+    "3 خانات، أرقامها: 0، 1، 2.",
+    "آخر خانة رقمها = عدد الخانات − 1."
+   ]
+  },
+  {
+   "id": "l4",
+   "sec": "list",
+   "kind": "edit",
+   "lvl": "bronze",
+   "title": "صلّحوا العلامات",
+   "prompt": "العلامة الثانية لازم تكون 90 مش 95، وفي طالب جديد علامته 65. زيدوا سطرين قبل `print`، بحيث يطبع: `[80, 90, 70, 65]`",
+   "code": "scores = [80, 95, 70]\n\nprint(scores)",
+   "expectOut": "[80, 90, 70, 65]",
+   "hints": [
+    "العلامة الثانية بالخانة رقم 1: `scores[1] = ...`",
+    "`scores.append(...)` بتزيد خانة بالآخر."
+   ]
+  },
+  {
+   "id": "l5",
+   "sec": "list",
+   "kind": "fill",
+   "lvl": "silver",
+   "title": "آخر اسم",
+   "prompt": "بدنا آخر اسم بالقائمة، بدون ما نعدّ بإيدنا. عبّوا الفراغ ___. (لازم يضل يشتغل حتى لو زدنا أسماء.)",
+   "code": "names = [\"Sara\", \"Omar\", \"Lina\", \"Adam\"]\nprint(names[len(names) - ___])",
+   "expectOut": "Adam",
+   "hints": [
+    "`len(names)` هي 4. شو رقم آخر خانة؟",
+    "آخر خانة = `len(names) - 1`."
+   ]
+  },
+  {
+   "id": "l6",
+   "sec": "list",
+   "kind": "write",
+   "lvl": "gold",
+   "title": "بدّلوا",
+   "prompt": "بدّلوا أول لون وآخر لون، بدون ما تكتبوا القائمة من جديد. لازم يطبع: `['pink', 'green', 'blue', 'red']`",
+   "code": "colors = [\"red\", \"green\", \"blue\", \"pink\"]\n# swap the first and the last here\n\nprint(colors)",
+   "expectOut": "['pink', 'green', 'blue', 'red']",
+   "hints": [
+    "إذا كتبتوا `colors[0] = colors[3]` أول، red بتضيع! احفظوها بعلبة قبل.",
+    "`first = colors[0]`، بعدين `colors[0] = colors[3]`، بعدين `colors[3] = first`."
+   ]
+  },
+  {
+   "id": "p1",
+   "sec": "loop",
+   "kind": "predict",
+   "lvl": "base",
+   "title": "سلام للكل",
+   "prompt": "شو رح يطبع الكود؟ اكتبوا توقّعكم، وبعدين شغّلوا.",
+   "code": "for name in [\"Sara\", \"Omar\", \"Lina\"]:\n    print(\"Hi\", name)",
+   "expect": "Hi Sara\nHi Omar\nHi Lina",
+   "hints": [
+    "`name` بتاخذ كل اسم بدوره.",
+    "3 أسماء = 3 لفّات = 3 أسطر."
+   ]
+  },
+  {
+   "id": "p2",
+   "sec": "loop",
+   "kind": "parsons",
+   "lvl": "base",
+   "title": "مجموع المشتريات",
+   "prompt": "رتّبوا الأسطر بالأسهم ▲▼ بحيث الكود يطبع مجموع الأسعار (الجواب 25).",
+   "lines": [
+    "prices = [12, 5, 8]",
+    "total = 0",
+    "for p in prices:",
+    "    total = total + p",
+    "print(total)"
+   ],
+   "start": [
+    3,
+    0,
+    4,
+    2,
+    1
+   ],
+   "expectOut": "25",
+   "hints": [
+    "القائمة والعلبة `total` قبل التكرار.",
+    "`print(total)` بالآخر، برّا التكرار (بدون مسافات)."
+   ]
+  },
+  {
+   "id": "p3",
+   "sec": "loop",
+   "kind": "choice",
+   "lvl": "base",
+   "title": "وين راح المجموع؟",
+   "prompt": "شو رح يطبع الكود؟ اختاروا، وبعدين شغّلوا.",
+   "code": "nums = [3, 4, 5]\nfor n in nums:\n    total = 0\n    total = total + n\nprint(total)",
+   "choices": [
+    "12",
+    "5",
+    "0",
+    "Error"
+   ],
+   "answer": 1,
+   "hints": [
+    "`total = 0` جوّا التكرار. يعني شو بيصير كل لفّة؟",
+    "كل لفّة `total` بترجع 0، وبعدين بتزيد n. شو آخر n؟"
+   ]
+  },
+  {
+   "id": "p4",
+   "sec": "loop",
+   "kind": "fill",
+   "lvl": "bronze",
+   "title": "مين 16 وفوق؟",
+   "prompt": "بدنا قائمة جديدة فيها بس الأعمار 16 وفوق. عبّوا الفراغين ___. لازم يطبع `[17, 20]`.",
+   "code": "ages = [12, 17, 15, 20, 9]\nadults = []\nfor a in ages:\n    if a >= ___:\n        adults.append(___)\nprint(adults)",
+   "expectOut": "[17, 20]",
+   "hints": [
+    "الحد هو 16.",
+    "شو بنزيد على `adults`؟ العمر نفسه: `a`."
+   ]
+  },
+  {
+   "id": "p5",
+   "sec": "loop",
+   "kind": "edit",
+   "lvl": "silver",
+   "title": "ترقيم من 1",
+   "prompt": "الكود بيطبع `0 Sara`. بدنا الترقيم يبلّش من 1: `1 Sara`، `2 Omar`، `3 Lina`. عدّلوا سطر واحد.",
+   "code": "names = [\"Sara\", \"Omar\", \"Lina\"]\nfor i in range(len(names)):\n    print(i, names[i])",
+   "expectOut": "1 Sara\n2 Omar\n3 Lina",
+   "hints": [
+    "`i` هو رقم الخانة، وبيبلّش من 0.",
+    "اطبعوا `i + 1`، بس الخانة بتضل `names[i]`."
+   ]
+  },
+  {
+   "id": "p6",
+   "sec": "loop",
+   "kind": "write",
+   "lvl": "gold",
+   "title": "أعلى علامة",
+   "prompt": "لاقوا أعلى علامة بالقائمة، بدون `max`. خزّنوها بعلبة `best`.",
+   "code": "scores = [80, 95, 70, 60, 88]\n# find the highest score here, without max()\n\nprint(best)",
+   "expectOut": "95",
+   "ban": [
+    {
+     "re": "\\bmax\\s*\\(",
+     "msg": "بهاي المهمة ممنوع `max()`. لاقوها بـ `for` و`if`."
+    }
+   ],
+   "hints": [
+    "بلّشوا: `best = scores[0]`. يعني أول علامة هي الأعلى لهلأ.",
+    "`for s in scores:` إذا `s` أكبر من `best`، خلّوا `best = s`."
+   ]
+  },
+  {
+   "id": "r1",
+   "sec": "race",
+   "kind": "choice",
+   "lvl": "base",
+   "pts": 5,
+   "title": "كم عنصر؟",
+   "prompt": "شو رح يطبع هاد الكود؟",
+   "code": "def size(items):\n    return len(items)\n\nprint(size([7, 3, 9, 1]))",
+   "choices": [
+    "4",
+    "20",
+    "9",
+    "1"
+   ],
+   "answer": 0,
+   "hints": [
+    "`items` هي القائمة اللي بعتناها.",
+    "`len` بتعدّ، مش بتجمع."
+   ]
+  },
+  {
+   "id": "r2",
+   "sec": "race",
+   "kind": "edit",
+   "lvl": "base",
+   "pts": 5,
+   "title": "نادوا عالدالة",
+   "prompt": "الدالة جاهزة. زيدوا سطر واحد بالآخر بيطبع مجموع القائمة `[3, 7, 10]` (الجواب 20).",
+   "code": "def total(nums):\n    t = 0\n    for n in nums:\n        t = t + n\n    return t\n\n",
+   "expectOut": "20",
+   "hints": [
+    "بدنا `print` حوالين النداء: `print(total(...))`.",
+    "القائمة كلها قيمة وحدة: `total([3, 7, 10])`."
+   ]
+  },
+  {
+   "id": "r3",
+   "sec": "race",
+   "kind": "fix",
+   "lvl": "base",
+   "pts": 10,
+   "title": "رجّعت بدري",
+   "prompt": "الدالة لازم ترجّع 20، بس بترجّع 3. صلّحوا سطر واحد.",
+   "code": "def total(nums):\n    t = 0\n    for n in nums:\n        t = t + n\n        return t\n\nprint(total([3, 7, 10]))",
+   "expectOut": "20",
+   "hints": [
+    "امشوا خطوة خطوة بـ «شو صار؟»: متى `return` اشتغلت؟",
+    "`return` جوّا التكرار بتطلع من الدالة بأول لفّة. خلّوها برّا التكرار (4 مسافات بس)."
+   ]
+  },
+  {
+   "id": "r4",
+   "sec": "race",
+   "kind": "choice",
+   "lvl": "base",
+   "pts": 10,
+   "title": "الكلمات القصيرة",
+   "prompt": "شو رح يطبع هاد الكود؟",
+   "code": "def only_short(words):\n    out = []\n    for w in words:\n        if len(w) <= 3:\n            out.append(w)\n    return out\n\nprint(only_short([\"cat\", \"horse\", \"dog\", \"bird\"]))",
+   "choices": [
+    "['cat', 'dog']",
+    "['horse', 'bird']",
+    "['cat', 'dog', 'bird']",
+    "2"
+   ],
+   "answer": 0,
+   "hints": [
+    "`len(w)` بتعدّ حروف الكلمة.",
+    "bird فيها 4 حروف."
+   ]
+  },
+  {
+   "id": "r5",
+   "sec": "race",
+   "kind": "fill",
+   "lvl": "base",
+   "pts": 15,
+   "title": "كم فوق الحد؟",
+   "prompt": "`count_above(nums, x)` بترجّع كم عدد بالقائمة أكبر من `x`. عبّوا الفراغين ___.",
+   "code": "def count_above(nums, x):\n    count = 0\n    for n in nums:\n        if n > ___:\n            count = ___\n    return count\n\nprint(count_above([80, 95, 70, 60, 88], 75))",
+   "tests": [
+    {
+     "call": "count_above([80, 95, 70, 60, 88], 75)",
+     "exp": "3"
+    },
+    {
+     "call": "count_above([1, 2, 3], 5)",
+     "exp": "0"
+    },
+    {
+     "call": "count_above([10, 20, 30], 10)",
+     "exp": "2",
+     "hidden": true
+    },
+    {
+     "call": "count_above([5, 6], 0)",
+     "exp": "2",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    "بنقارن كل `n` مع الحد `x`.",
+    "كل مرة بنزيد واحد: `count + 1`."
+   ]
+  },
+  {
+   "id": "r6",
+   "sec": "race",
+   "kind": "write",
+   "lvl": "base",
+   "pts": 15,
+   "title": "المعدّل",
+   "prompt": "اكتبوا `average(nums)` بترجّع معدّل القائمة: المجموع ÷ عدد العناصر. بدون `sum`.",
+   "code": "def average(nums):\n    total = 0\n    # your for loop here\n    return 0\n\nprint(average([80, 95, 70, 60, 88]))",
+   "tests": [
+    {
+     "call": "average([80, 95, 70, 60, 88])",
+     "exp": "78.6"
+    },
+    {
+     "call": "average([10, 20])",
+     "exp": "15.0"
+    },
+    {
+     "call": "average([7])",
+     "exp": "7.0",
+     "hidden": true
+    },
+    {
+     "call": "average([1, 2, 3, 4])",
+     "exp": "2.5",
+     "hidden": true
+    }
+   ],
+   "ban": [
+    {
+     "re": "\\bsum\\s*\\(",
+     "msg": "بهاي المهمة ممنوع `sum()`. اجمعوا بـ `for`."
+    }
+   ],
+   "hints": [
+    "اجمعوا بـ `for` زي «مجموع المشتريات».",
+    "بالآخر: `return total / len(nums)`"
+   ]
+  },
+  {
+   "id": "r7",
+   "sec": "race",
+   "kind": "write",
+   "lvl": "silver",
+   "pts": 20,
+   "title": "فوق الحد",
+   "prompt": "اكتبوا `only_above(nums, x)` بترجّع قائمة جديدة فيها بس الأعداد الأكبر من `x`.",
+   "code": "def only_above(nums, x):\n    result = []\n    # your for loop here\n    return result\n\nprint(only_above([80, 95, 70, 60, 88], 75))",
+   "tests": [
+    {
+     "call": "only_above([80, 95, 70, 60, 88], 75)",
+     "exp": "[80, 95, 88]"
+    },
+    {
+     "call": "only_above([1, 2, 3], 5)",
+     "exp": "[]"
+    },
+    {
+     "call": "only_above([5, 10, 15], 9)",
+     "exp": "[10, 15]",
+     "hidden": true
+    },
+    {
+     "call": "only_above([3, 3], 3)",
+     "exp": "[]",
+     "hidden": true
+    }
+   ],
+   "hints": [
+    "زي `count_above`، بس بدل ما تعدّوا، زيدوا على `result`.",
+    "`result.append(n)`"
+   ]
+  },
+  {
+   "id": "r8",
+   "sec": "race",
+   "kind": "write",
+   "lvl": "gold",
+   "pts": 25,
+   "title": "الأعلى",
+   "prompt": "اكتبوا `max_of(nums)` بترجّع أكبر عدد بالقائمة، بدون `max`. انتبهوا للأعداد السالبة.",
+   "code": "def max_of(nums):\n    best = 0\n    # your for loop here\n    return best\n\nprint(max_of([3, 9, 2]))",
+   "tests": [
+    {
+     "call": "max_of([3, 9, 2])",
+     "exp": "9"
+    },
+    {
+     "call": "max_of([7])",
+     "exp": "7"
+    },
+    {
+     "call": "max_of([-5, -2, -9])",
+     "exp": "-2"
+    },
+    {
+     "call": "max_of([0, -1])",
+     "exp": "0",
+     "hidden": true
+    }
+   ],
+   "ban": [
+    {
+     "re": "\\bmax\\s*\\(",
+     "msg": "بهاي المهمة ممنوع `max()`. لاقوه بـ `for` و`if`."
+    }
+   ],
+   "hints": [
+    "جرّبوا `max_of([-5, -2, -9])`. ليش بترجّع 0؟",
+    "بلّشوا `best = nums[0]` بدل 0."
+   ]
+  }
+ ],
+ "explain": [
+  {
+   "g": "كاهوت",
+   "items": [
+    {
+     "t": "1 · سؤال 1",
+     "c": "for i in range(1, 4):\n    print(i)"
+    },
+    {
+     "t": "2 · سؤال 2",
+     "c": "for i in range(3):\n    print(\"★\" * i)"
+    },
+    {
+     "t": "3 · سؤال 3",
+     "c": "def hello():\n    print(\"Hi\")"
+    },
+    {
+     "t": "4 · سؤال 4",
+     "c": "def double(x):\n    return x * 2\n\nprint(double(5))"
+    },
+    {
+     "t": "5 · سؤال 5",
+     "c": "total = 0\nfor i in range(2, 6):\n    total = total + i\nprint(total)"
+    },
+    {
+     "t": "6 · سؤال 6",
+     "c": "def greet(name, age):\n    print(name, \"is\", age)\n\ngreet(15, \"Lina\")"
+    },
+    {
+     "t": "7 · سؤال 7",
+     "c": "def add(a, b):\n    print(a + b)\n\nr = add(2, 3)\nprint(r)"
+    },
+    {
+     "t": "8 · سؤال 8",
+     "c": "def total_price(price, qty):\n    return price * qty\n\nprint(total_price(4))"
+    },
+    {
+     "t": "9 · سؤال 9",
+     "c": "for i in range(3):\n    total = 0\n    total = total + i\nprint(total)"
+    },
+    {
+     "t": "10 · سؤال 10",
+     "c": "def level(score):\n    if score >= 60:\n        return \"Good\"\n    elif score >= 85:\n        return \"Excellent\"\n    return \"Keep going\"\n\nprint(level(90))"
+    }
+   ]
+  },
+  {
+   "g": "القوائم",
+   "items": [
+    {
+     "t": "0 · 5 علب لـ 5 علامات",
+     "c": "score1 = 80\nscore2 = 95\nscore3 = 70\nscore4 = 60\nscore5 = 88\naverage = (score1 + score2 + score3 + score4 + score5) / 5\nprint(average)"
+    },
+    {
+     "t": "1 · قائمة وخانات",
+     "c": "scores = [80, 95, 70, 60, 88]\nprint(scores[0])\nprint(scores[4])"
+    },
+    {
+     "t": "2 · len وآخر خانة",
+     "c": "scores = [80, 95, 70, 60, 88]\nprint(len(scores))\nprint(scores[len(scores) - 1])"
+    },
+    {
+     "t": "3 · خانة مش موجودة",
+     "c": "scores = [80, 95, 70, 60, 88]\nprint(scores[5])"
+    },
+    {
+     "t": "4 · غيّروا خانة",
+     "c": "scores = [80, 95, 70, 60, 88]\nscores[1] = 100\nprint(scores)"
+    },
+    {
+     "t": "5 · زيدوا خانة",
+     "c": "scores = [80, 95, 70, 60, 88]\nscores.append(75)\nprint(scores)\nprint(len(scores))"
+    },
+    {
+     "t": "6 · قائمة نصوص",
+     "c": "names = [\"Sara\", \"Omar\", \"Lina\"]\nprint(names[1])\nprint(len(names))"
+    }
+   ]
+  },
+  {
+   "g": "for على قائمة",
+   "items": [
+    {
+     "t": "1 · على العناصر",
+     "c": "scores = [80, 95, 70, 60, 88]\nfor s in scores:\n    print(s)"
+    },
+    {
+     "t": "2 · بالعدّاد",
+     "c": "scores = [80, 95, 70, 60, 88]\nfor i in range(len(scores)):\n    print(i, scores[i])"
+    },
+    {
+     "t": "3 · المجموع والمعدّل",
+     "c": "scores = [80, 95, 70, 60, 88]\ntotal = 0\nfor s in scores:\n    total = total + s\nprint(total)\nprint(total / len(scores))"
+    },
+    {
+     "t": "4 · العدّ",
+     "c": "scores = [80, 95, 70, 60, 88]\ncount = 0\nfor s in scores:\n    if s > 75:\n        count = count + 1\nprint(count)"
+    },
+    {
+     "t": "5 · الفلتر",
+     "c": "scores = [80, 95, 70, 60, 88]\nhigh = []\nfor s in scores:\n    if s > 75:\n        high.append(s)\nprint(high)"
+    },
+    {
+     "t": "6 · وين الغلط؟",
+     "c": "scores = [80, 95, 70, 60, 88]\nfor s in scores:\n    total = 0\n    total = total + s\nprint(total)"
+    }
+   ]
+  },
+  {
+   "g": "الختام",
+   "items": [
+    {
+     "t": "1 · بايثون عندها جاهز",
+     "c": "scores = [80, 95, 70, 60, 88]\nprint(sum(scores))\nprint(len(scores))\nprint(max(scores))\nprint(sum(scores) / len(scores))"
+    }
+   ]
+  }
+ ]
+};
+
+
+/* ---------------- meetings: one lab, the content and data of each meeting kept apart ---------------- */
+let CUR = null, TASKS = [], SECTIONS = [], EXPLAIN = [], storeReady = false;
+const FORCE_M = parseInt(new URLSearchParams(location.search).get("m")) || 0;
+function todayJ(){ try{ return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date()); }catch(e){ return new Date().toISOString().slice(0, 10); } }
+function meetingKeys(){ return Object.keys(MEETINGS).map(Number).sort((a, b) => a - b); }
+function pickMeeting(){
+  if(FORCE_M && MEETINGS[FORCE_M]) return MEETINGS[FORCE_M];
+  const o = storeReady ? Store.get(ROOT + "current") : null, t = todayJ();
+  if(o && o.day === t && MEETINGS[o.m]) return MEETINGS[o.m];
+  const keys = meetingKeys(); let m = MEETINGS[keys[0]];
+  for(const k of keys) if(MEETINGS[k].date <= t) m = MEETINGS[k];
+  return m;
+}
+function setMeeting(m){ CUR = m; TASKS = m.tasks; SECTIONS = m.sections; EXPLAIN = m.explain; document.title = "مختبر Jerutech · لقاء " + m.n; }
+function P(x){ return (CUR.n === 7 ? ROOT : ROOT + "m" + CUR.n + "/") + x; }
+function raceSec(){ return SECTIONS.find(x => x.race) || { id: "race", title: "السباق" }; }
+setMeeting(pickMeeting());
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -260,7 +854,7 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 function ptsW(n){ return n + " " + (n > 10 || n < 3 ? "نقطة" : "نقاط"); }
 function toast(t, ms){ const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), ms || 3200); }
 
-/* ---------------- store: Supabase docs under lab7/, or this device only ---------------- */
+/* ---------------- store: Supabase docs under ROOT, or this device only ---------------- */
 let netState = "init";
 const Store = {
   mode: "init", sb: null, cache: new Map(), listeners: [], chains: {}, busy: {},
@@ -277,7 +871,7 @@ const Store = {
     setNet();
   },
   async load(first){
-    const { data, error } = await this.sb.from(TABLE).select("path,data").like("path", PRE + "%");
+    const { data, error } = await this.sb.from(TABLE).select("path,data").like("path", ROOT + "%");
     if(error){ netState = "slow"; setNet(); if(first) throw error; return; }
     const seen = new Set();
     for(const r of data || []){ seen.add(r.path); const old = this.cache.get(r.path);
@@ -287,8 +881,8 @@ const Store = {
   live(){
     const t = setTimeout(() => { if(netState !== "live"){ netState = "slow"; setNet(); } }, 10000);
     this.sb.channel("lab7").on("postgres_changes", { event: "*", schema: "public", table: TABLE }, pl => {
-      if(pl.eventType === "DELETE"){ const p = pl.old && pl.old.path; if(p && p.startsWith(PRE)){ this.cache.delete(p); this.emit(p); } }
-      else if(pl.new && pl.new.path && pl.new.path.startsWith(PRE)){ this.cache.set(pl.new.path, pl.new.data); this.emit(pl.new.path); }
+      if(pl.eventType === "DELETE"){ const p = pl.old && pl.old.path; if(p && p.startsWith(ROOT)){ this.cache.delete(p); this.emit(p); } }
+      else if(pl.new && pl.new.path && pl.new.path.startsWith(ROOT)){ this.cache.set(pl.new.path, pl.new.data); this.emit(pl.new.path); }
     }).subscribe(st => { if(st === "SUBSCRIBED"){ clearTimeout(t); netState = "live"; setNet(); } else if(st === "CHANNEL_ERROR" || st === "TIMED_OUT"){ netState = "slow"; setNet(); } });
     setInterval(() => this.load(false).catch(() => {}), 5000);
   },
@@ -323,7 +917,7 @@ function setNet(){
 }
 
 /* ---------------- python engine (Pyodide) ---------------- */
-const ENGINE_PY = "import sys, io, json, traceback, time\n\nclass _Too(BaseException):\n    pass\n\n_MAXSTEPS = 3000\n_MAXLINES = 200000\n_MAXSEC = 3.0\n\ndef _typ(v):\n    if v is None: return 'none'\n    if isinstance(v, bool): return 'bool'\n    if isinstance(v, int): return 'int'\n    if isinstance(v, float): return 'float'\n    if isinstance(v, str): return 'str'\n    if isinstance(v, list): return 'list'\n    if isinstance(v, dict): return 'dict'\n    if callable(v): return 'func'\n    return 'other'\n\ndef _fmt(v):\n    t = _typ(v)\n    if t == 'func':\n        return getattr(v, '__name__', 'f') + '()'\n    try:\n        r = repr(v)\n    except Exception:\n        r = '?'\n    if len(r) > 60:\n        r = r[:57] + '...'\n    return r\n\ndef _frames(frame):\n    chain = []\n    f = frame\n    while f is not None:\n        if f.f_code.co_filename == '<lab>':\n            chain.append(f)\n        f = f.f_back\n    chain.reverse()\n    out = []\n    for fr in chain:\n        nm = fr.f_code.co_name\n        if nm == '<module>':\n            items = [(k, v) for k, v in fr.f_globals.items() if not k.startswith('_')]\n            out.append({'name': '', 'vars': [[k, _fmt(v), _typ(v)] for k, v in items]})\n        elif not nm.startswith('<'):\n            out.append({'name': nm, 'vars': [[k, _fmt(v), _typ(v)] for k, v in fr.f_locals.items()]})\n    return out\n\ndef _tbline(e):\n    if isinstance(e, SyntaxError):\n        return e.lineno or 0\n    ln = 0\n    for fs in traceback.extract_tb(e.__traceback__):\n        if fs.filename == '<lab>':\n            ln = fs.lineno\n    return ln\n\ndef _err(e):\n    return {'type': type(e).__name__, 'msg': str(e), 'line': _tbline(e)}\n\ndef lab_trace(src):\n    steps = []\n    buf = io.StringIO()\n    g = {'__name__': '__main__'}\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'steps': [], 'out': '', 'err': _err(e)})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        nm = frame.f_code.co_name\n        if nm.startswith('<') and nm != '<module>':\n            return None\n        if ev in ('call', 'line', 'return'):\n            if len(steps) >= _MAXSTEPS:\n                raise _Too()\n            st = {'line': frame.f_lineno, 'ev': ev, 'fn': nm, 'frames': _frames(frame), 'out': buf.getvalue()}\n            if ev == 'return' and nm != '<module>':\n                st['ret'] = _fmt(arg)\n                st['rtyp'] = _typ(arg)\n            steps.append(st)\n        return tr\n\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': steps[-1]['line'] if steps else 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'steps': steps, 'out': buf.getvalue(), 'err': err})\n\ndef lab_test(src, tests_json):\n    tests = json.loads(tests_json)\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    t0 = time.monotonic()\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'err': _err(e), 'res': []})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n\n    res = []\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n        for t in tests:\n            if res and res[-1]['got'] == 'Timeout':\n                res.append({'ok': False, 'got': 'Timeout'})\n                continue\n            sys.settrace(tr)\n            try:\n                got = eval(compile(t['call'], '<lab>', 'eval'), g)\n                exp = eval(t['exp'], {})\n                res.append({'ok': bool(got == exp), 'got': _fmt(got)})\n            except _Too:\n                res.append({'ok': False, 'got': 'Timeout'})\n            except BaseException as e:\n                res.append({'ok': False, 'got': type(e).__name__})\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'err': err, 'res': res})\n";
+const ENGINE_PY = "import sys, io, json, traceback, time\n\nclass _Too(BaseException):\n    pass\n\n_MAXSTEPS = 3000\n_MAXLINES = 200000\n_MAXSEC = 3.0\n\ndef _typ(v):\n    if v is None: return 'none'\n    if isinstance(v, bool): return 'bool'\n    if isinstance(v, int): return 'int'\n    if isinstance(v, float): return 'float'\n    if isinstance(v, str): return 'str'\n    if isinstance(v, list): return 'list'\n    if isinstance(v, dict): return 'dict'\n    if callable(v): return 'func'\n    return 'other'\n\ndef _fmt(v):\n    t = _typ(v)\n    if t == 'func':\n        return getattr(v, '__name__', 'f') + '()'\n    try:\n        r = repr(v)\n    except Exception:\n        r = '?'\n    if len(r) > 60:\n        r = r[:57] + '...'\n    return r\n\ndef _var(k, v):\n    t = _typ(v)\n    r = [k, _fmt(v), t]\n    if t == 'list':\n        r.append([[_fmt(x), _typ(x)] for x in v[:40]])\n        r.append(len(v))\n    elif t == 'dict':\n        r.append([[_fmt(a), _fmt(b), _typ(b)] for a, b in list(v.items())[:30]])\n        r.append(len(v))\n    return r\n\ndef _frames(frame):\n    chain = []\n    f = frame\n    while f is not None:\n        if f.f_code.co_filename == '<lab>':\n            chain.append(f)\n        f = f.f_back\n    chain.reverse()\n    out = []\n    for fr in chain:\n        nm = fr.f_code.co_name\n        if nm == '<module>':\n            items = [(k, v) for k, v in fr.f_globals.items() if not k.startswith('_')]\n            out.append({'name': '', 'vars': [_var(k, v) for k, v in items]})\n        elif not nm.startswith('<'):\n            out.append({'name': nm, 'vars': [_var(k, v) for k, v in fr.f_locals.items()]})\n    return out\n\ndef _tbline(e):\n    if isinstance(e, SyntaxError):\n        return e.lineno or 0\n    ln = 0\n    for fs in traceback.extract_tb(e.__traceback__):\n        if fs.filename == '<lab>':\n            ln = fs.lineno\n    return ln\n\ndef _err(e):\n    return {'type': type(e).__name__, 'msg': str(e), 'line': _tbline(e)}\n\ndef lab_trace(src):\n    steps = []\n    buf = io.StringIO()\n    g = {'__name__': '__main__'}\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'steps': [], 'out': '', 'err': _err(e)})\n\n    cnt = [0]\n    cut = [False]\n    t0 = time.monotonic()\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        nm = frame.f_code.co_name\n        if nm.startswith('<') and nm != '<module>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        if ev in ('call', 'line', 'return'):\n            if len(steps) >= _MAXSTEPS:\n                cut[0] = True\n                return tr\n            st = {'line': frame.f_lineno, 'ev': ev, 'fn': nm, 'frames': _frames(frame), 'out': buf.getvalue()}\n            if ev == 'return' and nm != '<module>':\n                st['ret'] = _fmt(arg)\n                st['rtyp'] = _typ(arg)\n            steps.append(st)\n        return tr\n\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': steps[-1]['line'] if steps else 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    res = {'steps': steps, 'out': buf.getvalue(), 'err': err}\n    if cut[0]:\n        items = [(k, v) for k, v in g.items() if not k.startswith('_')]\n        res['cut'] = {'n': cnt[0], 'frames': [{'name': '', 'vars': [_var(k, v) for k, v in items]}]}\n    return json.dumps(res)\n\ndef lab_test(src, tests_json):\n    tests = json.loads(tests_json)\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    t0 = time.monotonic()\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'err': _err(e), 'res': []})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n\n    res = []\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n        for t in tests:\n            if res and res[-1]['got'] == 'Timeout':\n                res.append({'ok': False, 'got': 'Timeout'})\n                continue\n            sys.settrace(tr)\n            try:\n                got = eval(compile(t['call'], '<lab>', 'eval'), g)\n                exp = eval(t['exp'], {})\n                res.append({'ok': bool(got == exp), 'got': _fmt(got)})\n            except _Too:\n                res.append({'ok': False, 'got': 'Timeout'})\n            except BaseException as e:\n                res.append({'ok': False, 'got': type(e).__name__})\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'err': err, 'res': res})\n";
 const WORKER_SRC = [
   'let py = null, err = null;',
   'const ready = (async () => {',
@@ -403,9 +997,14 @@ function explainErr(e){
     else if((mm = m.match(/^(\w+)\(\) takes (\d+) positional argument[s]? but (\d+) (were|was) given$/))) a = "بعتّوا " + mm[3] + " قيم، والدالة <code>" + esc(mm[1]) + "</code> بتستنى " + mm[2] + ".";
     else if(/can only concatenate str|unsupported operand type/.test(m)) a = "ما بنقدر نجمع نص مع عدد. لازم الاثنين نفس النوع.";
     else if(/NoneType/.test(m)) a = "في قيمة <code>None</code>. يمكن الدالة بتطبع بدل ما ترجّع (return)؟";
+    else if(/indices must be integers/.test(m)) a = "رقم الخانة لازم يكون عدد صحيح، زي <code>scores[2]</code>.";
+    else if(/'list' object is not callable/.test(m)) a = "للخانة منستعمل أقواس مربعة: <code>scores[0]</code> مش <code>scores(0)</code>.";
+    else if(/can only concatenate list/.test(m)) a = "ما بنقدر نجمع قائمة مع عدد. لزيادة خانة استعملوا <code>append</code>.";
     else a = "في قيمة من نوع مش مناسب للعملية.";
   }
-  else if(e.type === "IndexError") a = "الخانة مش موجودة. الترقيم بيبلّش من 0.";
+  else if(e.type === "IndexError") a = "الخانة مش موجودة. الترقيم بيبلّش من 0، وآخر خانة رقمها (عدد الخانات − 1).";
+  else if(e.type === "AttributeError"){ const mm = m.match(/'(\w+)' object has no attribute '(\w+)'/);
+    a = mm && mm[1] === "list" ? "القائمة ما عندها <code>" + esc(mm[2]) + "</code>." + (/^(add|push|insert_end)$/.test(mm[2]) ? " لزيادة خانة بالآخر استعملوا <code>append</code>." : "") : "الاسم بعد النقطة مش موجود لهاد النوع."; }
   else if(e.type === "ZeroDivisionError") a = "ما في قسمة على صفر.";
   else if(e.type === "EOFError" || e.type === "OSError") a = "<code>input()</code> ما بتشتغل بهاد المختبر لسا. حطّوا القيمة بالكود مباشرة.";
   else a = "صار خطأ. اقرأوا السطر الأحمر منيح.";
@@ -414,7 +1013,7 @@ function explainErr(e){
 
 /* ---------------- syntax highlight + editor ---------------- */
 const KW = new Set(["def","return","if","elif","else","for","in","while","and","or","not","True","False","None","import","from","break","continue","pass"]);
-const BI = new Set(["print","range","len","int","str","float","input","sum","max","min","list"]);
+const BI = new Set(["print","range","len","int","str","float","input","sum","max","min","list","append","dict"]);
 function hl(src){
   return src.replace(/(#[^\n]*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|([&<>])/g, (m, c, s, n, w, x) => {
     if(c) return '<span class="tk-c">' + esc(c) + "</span>";
@@ -491,8 +1090,18 @@ function buildDisplay(res){
     D.push(d);
   }
   if(res.err){ const last = D[D.length - 1]; D.push({ line: res.err.line, kind: "err", frames: last.frames, out: res.out, err: res.err, note: "" }); }
+  else if(res.cut){ D.push({ line: 0, frames: res.cut.frames, out: res.out, note: "الكود طويل: اشتغل " + res.cut.n + " خطوة، والعرض بيفرجي أول " + S.length + " بس. هاد الآخر." }); }
   else { const last = D[D.length - 1]; last.note = (last.note ? last.note + " " : "") + "خلص البرنامج."; }
   return D;
+}
+function khana(n){ return n === 1 ? "خانة وحدة" : n === 2 ? "خانتين" : n >= 3 && n <= 10 ? n + " خانات" : n + " خانة"; }
+function listDiff(a, b){
+  if(a[2] !== "list" || b[2] !== "list" || !a[3] || !b[3]) return "";
+  const A = a[3], B = b[3], k = esc(b[0]);
+  if(b[4] === a[4] + 1 && A.every((x, i) => B[i] && B[i][0] === x[0])){ const i = b[4] - 1; return "انضافت خانة جديدة بالآخر: <code>" + k + "[" + i + "] = " + esc(B[i] ? B[i][0] : "…") + "</code>. صار فيها " + khana(b[4]) + "."; }
+  if(b[4] === a[4]){ const d = []; B.forEach((x, i) => { if(A[i] && A[i][0] !== x[0]) d.push(i); });
+    if(d.length === 1) return "الخانة <code>" + k + "[" + d[0] + "]</code> صارت <code>" + esc(B[d[0]][0]) + "</code>."; }
+  return "";
 }
 function varsOf(fr){ const o = {}; (fr.vars || []).forEach(v => o[v[0]] = v); return o; }
 function noteFor(a, b){
@@ -502,11 +1111,28 @@ function noteFor(a, b){
   if(b.ret){ parts.push(b.ret.v === "None" ? "الدالة <code>" + esc(b.ret.fn) + "</code> خلصت، وما رجّعت إشي (<code>None</code>)." : "الدالة <code>" + esc(b.ret.fn) + "</code> رجّعت <code>" + esc(b.ret.v) + "</code>."); return parts.join(" "); }
   const fa = a.frames[b.frames.length - 1] || { vars: [] }, fb = b.frames[b.frames.length - 1] || { vars: [] };
   const va = varsOf(fa), vb = varsOf(fb);
-  for(const k in vb){ if(!va[k]){ parts.push(vb[k][2] === "func" ? "عرّفنا دالة اسمها <code>" + esc(k) + "</code>. لسا ما اشتغلت." : "علبة جديدة: <code>" + esc(k + " = " + vb[k][1]) + "</code>."); }
-    else if(va[k][1] !== vb[k][1]) parts.push("<code>" + esc(k) + "</code> صارت <code>" + esc(vb[k][1]) + "</code>."); }
+  for(const k in vb){ if(!va[k]){ const t = vb[k][2];
+      parts.push(t === "func" ? "عرّفنا دالة اسمها <code>" + esc(k) + "</code>. لسا ما اشتغلت."
+        : t === "list" && vb[k][3] ? (vb[k][4] ? "قائمة جديدة: <code>" + esc(k) + "</code> فيها " + khana(vb[k][4]) + "، وأول خانة رقمها 0." : "قائمة فاضية جديدة: <code>" + esc(k) + " = []</code>.")
+        : "علبة جديدة: <code>" + esc(k + " = " + vb[k][1]) + "</code>."); }
+    else if(va[k][1] !== vb[k][1]) parts.push(listDiff(va[k], vb[k]) || "<code>" + esc(k) + "</code> صارت <code>" + esc(vb[k][1]) + "</code>."); }
   if(b.out.length > a.out.length) parts.push("انطبع: <code>" + esc(b.out.slice(a.out.length).replace(/\n$/, "") || " ") + "</code>");
   if(!parts.length) parts.push("سطر " + b.line + ".");
   return parts.join(" ");
+}
+function listBox(v, old, c, isNew){
+  const items = v[3], n = v[4], oi = old && old[3] ? old[3] : [];
+  let cells = items.map((it, i) => { const ch = !isNew && old && (i >= oi.length || oi[i][0] !== it[0]);
+    return '<div class="lc' + (ch ? " chg" : "") + '"><div class="lv">' + esc(it[0]) + '</div><div class="li">' + i + "</div></div>"; }).join("");
+  if(!items.length) cells = '<div class="lc emp"><div class="lv">فاضية</div><div class="li">&nbsp;</div></div>';
+  if(n > items.length) cells += '<div class="lc"><div class="lv">…</div><div class="li">+' + (n - items.length) + "</div></div>";
+  return '<div class="box lst' + (isNew ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div class="cells">' + cells + '</div><div class="t">قائمة · ' + (n ? khana(n) : "فاضية") + "</div></div>";
+}
+function dictBox(v, old, c, isNew){
+  const oi = {}; (old && old[3] ? old[3] : []).forEach(r => oi[r[0]] = r[1]);
+  const rows = v[3].map(r => { const ch = !isNew && old && oi[r[0]] !== r[1];
+    return '<div class="dr' + (ch ? " chg" : "") + '"><span>' + esc(r[0]) + '</span><span class="da">→</span><span>' + esc(r[1]) + "</span></div>"; }).join("") || '<div class="dr"><span class="da">فاضي</span></div>';
+  return '<div class="box lst' + (isNew ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div style="padding:6px 0">' + rows + '</div><div class="t">قاموس · ' + v[4] + " مفاتيح</div></div>";
 }
 class Viz {
   constructor(host, editor, opt){ this.host = host; this.ed = editor; this.o = opt || {}; this.D = []; this.k = 0; this.render(); }
@@ -535,6 +1161,8 @@ class Viz {
   framesHtml(d, p){
     const fr = d.frames || []; if(!fr.length) return "";
     const box = (v, old) => { const c = TYPE_C[v[2]] || "#4A5C5A"; const ch = old && old[1] !== v[1] || (p && !old);
+      if(v[2] === "list" && v[3]) return listBox(v, old, c, p && !old);
+      if(v[2] === "dict" && v[3]) return dictBox(v, old, c, p && !old);
       return '<div class="box' + (ch ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div class="v">' + esc(v[2] === "func" ? "def" : v[1]) + '</div><div class="t">' + TYPE_T[v[2]] + "</div></div>"; };
     const pf = p ? p.frames || [] : [];
     const one = (f, i) => { const old = pf[i] && pf[i].name === f.name ? varsOf(pf[i]) : {};
@@ -548,37 +1176,40 @@ class Viz {
 
 /* ---------------- shared state ---------------- */
 let roster = null, control = null, teams = null, me = null, myDoc = null, msg = null;
-let view = "", curTask = null, taskUI = null, mentorOk = false, mentorSel = null, explainSel = null;
+let view = "", curTask = null, taskUI = null, mentorOk = false, mentorSel = null, explainSel = null, explainM = null;
 function sessionId(){ return control && control.sessionId || "s0"; }
 function students(){ return (roster && roster.students) || []; }
-function stDoc(id){ return Store.get(PRE + "st/" + id); }
+function stDoc(id){ return Store.get(P("st/" + id)); }
 function teamOf(id){ return teams && teams.sessionId === sessionId() && teams.map ? teams.map[id] : undefined; }
 function teamCount(){ return Math.max(2, Math.min(10, parseInt(control && control.teamCount) || 6)); }
 function taskState(doc, tid){ return (doc && doc.sessionId === sessionId() && doc.tasks && doc.tasks[tid]) || null; }
-function racePts(doc){ let s = 0; if(!doc || doc.sessionId !== sessionId()) return 0; for(const t of TASKS) if(t.sec === "race"){ const ts = doc.tasks && doc.tasks[t.id]; if(ts && ts.s === "done") s += ts.pts || 0; } return s; }
+function racePts(doc){ let s = 0; if(!doc || doc.sessionId !== sessionId()) return 0; const rs = raceSec().id; for(const t of TASKS) if(t.sec === rs){ const ts = doc.tasks && doc.tasks[t.id]; if(ts && ts.s === "done") s += ts.pts || 0; } return s; }
 function teamTable(){
   const n = teamCount(), rows = Array.from({ length: n }, (_, i) => ({ i, members: [], pts: 0, done: 0 }));
   for(const s of students()){ const t = teamOf(s.id); if(t == null || !rows[t]) continue; const d = stDoc(s.id);
     rows[t].members.push(s); rows[t].pts += racePts(d);
-    TASKS.forEach(x => { if(x.sec === "race"){ const ts = taskState(d, x.id); if(ts && ts.s === "done") rows[t].done++; } }); }
+    TASKS.forEach(x => { if(x.sec === raceSec().id){ const ts = taskState(d, x.id); if(ts && ts.s === "done") rows[t].done++; } }); }
   rows.forEach(r => r.avg = r.members.length ? r.pts / r.members.length : 0);
   return rows.filter(r => r.members.length);
 }
+function closedAll(){ const o = {}; SECTIONS.forEach(x => o[x.id] = false); return o; }
 function sectionOpen(id){ return !!(control && control.open && control.open[id]); }
 
 /* ---------------- boot ---------------- */
 async function boot(){
   Store.onChange = p => onData(p);
   await Store.init().catch(() => {});
+  storeReady = true; setMeeting(pickMeeting());
   if(Store.mode === "supa" && netState === "init"){ netState = "slow"; }
   readAll(); route(); window.addEventListener("hashchange", route);
   if(location.hash !== "#screen" && location.hash !== "#mentor") setTimeout(() => Py.load().catch(() => {}), 300);
 }
-function readAll(){ roster = Store.get(PRE + "roster"); control = Store.get(PRE + "control"); teams = Store.get(PRE + "teams"); }
+function readAll(){ roster = Store.get(ROOT + "roster"); control = Store.get(P("control")); teams = Store.get(P("teams")); }
 let rT = null, lastRoster = "", mentorBuilt = false;
 function onData(p){
+  if(p === ROOT + "current"){ const m = pickMeeting(); if(m !== CUR){ saveT && clearTimeout(saveT); setMeeting(m); readAll(); curTask = null; taskUI = null; mentorBuilt = false; explainSel = null; explainM = null; msg = null; render(); return; } }
   readAll();
-  if(me && p === PRE + "msg/" + me.id){ const m = Store.get(p); if(m && m.at && (!msg || m.at !== msg.at)){ msg = m; toast("رسالة من المرشد: " + m.text, 7000); if(taskUI) taskUI.showMsg(); } }
+  if(me && p === P("msg/" + me.id)){ const m = Store.get(p); if(m && m.at && (!msg || m.at !== msg.at)){ msg = m; toast("رسالة من المرشد: " + m.text, 7000); if(taskUI) taskUI.showMsg(); } }
   clearTimeout(rT); rT = setTimeout(() => refresh(p), 60);
 }
 function route(){
@@ -617,7 +1248,7 @@ function renderStudent(){
   const t = teamOf(me.id);
   const tchip = t != null ? '<span class="pill" style="background:' + TEAM_COLORS[t % 10] + ';color:#fff">فريق ' + (t + 1) + "</span>" : "";
   let h = topBar(tchip + '<span class="pill"><bdi>' + esc(me.name) + '</bdi></span><button class="btn sm ghost" id="out">خروج</button>');
-  h += '<div class="wrap"><h1 style="font-size:32px;color:var(--dark)">أهلا ' + esc(me.name.split(" ")[0]) + '</h1><p class="muted" style="margin:6px 0 18px">لقاء 7 · for والدوال</p>';
+  h += '<div class="wrap"><h1 style="font-size:32px;color:var(--dark)">أهلا ' + esc(me.name.split(" ")[0]) + '</h1><p class="muted" style="margin:6px 0 18px">لقاء ' + CUR.n + ' · ' + esc(CUR.title) + '</p>';
   if(!Py.ready) h += '<div class="res info pyst">بنجهّز بايثون… أول مرة بتاخذ شوي.</div>';
   h += '<div class="grid-home">';
   for(const sec of SECTIONS){
@@ -659,10 +1290,10 @@ function renderLogin(){
 }
 function ensureMyDoc(){
   myDoc = stDoc(me.id);
-  if(!myDoc || myDoc.sessionId !== sessionId()){ myDoc = { name: me.name, sessionId: sessionId(), tasks: {}, seen: Date.now() }; Store.set(PRE + "st/" + me.id, myDoc); }
+  if(!myDoc || myDoc.sessionId !== sessionId()){ myDoc = { name: me.name, sessionId: sessionId(), tasks: {}, seen: Date.now() }; Store.set(P("st/" + me.id), myDoc); }
 }
 let saveT = null;
-function saveMine(now){ clearTimeout(saveT); const f = () => { myDoc.seen = Date.now(); Store.set(PRE + "st/" + me.id, myDoc); }; if(now) f(); else saveT = setTimeout(f, 4000); }
+function saveMine(now){ clearTimeout(saveT); const f = () => { if(!myDoc || !me) return; myDoc.seen = Date.now(); Store.set(P("st/" + me.id), myDoc); }; if(now) f(); else saveT = setTimeout(f, 4000); }
 function tsOf(tid){ myDoc.tasks = myDoc.tasks || {}; if(!myDoc.tasks[tid]) myDoc.tasks[tid] = { s: "work", tries: 0, fails: 0, hints: 0, t0: Date.now() }; return myDoc.tasks[tid]; }
 
 function openTask(tid){ curTask = TASKS.find(x => x.id === tid); if(!curTask) return; window.scrollTo(0, 0); taskUI = new TaskUI(curTask); }
@@ -710,6 +1341,7 @@ class TaskUI {
     el.querySelectorAll("[data-d]").forEach(b => b.onclick = () => this.move(+b.dataset.d, 1));
   }
   move(i, d){ const j = i + d; if(j < 0 || j >= this.order.length) return; [this.order[i], this.order[j]] = [this.order[j], this.order[i]]; tsOf(this.t.id).order = this.order.slice(); saveMine(); this.drawParsons(); }
+  banned(){ const code = this.code().replace(/#[^\n]*/g, ""); for(const b of this.t.ban || []){ try{ if(new RegExp(b.re).test(code)) return b.msg; }catch(e){} } return ""; }
   code(){ return this.t.kind === "parsons" ? this.order.map(i => this.t.lines[i]).join("\n") : this.ed.value; }
   drawActs(){
     const t = this.t, el = $("#acts");
@@ -726,7 +1358,7 @@ class TaskUI {
     if(n < t.hints.length && ts.s !== "done") h += '<button class="btn sm ghost" id="hint" style="margin-top:8px">تلميح ' + (n + 1) + (t.pts ? " (−2)" : "") + "</button>";
     el.innerHTML = h; if($("#hint")) $("#hint").onclick = () => { const s = tsOf(t.id); s.hints = (s.hints || 0) + 1; saveMine(true); this.drawHints(); };
   }
-  showMsg(){ const el = $("#mmsg"); if(!el) return; const m = Store.get(PRE + "msg/" + me.id); el.innerHTML = m && m.text ? '<div class="msg"><b>من المرشد:</b> ' + esc(m.text) + "</div>" : ""; }
+  showMsg(){ const el = $("#mmsg"); if(!el) return; const m = Store.get(P("msg/" + me.id)); el.innerHTML = m && m.text ? '<div class="msg"><b>من المرشد:</b> ' + esc(m.text) + "</div>" : ""; }
   async ready(){ if(Py.ready) return true; $("#result").innerHTML = '<div class="res info">بنجهّز بايثون… لحظة.</div>';
     try{ await Py.load(); return true; }catch(e){ $("#result").innerHTML = '<div class="res no">بايثون ما اشتغل. اعملوا تحديث للصفحة، أو احكوا مع المرشد.</div>'; return false; } }
   async run(){
@@ -740,10 +1372,13 @@ class TaskUI {
     if(t.kind === "predict") ok = flat(ts.ans) === flat(res.out);
     else if(t.kind === "choice") ok = ts.pick === t.answer;
     else ok = !res.err && norm(res.out) === norm(t.expectOut);
+    const bn = ok ? this.banned() : "";
+    if(bn){ this.finish(false, null, '<div class="res no">' + fmtT(bn) + "</div>", true); return; }
     this.finish(ok, res);
   }
   async check(){
     const t = this.t; if(!(await this.ready())) return;
+    const bn = this.banned(); if(bn){ this.finish(false, null, '<div class="res no">' + fmtT(bn) + "</div>", true); return; }
     const r = await Py.test(this.code(), t.tests);
     let h = "";
     if(r.err) h = '<div class="errbox">' + explainErr(r.err) + "</div>";
@@ -753,7 +1388,7 @@ class TaskUI {
     const ok = !r.err && r.res.length === t.tests.length && r.res.every(x => x.ok);
     this.finish(ok, null, h);
   }
-  finish(ok, res, extra){
+  finish(ok, res, extra, quiet){
     const t = this.t, ts = tsOf(t.id); const wasDone = ts.s === "done";
     ts.tries = (ts.tries || 0) + 1;
     if(ok){ ts.fails = 0; if(!wasDone){ ts.s = "done"; ts.t1 = Date.now(); ts.code = this.code();
@@ -762,6 +1397,7 @@ class TaskUI {
     saveMine(true);
     let h = extra || "";
     if(ok) h += '<div class="res ok">' + (["predict", "choice"].includes(t.kind) ? "توقّعكم صح! " : "زبط! ") + (t.pts && !wasDone ? '<bdi dir="ltr">+' + ts.pts + "</bdi> " + (ts.pts > 10 ? "نقطة" : ts.pts > 2 ? "نقاط" : "نقطة") + " لفريقكم." : "") + "</div>";
+    else if(quiet){}
     else if(t.kind === "predict" || t.kind === "choice") h += '<div class="res no">مش زي ما توقّعتوا. امشوا خطوة خطوة بـ «شو صار؟» وشوفوا وين اختلف، وجرّبوا كمان مرة.</div>';
     else if(res && res.err) h += '<div class="errbox">' + explainErr(res.err) + "</div>";
     else if(res) h += '<div class="res no">الناتج مش زي المطلوب. المطلوب:<div class="out">' + esc(t.expectOut) + "</div></div>";
@@ -775,16 +1411,17 @@ class TaskUI {
 function renderMentor(soft){
   const app = $("#app");
   if(!mentorOk && sessionStorage.getItem("lab7:m") === "1") mentorOk = true;
+  document.title = "لوحة المرشد · لقاء " + CUR.n;
   if(!mentorOk){
     app.innerHTML = topBar() + '<div class="wrap"><div class="card login"><h1 style="font-size:26px">لوحة المرشد</h1><label class="field">الرمز<input id="pin" type="password" inputmode="numeric" dir="ltr"></label><button class="btn dk" id="pgo" style="width:100%;margin-top:14px">ادخل</button><div id="perr"></div></div></div>';
     setNet(); $("#pgo").onclick = () => { if(btoa($("#pin").value.trim()) === MENTOR_KEY){ mentorOk = true; sessionStorage.setItem("lab7:m", "1"); renderMentor(); } else $("#perr").innerHTML = '<div class="res no">الرمز غلط.</div>'; }; return;
   }
   if(soft && mentorBuilt && $("#live")){ autoAssign(); syncMentor(); drawMentorLive(); return; }
-  if(!control){ control = { open: { for: false, race: false }, teamCount: 6, sessionId: uid() }; Store.set(PRE + "control", control); }
+  if(!control){ control = { open: closedAll(), teamCount: 6, sessionId: uid() }; Store.set(P("control"), control); }
   autoAssign();
   const list = students();
   let h = topBar('<a class="btn sm ghost" href="#explain" target="_blank">وضع الشرح</a><a class="btn sm ghost" href="#screen" target="_blank">شاشة العرض</a>');
-  h += '<div class="wrap"><h1 style="font-size:28px;color:var(--dark);margin-bottom:14px">لوحة المرشد · لقاء 7</h1>';
+  h += '<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px"><h1 style="font-size:28px;color:var(--dark)">لوحة المرشد · لقاء ' + CUR.n + ' · ' + esc(CUR.title) + '</h1><label class="small" style="font-weight:700">اللقاء <select id="mtg" style="padding:8px;border:2px solid #C9D6D4;border-radius:10px;font-weight:700">' + meetingKeys().map(k => '<option value="' + k + '"' + (k === CUR.n ? " selected" : "") + ">لقاء " + k + " · " + esc(MEETINGS[k].title) + "</option>").join("") + '</select></label></div>';
   h += '<div class="grid-home">';
   h += '<section class="card keep"><h2 style="font-size:20px">1. قائمة الطلاب</h2><p class="muted small">اسم بكل سطر. الرموز بتنعمل لحالها، والقديمة ما بتتغيّر.</p><textarea id="names" dir="auto" rows="7" style="width:100%;padding:10px;border:2px solid #C9D6D4;border-radius:12px">' + esc(list.map(s => s.name).join("\n")) + '</textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm dk" id="saveNames">احفظ القائمة</button><button class="btn sm ghost" id="printCodes">اطبع أوراق الدخول</button></div></section>';
   h += '<section class="card keep"><h2 style="font-size:20px">2. فتح الأجزاء</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">' +
@@ -797,8 +1434,9 @@ function renderMentor(soft){
   h += '<div id="modal"></div></div>';
   app.innerHTML = h; setNet();
   $("#saveNames").onclick = saveNames; $("#printCodes").onclick = printCodes;
-  app.querySelectorAll("[data-open]").forEach(c => c.onchange = () => { control.open = control.open || {}; control.open[c.dataset.open] = c.checked; Store.set(PRE + "control", control); });
-  $("#tc").onchange = () => { control.teamCount = Math.max(2, Math.min(10, parseInt($("#tc").value) || 6)); Store.set(PRE + "control", control); };
+  $("#mtg").onchange = () => { const k = parseInt($("#mtg").value); Store.set(ROOT + "current", { m: k, day: todayJ() }); };
+  app.querySelectorAll("[data-open]").forEach(c => c.onchange = () => { control.open = control.open || {}; control.open[c.dataset.open] = c.checked; Store.set(P("control"), control); });
+  $("#tc").onchange = () => { control.teamCount = Math.max(2, Math.min(10, parseInt($("#tc").value) || 6)); Store.set(P("control"), control); };
   $("#shuffle").onclick = shuffleTeams; $("#copyRes").onclick = copyResults;
   $("#newS").onclick = () => { if(!confirm("جلسة جديدة بتمسح شغل كل الطلاب والفرق. القائمة والرموز بيضلّوا. متأكدين؟")) return; newSession(); };
   mentorBuilt = true; drawMentorLive();
@@ -841,14 +1479,14 @@ function openStudent(id, tid){
   new Editor($("#mcode"), { code, ro: true, name: t.id + ".py", fs: 15 });
   $("#mx").onclick = () => m.innerHTML = "";
   m.querySelectorAll("[data-tt]").forEach(b => b.onclick = () => openStudent(id, b.dataset.tt));
-  $("#msend").onclick = () => { const v = $("#mtext").value.trim(); if(!v) return; Store.set(PRE + "msg/" + id, { text: v, at: Date.now() }); toast("انبعت"); m.innerHTML = ""; };
+  $("#msend").onclick = () => { const v = $("#mtext").value.trim(); if(!v) return; Store.set(P("msg/" + id), { text: v, at: Date.now() }); toast("انبعت"); m.innerHTML = ""; };
 }
 function saveNames(){
   const names = $("#names").value.split("\n").map(x => x.trim()).filter(Boolean);
   const old = students(); const used = new Set(old.map(s => String(s.code)));
   const next = names.map(n => { const o = old.find(s => s.name === n); if(o) return o;
     let c; do{ c = String(1000 + Math.floor(Math.random() * 9000)); }while(used.has(c)); used.add(c); return { id: uid(), name: n, code: c }; });
-  roster = { students: next }; Store.set(PRE + "roster", roster); toast("انحفظت " + next.length + " أسماء"); renderMentor();
+  roster = { students: next }; Store.set(ROOT + "roster", roster); toast("انحفظت " + next.length + " أسماء"); renderMentor();
 }
 function printCodes(){
   const w = window.open("", "_blank"); if(!w){ toast("المتصفح منع النافذة. اسمحوا بالنوافذ المنبثقة (pop-ups)."); return; }
@@ -865,7 +1503,7 @@ function shuffleTeams(){
   if(!ids.length){ toast("لسا ما حدا دخل."); return; }
   for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
   const map = {}; ids.forEach((id, i) => map[id] = i % n);
-  teams = { sessionId: sessionId(), map }; Store.set(PRE + "teams", teams); toast("توزّعوا على " + Math.min(n, ids.length) + " فرق");
+  teams = { sessionId: sessionId(), map }; Store.set(P("teams"), teams); toast("توزّعوا على " + Math.min(n, ids.length) + " فرق");
 }
 function autoAssign(){
   if(!mentorOk || !teams || teams.sessionId !== sessionId()) return;
@@ -874,13 +1512,13 @@ function autoAssign(){
     const cnt = Array(n).fill(0); Object.values(map).forEach(t => { if(t < n) cnt[t]++; });
     const min = Math.min(...cnt); const opts = cnt.map((c, i) => c === min ? i : -1).filter(i => i >= 0);
     map[s.id] = opts[Math.floor(Math.random() * opts.length)]; changed = true; }
-  if(changed){ teams = { sessionId: sessionId(), map }; Store.set(PRE + "teams", teams); }
+  if(changed){ teams = { sessionId: sessionId(), map }; Store.set(P("teams"), teams); }
 }
 async function newSession(){
-  const sid = uid(); control = Object.assign({}, control, { sessionId: sid, open: { for: false, race: false } }); Store.set(PRE + "control", control);
-  for(const r of Store.coll(PRE + "st")) Store.del(PRE + "st/" + r.id);
-  for(const r of Store.coll(PRE + "msg")) Store.del(PRE + "msg/" + r.id);
-  Store.del(PRE + "teams"); teams = null; toast("بلّشت جلسة جديدة"); renderMentor();
+  const sid = uid(); control = Object.assign({}, control, { sessionId: sid, open: closedAll() }); Store.set(P("control"), control);
+  for(const r of Store.coll(P("st"))) Store.del(P("st/" + r.id));
+  for(const r of Store.coll(P("msg"))) Store.del(P("msg/" + r.id));
+  Store.del(P("teams")); teams = null; toast("بلّشت جلسة جديدة"); renderMentor();
 }
 function copyResults(){
   const head = ["الطالب", "فريق"].concat(TASKS.map(t => t.id)).concat(["نقاط السباق", "تلميحات"]);
@@ -896,15 +1534,17 @@ function showTsv(t){ $("#modal").innerHTML = '<div class="modal"><div class="car
 function renderExplain(){
   const app = $("#app");
   const q = (location.hash.split("?t=")[1] || "");
-  const groups = EXPLAIN.concat([{ g: "مهمات الطلاب", items: TASKS.map(t => ({ t: t.id + " · " + t.title, c: t.kind === "parsons" ? t.lines.join("\n") : t.code, tid: t.id })) }]);
+  const XM = explainM || CUR;
+  const groups = XM.explain.concat([{ g: "مهمات الطلاب", items: XM.tasks.map(t => ({ t: t.id + " · " + t.title, c: t.kind === "parsons" ? t.lines.join("\n") : t.code, tid: t.id })) }]);
   if(!explainSel){ explainSel = q ? groups[groups.length - 1].items.find(i => i.tid === q) || groups[0].items[0] : groups[0].items[0]; }
   let h = topBar() + '<div class="wrap xp" style="max-width:1700px"><div style="display:grid;grid-template-columns:240px minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start">';
-  h += '<nav class="card xlist" aria-label="الأمثلة">' + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
+  h += '<nav class="card xlist" aria-label="الأمثلة"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '" style="width:auto;display:inline-flex">لقاء ' + k + "</button>").join("") + "</div>" + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
   h += '<section><div id="xed"></div><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="xrun" style="font-size:20px">شغّل</button><button class="btn ghost" id="xreset">رجّع الكود</button></div><div class="small muted" style="margin-top:8px">بتقدر تعدّل الكود هون قدام الصف.</div></section>';
   h += '<section class="card viz"><h3 style="font-size:24px">شو صار؟</h3><div id="xviz"></div></section></div></div>';
   app.innerHTML = h; setNet();
   const ed = new Editor($("#xed"), { code: explainSel.c, name: "main.py", fs: 26 });
   const viz = new Viz($("#xviz"), ed, {});
+  app.querySelectorAll("[data-xm]").forEach(b => b.onclick = () => { explainM = MEETINGS[parseInt(b.dataset.xm)]; explainSel = null; renderExplain(); });
   app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); explainSel = groups[g].items[i]; renderExplain(); });
   $("#xrun").onclick = async () => { $("#xviz").innerHTML = '<div class="empty">بنجهّز بايثون…</div>'; try{ const r = await Py.trace(ed.value); viz.load(r); }catch(e){ $("#xviz").innerHTML = '<div class="res no">بايثون ما اشتغل. اعمل تحديث للصفحة.</div>'; } };
   $("#xreset").onclick = () => { ed.value = explainSel.c; viz.D = []; viz.render(); };
@@ -914,8 +1554,8 @@ function renderExplain(){
 function renderScreen(){
   const app = $("#app"); const rows = teamTable().sort((a, b) => b.avg - a.avg); const max = Math.max(1, ...rows.map(r => r.avg));
   const inCount = students().filter(s => { const d = stDoc(s.id); return d && d.sessionId === sessionId(); }).length;
-  let h = '<div class="scr"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h1>سباق الدوال</h1><span id="net" class="pill"></span></div>';
-  if(!sectionOpen("race") || !rows.length){ h += '<p style="font-size:30px;margin-top:30px;color:#9FD8D2">' + (sectionOpen("race") ? "المرشد بيوزّع الفرق…" : "قريبًا") + " · دخلوا " + inCount + " طلاب</p></div>"; app.innerHTML = h; setNet(); return; }
+  let h = '<div class="scr"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><h1>' + esc(raceSec().title) + '</h1><span id="net" class="pill"></span></div>';
+  if(!sectionOpen(raceSec().id) || !rows.length){ h += '<p style="font-size:30px;margin-top:30px;color:#9FD8D2">' + (sectionOpen(raceSec().id) ? "المرشد بيوزّع الفرق…" : "قريبًا") + " · دخلوا " + inCount + " طلاب</p></div>"; app.innerHTML = h; setNet(); return; }
   rows.forEach((r, k) => { h += '<div class="srow"><div class="rk">' + (k + 1) + '</div><div><span class="teamc" style="background:' + TEAM_COLORS[r.i % 10] + ';width:22px;height:22px;border-radius:6px"></span> فريق ' + (r.i + 1) + ' <span style="font-size:20px;color:#9FD8D2;font-weight:500">· ' + r.members.length + ' أعضاء</span></div><div class="ltr" style="text-align:center">' + r.avg.toFixed(1) + '</div><div class="bar-o"><div class="bar-i" style="transform:scaleX(' + (r.avg / max) + ')"></div></div></div>'; });
   h += '<p style="color:#9FD8D2;font-size:20px;margin-top:22px">نقاط الفريق = معدّل نقاط أعضائه. ساعدوا بعض بالشرح، مش بالكود.</p></div>';
   app.innerHTML = h; setNet();
