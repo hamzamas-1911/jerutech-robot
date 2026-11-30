@@ -73,6 +73,10 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .ed .gut div.er{background:#E5534B;color:#fff;font-weight:800}
 .ed .gut div.nx{background:#45D0B8;color:var(--ink);font-weight:800}
 .ed.ro textarea{display:none}.ed.ro pre{position:relative;overflow:auto}
+.ed .mir{position:absolute;left:0;right:0;top:0;visibility:hidden;pointer-events:none;margin:0;padding:12px 14px;box-sizing:border-box;font-family:var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.ed.wrapln pre,.ed.wrapln textarea{white-space:pre-wrap;overflow-wrap:anywhere}
+.ed.wrapln textarea,.ed.wrapln pre{overflow-x:hidden}
+.ed .gut div.wr{box-shadow:inset -3px 0 0 #2F5755}
 .tk-k{color:#F6C76B;font-weight:700}.tk-s{color:#F0A030}.tk-n{color:#7FD3CF}.tk-f{color:#9EE6E1}.tk-c{color:#7F9C99;font-style:italic}.tk-b{color:#E8A0BF}
 /* viz */
 .viz h3{display:flex;justify-content:space-between;align-items:center}
@@ -132,9 +136,35 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 /* explain */
 .xp .ed pre,.xp .ed textarea,.xp .ed .gut{font-size:26px;line-height:1.6}
 .xp .box .v{font-size:26px}.xp .box .n{font-size:18px}.xp .lc .lv{font-size:26px;padding:8px 14px}.xp .lc .li{font-size:16px}.xp .dr{font-size:24px}.xp .note{font-size:22px}.xp .out{font-size:24px}
-.xlist button{display:block;width:100%;text-align:right;border:0;background:transparent;padding:8px 10px;border-radius:10px;font-weight:700;min-height:40px}
+.xlist button{display:block;width:100%;text-align:right;border:0;background:transparent;padding:6px 10px;border-radius:10px;font-weight:700;min-height:36px}
+.xlist button:hover,.xlist button:focus-visible{background:var(--soft)}
+.xbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:10px;flex:none}
+.top.slim{padding:8px 16px}
+.top.slim .brand{flex:1 1 auto;min-width:0;font-size:inherit;font-weight:inherit;gap:12px}
+.top.slim .logo{width:34px;height:34px;flex:none}
+.top.slim .ws-head,.top.slim .xbar{margin:0;flex:1;min-width:0}
+.top.slim .ws-head h1{font-size:21px}
+.top.slim .xpick b{font-size:17px}
+.xmts{display:flex;flex-wrap:wrap;gap:6px}
+.xnav{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 420px;justify-content:flex-end}
+.xnav .btn:disabled{opacity:.4}
+.xpick{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 560px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;min-height:44px;text-align:right}
+.xpick:hover,.xpick[aria-expanded="true"]{border-color:var(--orange)}
+.xpick .xg{flex:none;font-size:13px;font-weight:800;color:var(--muted);background:var(--soft);border-radius:8px;padding:1px 8px}
+.xpick b{flex:1;min-width:0;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dark)}
+.xpick .xn{flex:none;font-size:13px;color:var(--muted);font-weight:700}
+.xlist[hidden]{display:none}
+.xlist{position:absolute;top:4px;left:20px;right:20px;z-index:15;max-height:min(76vh,720px);overflow:auto;columns:220px;column-gap:20px;box-shadow:0 16px 40px rgba(18,48,47,.22);padding:14px}
+.xgrp{break-inside:avoid;margin-bottom:8px}
+.xlist .g{font-size:13px;color:var(--muted);font-weight:800;margin:2px 4px 2px}
+.wsw>.ws-main{flex:1}
+/* quiet scrollbars: thin, light, darker on hover */
+html{scrollbar-color:#C9D6D4 transparent}
+*{scrollbar-width:thin}
+*:hover{scrollbar-color:#93A9A6 transparent}
+.ed,.out,.wl-log{scrollbar-color:#2F5755 transparent}
+.ed:hover,.out:hover{scrollbar-color:#5E8A86 transparent}
 .xlist button.on{background:#FFF4E0}
-.xlist .g{font-size:13px;color:var(--muted);font-weight:800;margin:10px 4px 4px}
 .login{max-width:460px;margin:40px auto}
 .field{display:flex;flex-direction:column;gap:6px;font-weight:700;margin-top:12px}
 .field input,.field select,.field textarea{padding:12px;border:2px solid #C9D6D4;border-radius:12px;background:#fff;font-size:17px;min-height:46px}
@@ -169,7 +199,8 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
   .wsw .ws-task{overflow:auto;min-height:0}
   .wsw .ws-main{min-height:0}
   .wsw .ws-code{flex:0 1 auto;max-height:50%;min-height:140px;display:flex;flex-direction:column}
-  .wsw .ws-code>div:first-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto;border-radius:16px}
+  .wsw .ws-code>div:first-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;border-radius:16px}
+  .wsw .ws-code .parsons{flex:1;min-height:0;overflow:auto}
   .wsw .ws-code .ed{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
   .wsw .ws-code .ed .body{flex:1 1 auto;min-height:0;overflow:auto}
   .wsw .ws-code .ws-acts{flex:none}
@@ -287,6 +318,9 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .wl-more{min-height:34px;max-width:100%;border:2px dashed var(--line);border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700;background:#fff;color:var(--dark)}
 @keyframes flash{0%,100%{outline:0 solid transparent}25%{outline:4px solid var(--orange)}}
 .wl-own{margin:4px 0}.wl-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wl-acts.docked{margin:0 0 0 auto;direction:rtl;font-family:Tajawal,system-ui,sans-serif}
+.wl-acts.docked .btn{min-height:32px;padding:3px 14px;font-size:15px;border-radius:10px}
+.wl-logbox[hidden]{display:none}
 .lnk{border:0;background:none;color:var(--dark);text-decoration:underline;font-weight:700;padding:0;font-family:var(--mono)}
 .topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
 .topic{display:flex;flex-direction:column;gap:4px;text-align:right;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px}
@@ -1222,7 +1256,8 @@ function bindSplit(root){
   const main = sp.parentElement;
   const apply = r => { if(r == null){ code.style.height = ""; code.style.maxHeight = ""; code.style.flex = ""; return; }
     code.style.flex = "0 0 auto"; code.style.maxHeight = "none"; code.style.height = (r * 100).toFixed(1) + "%"; };
-  const set = r => { r = r == null ? null : Math.max(0.15, Math.min(0.8, r)); LS.set("lab_split", r); apply(r); };
+  const set = r => { r = r == null ? null : Math.max(0.15, Math.min(0.8, r)); LS.set("lab_split", r); apply(r);
+    clearTimeout(fitT); fitT = setTimeout(() => { refitAll(); if(VZ_ACTIVE && VZ_ACTIVE.host.isConnected){ VZ_ACTIVE.zoom = null; VZ_ACTIVE.fitMem(); } }, 150); };
   apply(LS.get("lab_split", null));
   sp.onpointerdown = e => { if(e.button > 0) return; e.preventDefault(); const box = main.getBoundingClientRect(); sp.classList.add("drag");
     try{ sp.setPointerCapture(e.pointerId); }catch(x){}
@@ -1242,20 +1277,21 @@ function scrollInto(pane, el){
 class Editor {
   constructor(host, opt){
     this.o = Object.assign({ code: "", ro: false, name: "main.py", fs: 17 }, opt || {});
-    this.host = host; this.lh = this.o.fs * 1.6;
+    this.base = this.o.fs; this.minFs = this.o.minFs || (innerWidth < 600 ? this.base - 2 : Math.max(12, Math.round(this.o.fs * 0.68))); this.wrap = false;
+    this.host = host; this.fs = this.base; this.lh = this.fs * 1.6; this.tops = []; this.hts = []; this.lpList = [];
     host.innerHTML = '<div class="ed' + (this.o.ro ? " ro" : "") + '"><div class="bar"><span>' + esc(this.o.name) + '</span><span class="st"></span></div>' +
-      '<div class="body"><div class="gut"></div><div class="area"><div class="hls"></div><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="الكود"></textarea></div></div></div>';
-    this.ed = host.querySelector(".ed"); this.ta = host.querySelector("textarea"); this.pre = host.querySelector("pre");
-    this.gut = host.querySelector(".gut"); this.hls = host.querySelector(".hls"); this.stEl = host.querySelector(".st");
-    [this.ta, this.pre, this.gut].forEach(e => { e.style.fontSize = this.o.fs + "px"; e.style.lineHeight = this.lh + "px"; });
+      '<div class="body"><div class="gut"></div><div class="area"><div class="hls"></div><div class="mir" aria-hidden="true"></div><pre aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="الكود"></textarea></div></div></div>';
+    this.ed = host.querySelector(".ed"); this.ta = host.querySelector("textarea"); this.pre = host.querySelector("pre"); this.mir = host.querySelector(".mir");
+    this.gut = host.querySelector(".gut"); this.hls = host.querySelector(".hls"); this.stEl = host.querySelector(".st"); this.area = host.querySelector(".area"); this.body = host.querySelector(".body");
     this.ta.value = this.o.code; this.marks = [];
-    this.ta.addEventListener("input", () => { this.paint(); this.o.onChange && this.o.onChange(this.ta.value); });
-    this.ta.addEventListener("scroll", () => { this.pre.scrollTop = this.ta.scrollTop; this.pre.scrollLeft = this.ta.scrollLeft; this.gut.scrollTop = this.ta.scrollTop; this.placeMarks(); });
+    this.ta.addEventListener("input", () => { this.paint(); this.o.onChange && this.o.onChange(this.ta.value); clearTimeout(this._ft); this._ft = setTimeout(() => this.fit(), 900); });
+    this.ta.addEventListener("scroll", () => { this.pre.scrollTop = this.ta.scrollTop; this.pre.scrollLeft = this.ta.scrollLeft; this.gut.scrollTop = this.ta.scrollTop; this.placeMarks(); this.placeLoops(); });
     this.ta.addEventListener("keydown", e => this.key(e));
-    this.paint();
+    this.setFs(this.base, false);
+    EDITORS.add(this); requestAnimationFrame(() => this.fit());
   }
   get value(){ return this.ta.value; }
-  set value(v){ this.ta.value = v; this.paint(); }
+  set value(v){ this.ta.value = v; this.paint(); this.fit(); }
   key(e){
     const ta = this.ta, s = ta.selectionStart, en = ta.selectionEnd, v = ta.value;
     if(e.key === "Tab"){ e.preventDefault(); this.ins("    "); }
@@ -1272,49 +1308,86 @@ class Editor {
     }
   }
   ins(t){ this.ta.setRangeText(t, this.ta.selectionStart, this.ta.selectionEnd, "end"); this.paint(); this.o.onChange && this.o.onChange(this.ta.value); }
+  setFs(fs, wrap){
+    this.fs = fs; this.lh = Math.round(fs * 16) / 10; this.wrap = !!wrap; this.ed.classList.toggle("wrapln", this.wrap);
+    [this.ta, this.pre, this.gut, this.mir].forEach(e => { e.style.fontSize = fs + "px"; e.style.lineHeight = this.lh + "px"; });
+    this.paint();
+  }
+  // line positions: plain maths when lines don't wrap, measured when they do
+  measure(lines){
+    this.tops = []; this.hts = [];
+    if(this.wrap && this.mir.clientWidth){
+      this.mir.innerHTML = lines.map(l => "<div>" + (esc(l) || "&#8203;") + "</div>").join("");
+      for(const c of this.mir.children){ this.tops.push(c.offsetTop); this.hts.push(c.offsetHeight); }
+      this.mir.innerHTML = "";
+    } else lines.forEach((l, i) => { this.tops.push(12 + i * this.lh); this.hts.push(this.lh); });
+  }
   paint(){
-    const v = this.ta.value; const n = Math.max(1, v.split("\n").length);
+    const v = this.ta.value, lines = v.split("\n");
     this.pre.innerHTML = (this.o.lang === "html" ? hlHtml(v) : hl(v, this.spotName)) + "\n";
-    let g = ""; for(let i = 1; i <= n; i++) g += "<div>" + i + "</div>"; this.gut.innerHTML = g;
-    const h = (n * this.lh + 24 + 4) + "px"; this.ta.style.height = h; this.ed.querySelector(".area").style.minHeight = h;
-    if(this.o.ro) this.pre.style.minHeight = h;
-    this.placeMarks(); this.markGut();
+    this.measure(lines);
+    let g = ""; lines.forEach((l, i) => { const h = this.hts[i]; g += (h > this.lh + 1 ? '<div class="wr" style="height:' + h + 'px">' : "<div>") + (i + 1) + "</div>"; }); this.gut.innerHTML = g;
+    const n = lines.length, h = ((this.tops[n - 1] || 12) + (this.hts[n - 1] || this.lh) + 12 + 4) + "px";
+    this.ta.style.height = h; this.area.style.minHeight = h; if(this.o.ro) this.pre.style.minHeight = h;
+    this.placeMarks(); this.markGut(); this.placeLoops();
+  }
+  // biggest font (down to a minimum) at which the code fits its box; if lines are too long even then, wrap them
+  fit(){
+    if(this.fitting || !this.body.isConnected || !this.area.clientWidth) return; this.fitting = true;
+    try{
+      const cap = getComputedStyle(this.body).overflowY !== "visible";
+      const fitsH = () => !cap || this.body.scrollHeight <= this.body.clientHeight + 1;
+      const fitsW = () => { const m = this.mir.style; m.whiteSpace = "pre"; m.width = "max-content"; m.right = "auto";
+        this.mir.textContent = this.ta.value || " "; const w = this.mir.scrollWidth; this.mir.textContent = ""; m.whiteSpace = ""; m.width = ""; m.right = ""; return w <= this.area.clientWidth + 1; };
+      const sizes = []; for(let f = this.base; f >= this.minFs; f--) sizes.push(f);
+      for(const f of sizes){ this.setFs(f, false); if(fitsW() && fitsH()) return; }
+      let wf = sizes.find(f => { this.setFs(f, false); return fitsW(); });
+      if(wf){ this.setFs(wf, false); return; }                 // fits the width: only the height scrolls
+      for(const f of sizes){ this.setFs(f, true); if(fitsH()) return; }
+      this.setFs(Math.max(this.minFs, Math.round((this.base + this.minFs) / 2)), true);   // long and tall: wrap at a middle size, the height scrolls
+    } finally { this.fitting = false; this.placeMarks(); this.placeLoops(); }
   }
   mark(list){ this.marks = list || []; this.placeMarks(); this.markGut(); }
+  lineTop(n){ return (this.tops[n - 1] != null ? this.tops[n - 1] : 12 + (n - 1) * this.lh) - (this.o.ro ? this.pre.scrollTop : this.ta.scrollTop); }
   // one bar per kind that slides from line to line, so the eye can follow the jump (loops, calls, returns)
   placeMarks(){
-    const top = 12 - (this.o.ro ? this.pre.scrollTop : this.ta.scrollTop);
     this._hl = this._hl || {};
     for(const k of ["cur", "err"]){
       const m = this.marks.find(x => x.kind === k && x.line > 0); let el = this._hl[k];
       if(!m){ if(el){ el.style.opacity = "0"; el._off = true; } continue; }
-      const y = "translateY(" + (top + (m.line - 1) * this.lh) + "px)";
+      const y = "translateY(" + this.lineTop(m.line) + "px)";
       if(!el){ el = document.createElement("div"); el.className = "hl " + k; this.hls.appendChild(el); this._hl[k] = el; el._off = true; }
-      el.style.height = this.lh + "px";
+      el.style.height = (this.hts[m.line - 1] || this.lh) + "px";
       if(el._off){ el.style.transition = "none"; el.style.transform = y; void el.offsetWidth; el.style.transition = ""; el._off = false; }
       else el.style.transform = y;
       el.style.opacity = "1"; el.classList.toggle("ask", !!m.ask);
     }
   }
   spot(nm){ if(this.spotName === nm) return; this.spotName = nm; const v = this.ta.value; this.pre.innerHTML = (this.o.lang === "html" ? hlHtml(v) : hl(v, nm)) + "\n"; }
-  loops(list){
+  loops(list){ this.lpList = list || []; this.placeLoops(); }
+  placeLoops(){
     if(!this.lpBox){ this.lpBox = document.createElement("div"); this.lpBox.className = "lps"; this.hls.appendChild(this.lpBox); }
-    const top = 12 - (this.o.ro ? this.pre.scrollTop : this.ta.scrollTop), h = Math.round(this.lh * 0.78);
-    this.lpBox.innerHTML = (list || []).map(l => '<div class="lp' + (l.exit ? " ex" : "") + '" style="top:' + (top + (l.line - 1) * this.lh + (this.lh - h) / 2) + "px;height:" + h + "px;line-height:" + h + "px;font-size:" + Math.round(this.o.fs * 0.72) + 'px">' + esc(l.label) + "</div>").join("");
+    const h = Math.round(this.lh * 0.78);
+    if(this.area.clientWidth && this.area.clientWidth < 520){ this.lpBox.innerHTML = ""; return; }   // narrow (phone): the round shows in the note only
+    this.lpBox.innerHTML = (this.lpList || []).map(l => '<div class="lp' + (l.exit ? " ex" : "") + '" style="top:' + (this.lineTop(l.line) + (this.lh - h) / 2) + "px;height:" + h + "px;line-height:" + h + "px;font-size:" + Math.round(this.fs * 0.72) + 'px">' + esc(l.label) + "</div>").join("");
   }
   markGut(){
-    const g = this.gut.children; for(const d of g) d.className = "";
-    for(const m of this.marks){ const d = g[m.line - 1]; if(d) d.className = m.kind === "err" ? "er" : m.ask ? "nx" : "on"; }
+    const g = this.gut.children; for(const d of g) d.classList.remove("on", "er", "nx");
+    for(const m of this.marks){ const d = g[m.line - 1]; if(d) d.classList.add(m.kind === "err" ? "er" : m.ask ? "nx" : "on"); }
   }
   // keep the running line in view when the code box scrolls on its own
   reveal(line){
-    const sc = this.ed.querySelector(".body"); if(!line || !sc || sc.scrollHeight <= sc.clientHeight + 2) return;
-    const y = 12 + (line - 1) * this.lh, top = sc.scrollTop, h = sc.clientHeight;
-    if(y < top + this.lh * 0.5 || y + this.lh * 2 > top + h) sc.scrollTo({ top: Math.max(0, y - h / 3), behavior: calm() ? "auto" : "smooth" });
+    const sc = this.body; if(!line || !sc || sc.scrollHeight <= sc.clientHeight + 2) return;
+    const y = this.tops[line - 1] != null ? this.tops[line - 1] : 12 + (line - 1) * this.lh, hh = this.hts[line - 1] || this.lh, top = sc.scrollTop, h = sc.clientHeight;
+    if(y < top + this.lh * 0.5 || y + hh + this.lh > top + h) sc.scrollTo({ top: Math.max(0, y - h / 3), behavior: calm() ? "auto" : "smooth" });
   }
   status(t){ this.stEl.textContent = t || ""; }
-  dock(el){ if(!el) return; el.classList.add("docked"); this.ed.querySelector(".bar").appendChild(el); }
+  dock(el){ if(!el) return; el.classList.add("docked"); this.ed.querySelector(".bar").appendChild(el); requestAnimationFrame(() => this.fit()); }
 }
+const EDITORS = new Set();
+let fitT = null;
+function refitAll(){ for(const e of EDITORS){ if(!e.body.isConnected){ EDITORS.delete(e); continue; } e.fit(); } }
+window.addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(() => { refitAll(); if(VZ_ACTIVE && VZ_ACTIVE.host.isConnected){ VZ_ACTIVE.zoom = null; VZ_ACTIVE.fitMem(); } }, 200); });
 
 /* ---------------- step-by-step visualisation ---------------- */
 function buildDisplay(res){
@@ -1474,7 +1547,7 @@ class Viz {
   load(res, src){
     this.stop(); this.res = res; this.src = String(src != null ? src : this.ed ? this.ed.value : "").split("\n");
     this.D = buildDisplay(res); this.loops = loopInfo(this.D, this.src); this.k = this.o.jump ? this.D.length - 1 : 0;
-    this.resetAsk(); this.shownD = null; VZ_ACTIVE = this; this.render();
+    this.resetAsk(); this.shownD = null; this.zoom = null; VZ_ACTIVE = this; this.render();
   }
   go(k){ this.ask = null; this.k = Math.max(0, Math.min(this.D.length - 1, k)); VZ_ACTIVE = this; this.render(); }
   next(auto){
@@ -1523,6 +1596,18 @@ class Viz {
     mem.addEventListener("pointerover", e => { const b = e.target.closest("[data-nm]"); const nm = b ? b.dataset.nm : null; if(nm !== this.spotNm){ this.spotNm = nm; this.ed && this.ed.spot(nm); } });
     mem.addEventListener("pointerleave", () => { this.spotNm = null; this.ed && this.ed.spot(null); });
   }
+  // the drawing shrinks to fit its box (never below 70%); it grows back only for a clear gain, so it doesn't jump
+  fitMem(){
+    const mem = this.q(".vz-mem"), z = mem && mem.querySelector(".vz-zoom"); if(!z) return;
+    if(getComputedStyle(mem).overflowY === "visible" || mem.clientHeight < 40){ z.style.zoom = ""; return; }
+    const fits = () => mem.scrollHeight <= mem.clientHeight + 1 && mem.scrollWidth <= mem.clientWidth + 1;
+    const cur = this.zoom || 1;
+    let hi = 1; z.style.zoom = 1; if(fits()){ if(1 - cur > 0.12 || !this.zoom){ this.zoom = 1; return; } z.style.zoom = cur; return; }
+    let lo = this.host.closest(".xp") ? 0.6 : 0.7; z.style.zoom = lo; if(!fits()){ this.zoom = lo; return; }
+    for(let i = 0; i < 6; i++){ const mid = (lo + hi) / 2; z.style.zoom = mid; if(fits()) lo = mid; else hi = mid; }
+    if(this.zoom && lo > cur && lo - cur <= 0.12) lo = cur;
+    z.style.zoom = lo; this.zoom = lo;
+  }
   wait(t){ this.stop(); this.skel(); const n = this.q(".vz-note"); n.className = "note vz-note"; n.innerHTML = '<span class="muted">' + t + "</span>"; }
   render(){
     this.skel();
@@ -1567,7 +1652,7 @@ class Viz {
     if(this.shownD === D && this.shownK === this.k) return;
     this.shownD = D; this.shownK = this.k;
     // memory: keep the scroll, then bring what changed into view
-    const st = mem.scrollTop; mem.innerHTML = this.framesHtml(d, D[this.k - 1]); mem.scrollTop = st;
+    const st = mem.scrollTop; mem.innerHTML = '<div class="vz-zoom">' + this.framesHtml(d, D[this.k - 1]) + "</div>"; this.fitMem(); mem.scrollTop = st;
     const hit = mem.querySelector(".nw, .chg, .ret"); scrollInto(mem, hit && (hit.closest(".box") || hit));
     // output: the new part lights up
     const prevOut = this.k > 0 ? (D[this.k - 1].out || "") : "";
@@ -1668,6 +1753,12 @@ function refresh(p){
 }
 function teamSec(){ const all = [CUR].concat(meetingKeys().map(k => MEETINGS[k]).reverse()); for(const m of all){ const x = m.sections.find(y => y.kind === "team"); if(x) return x; } return null; }
 function renderTeamView(){ const tid = (location.hash.split("?t=")[1] || ""); const x = teamSec(); if(!x){ $("#app").innerHTML = '<div class="wrap">ما في موقع فريق.</div>'; return; } taskUI = new TeamUI(x, { view: true, teamId: tid }); taskUI.update = function(){ this.refresh(); }; }
+// work pages: the back button + title (or the explain bar) move into the top bar, so the screen keeps one header row
+function slimTop(app){
+  const top = app.querySelector(".top"), head = app.querySelector(".wsw > .ws-head, .wsw > .xbar"); if(!top || !head) return;
+  const br = top.querySelector(".brand"); [...br.childNodes].forEach(n => { if(n.nodeType === 3) n.remove(); });
+  top.classList.add("slim"); br.appendChild(head);
+}
 function topBar(extra){
   return '<div class="top"><div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#45D0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg></div>مختبر Jerutech</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' + (extra || "") + '<span id="net" class="pill"></span></div></div>';
@@ -1754,7 +1845,7 @@ class TaskUI {
     h += '<div class="ws-main"><section class="ws-code"><div id="ed"></div><div class="ws-acts" id="acts"></div></section>' + SPLIT;
     h += '<section class="card viz ws-viz"><div id="viz"></div></section></div>';
     h += "</div></div>";
-    app.innerHTML = h; setNet(); bindSplit(app);
+    app.innerHTML = h; setNet(); slimTop(app); bindSplit(app);
     $("#back").onclick = () => { saveMine(true); curTask = null; taskUI = null; renderStudent(); };
     const ro = ["predict", "choice"].includes(t.kind);
     if(t.kind === "parsons"){ this.order = (ts && ts.order) || t.start.slice(); $("#ed").innerHTML = '<div class="parsons" id="pars"></div>'; this.drawParsons(); this.ed = null; }
@@ -1991,27 +2082,40 @@ function renderExplain(){
   const XM = explainM || CUR;
   const groups = XM.explain.concat([{ g: "مهمات الطلاب", items: XM.tasks.map(t => ({ t: t.id + " · " + t.title, c: t.kind === "parsons" ? t.lines.join("\n") : t.code, tid: t.id, web: t.kind === "web" ? { files: t.files, start: t.start, sel: t.edit[0] } : null })) }]);
   if(!explainSel){ explainSel = q ? groups[groups.length - 1].items.find(i => i.tid === q) || groups[0].items[0] : groups[0].items[0]; }
+  const flat = []; groups.forEach(g => g.items.forEach(it => flat.push({ it, g: g.g })));
+  const pos = Math.max(0, flat.findIndex(f => f.it === explainSel));
   const web = !!explainSel.web;
-  let h = topBar() + (web ? '<div class="wrap xp wsw wsw-web" style="max-width:1760px"><div class="ws ws-x">'
-    : '<div class="wrap xp wsw" style="max-width:1700px"><div class="ws ws-x">');
-  h += '<nav class="card xlist ws-task" aria-label="الأمثلة"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '" style="width:auto;display:inline-flex">' + esc(MEETINGS[k].label ? "عطلة" : "لقاء " + k) + "</button>").join("") + "</div>" + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
+  // one slim bar instead of the long side list: meeting, the example picker, previous / next
+  const bar = '<div class="xbar"><div class="xmts">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '">' + esc(MEETINGS[k].label ? "عطلة" : "لقاء " + k) + "</button>").join("") + "</div>" +
+    '<div class="xnav"><button class="btn sm ghost" id="xprev"' + (pos === 0 ? " disabled" : "") + '>→ السابق</button>' +
+    '<button class="xpick" id="xpick" aria-expanded="false" aria-controls="xlist"><span class="xg">' + esc(flat[pos].g) + '</span><b><bdi>' + esc(explainSel.t) + '</bdi></b><span class="xn">' + (pos + 1) + " من " + flat.length + "</span><span aria-hidden=\"true\">▾</span></button>" +
+    '<button class="btn sm ghost" id="xnext"' + (pos === flat.length - 1 ? " disabled" : "") + ">التالي ←</button></div></div>" +
+    '<nav class="card xlist" id="xlist" hidden aria-label="الأمثلة">' + groups.map((g, gi) => '<div class="xgrp"><div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("") + "</div>").join("") + "</nav>";
+  let h = topBar() + '<div class="wrap xp wsw' + (web ? " wsw-web" : "") + '" style="max-width:1760px;position:relative">' + bar;
+  if(web) h += '<div class="ws-main"><div id="xwl"></div><div class="small muted ws-tip">بتقدر تعدّل الملفات هون قدام الصف. التغيير ما بينحفظ.</div></div></div>';
+  else h += '<div class="ws-main"><section class="ws-code"><div id="xed"></div><div class="ws-acts"><button class="btn pri" id="xrun" style="font-size:20px">شغّل</button><button class="btn ghost" id="xreset">رجّع الكود</button></div></section>' + SPLIT +
+    '<section class="card viz ws-viz"><div id="xviz"></div></section></div></div>';
+  app.innerHTML = h; setNet(); slimTop(app);
+  const pick = it => { explainSel = it; renderExplain(); };
+  app.querySelectorAll("[data-xm]").forEach(b => b.onclick = () => { explainM = MEETINGS[parseInt(b.dataset.xm)]; explainSel = null; renderExplain(); });
+  app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); pick(groups[g].items[i]); });
+  $("#xprev").onclick = () => { if(pos > 0) pick(flat[pos - 1].it); };
+  $("#xnext").onclick = () => { if(pos < flat.length - 1) pick(flat[pos + 1].it); };
+  const list = $("#xlist"), pk = $("#xpick");
+  const openList = on => { list.hidden = !on; pk.setAttribute("aria-expanded", on ? "true" : "false"); if(on){ const cur = list.querySelector("button.on"); cur && cur.focus({ preventScroll: true }); } };
+  pk.onclick = e => { e.stopPropagation(); openList(list.hidden); };
+  list.onclick = e => e.stopPropagation();
+  document.onclick = () => { if(!list.hidden) openList(false); };
+  list.onkeydown = e => { if(e.key === "Escape"){ openList(false); pk.focus(); } };
   if(web){
-    h += '<div class="ws-main"><div id="xwl"></div><div class="small muted ws-tip">بتقدر تعدّل الملفات هون قدام الصف. التغيير ما بينحفظ.</div></div></div></div>';
-    app.innerHTML = h; setNet();
     const files = Object.assign({}, explainSel.web.files); const order = Object.keys(files);
     new WebLab($("#xwl"), { big: true, files: () => files, order: () => order, start: explainSel.web.start || "/", selected: explainSel.web.sel || order[order.length - 1],
       meta: n => ({ canEdit: true, badge: "", note: "" }), onEdit: (n, v) => { files[n] = v; } });
-    app.querySelectorAll("[data-xm]").forEach(b => b.onclick = () => { explainM = MEETINGS[parseInt(b.dataset.xm)]; explainSel = null; renderExplain(); });
-    app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); explainSel = groups[g].items[i]; renderExplain(); });
     return;
   }
-  h += '<div class="ws-main"><section class="ws-code"><div id="xed"></div><div class="ws-acts"><button class="btn pri" id="xrun" style="font-size:20px">شغّل</button><button class="btn ghost" id="xreset">رجّع الكود</button><span class="small muted">بتقدر تعدّل الكود هون قدام الصف.</span></div></section>' + SPLIT;
-  h += '<section class="card viz ws-viz"><div id="xviz"></div></section></div></div></div>';
-  app.innerHTML = h; setNet(); bindSplit(app);
-  const ed = new Editor($("#xed"), { code: explainSel.c, name: "main.py", fs: innerHeight < 820 ? 20 : 26 });
+  bindSplit(app);
+  const ed = new Editor($("#xed"), { code: explainSel.c, name: "main.py", fs: 26, minFs: 15 });
   const viz = new Viz($("#xviz"), ed, {}); ed.dock(document.querySelector(".ws-code .ws-acts"));
-  app.querySelectorAll("[data-xm]").forEach(b => b.onclick = () => { explainM = MEETINGS[parseInt(b.dataset.xm)]; explainSel = null; renderExplain(); });
-  app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); explainSel = groups[g].items[i]; renderExplain(); });
   $("#xrun").onclick = async () => { viz.wait("بنجهّز بايثون…"); try{ const code = ed.value; const r = await Py.trace(code); viz.load(r, code); }catch(e){ viz.wait("بايثون ما اشتغل. اعمل تحديث للصفحة."); } };
   $("#xreset").onclick = () => { ed.value = explainSel.c; viz.D = []; viz.render(); };
 }
@@ -2082,7 +2186,7 @@ class WebLab {
       '<div class="wl-tabs"></div><div class="wl-own small muted"></div><div class="wl-ed"></div>' +
       '<div class="wl-acts"><button class="btn pri" data-w="run">شغّل الموقع</button>' + o.extra + '</div>' +
       '<div class="wl-res"><div class="wl-hit"></div><div class="wl-err"></div>' +
-      '<div class="small muted" style="margin-top:10px;font-weight:700">سجل الخادم (print)</div><div class="out wl-log"><span dir="rtl" style="color:#7F9C99;font-family:Tajawal,sans-serif">فاضي</span></div></div></section></div>';
+      '<div class="wl-logbox" hidden><div class="small muted" style="margin-top:10px;font-weight:700">سجل الخادم (print)</div><div class="out wl-log"></div></div></div></section></div>';
     const q = s => this.host.querySelector(s);
     this.frame = q(".wl-frame"); this.url = q(".wl-url"); this.reqs = q(".wl-reqs");
     q('[data-w="go"]').onclick = () => this.go(this.url.value || "/", true);
@@ -2107,8 +2211,10 @@ class WebLab {
     if(!(n in this.o.files())) n = this.o.order()[0];
     this.sel = n; this.tabs(); const m = this.o.meta(n);
     this.host.querySelector(".wl-own").innerHTML = m.note || "";
-    this.ed = new Editor(this.host.querySelector(".wl-ed"), { code: this.o.files()[n] || "", ro: !m.canEdit, name: n, fs: this.o.big ? (innerHeight < 820 ? 17 : 22) : 15, lang: /\.html$/.test(n) ? "html" : "py",
+    const acts = this.host.querySelector(".wl-acts"); if(acts) acts.remove();
+    this.ed = new Editor(this.host.querySelector(".wl-ed"), { code: this.o.files()[n] || "", ro: !m.canEdit, name: n, fs: this.o.big ? 22 : 15, minFs: this.o.big ? 13 : 12, lang: /\.html$/.test(n) ? "html" : "py",
       onChange: v => { this.o.onEdit && this.o.onEdit(n, v); } });
+    if(acts) this.ed.dock(acts);
   }
   sync(){ // teammates changed files: refresh tabs, and the open file if I can't edit it
     this.tabs(); const m = this.o.meta(this.sel);
@@ -2143,7 +2249,7 @@ class WebLab {
     er.innerHTML = (r.err ? '<div class="errbox">' + explainWebErr(r.err, r.routes) + "</div>" : "") + warn;
     if(r.err && r.err.file === this.sel && this.ed) this.ed.mark([{ line: r.err.line, kind: "err" }]); else if(this.ed) this.ed.mark([]);
     const log = this.host.querySelector(".wl-log"), txt = (r.loadlog || "") + (r.log || "");
-    if(txt) log.textContent = txt;
+    if(txt){ log.textContent = txt; this.host.querySelector(".wl-logbox").hidden = false; }
     return r;
   }
   routes(list){
@@ -2202,7 +2308,7 @@ class WebTaskUI {
     h += '<div class="wrap wsw wsw-web" style="max-width:1760px"><div class="ws-head"><button class="btn sm ghost" id="back">← رجوع</button><h1>' + esc(t.title) + '</h1><span class="tag" style="color:' + L.c + ";background:" + L.bg + '">' + L.t + '</span><span class="pill">' + KIND[t.kind] + '</span><span id="stat"></span></div>';
     h += '<div class="ws ws-w"><section class="card panel ws-task"><h3>المهمة</h3><div class="prompt">' + fmtT(t.prompt) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="chk">افحصوا</button><button class="btn ghost" id="rst">من الأول</button></div><div id="result"></div><div id="hints" style="margin-top:10px"></div><div id="mmsg"></div></section>' +
       '<div class="ws-main"><div id="wl"></div></div></div></div>';
-    app.innerHTML = h; setNet();
+    app.innerHTML = h; setNet(); slimTop(app);
     $("#back").onclick = () => { saveMine(true); curTask = null; taskUI = null; WL_ACTIVE = null; renderStudent(); };
     $("#chk").onclick = () => this.check();
     $("#rst").onclick = () => { if(!confirm("ترجعوا الملفات لأولها؟")) return; this.files = Object.assign({}, t.files); const s = tsOf(t.id); s.files = {}; saveMine(); this.mount(); };
@@ -2247,7 +2353,7 @@ class MyDataUI {
       '<h3 style="margin-top:18px">2. المطلوب</h3><div class="prompt">' + fmtT(sec.prompt || "") + '</div><div id="result"></div></section>' +
       '<div class="ws-main"><section class="ws-code"><div id="ed"></div><div class="ws-acts"><button class="btn tl" id="run">شغّلوا</button><button class="btn pri" id="chk">افحصوا</button></div></section>' + SPLIT +
       '<section class="card viz ws-viz"><div id="viz"></div></section></div></div></div>';
-    app.innerHTML = h; setNet(); bindSplit(app);
+    app.innerHTML = h; setNet(); slimTop(app); bindSplit(app);
     $("#back").onclick = () => { this.save(true); curTask = null; taskUI = null; renderStudent(); };
     this.drawTopics(); this.mountEd();
     $("#run").onclick = () => this.run(); $("#chk").onclick = () => this.check(); this.update();
@@ -2332,7 +2438,7 @@ class TeamUI {
       h += '<div class="part"><div><b>جزئك: ' + esc(P.t) + '</b> <code>' + esc(P.path) + '</code> · الملفات: ' + P.files.map(f => '<code>' + esc(f) + "</code>").join(" و") + '</div><ol class="steps">' + P.steps.map(s => "<li>" + fmtT(s) + "</li>").join("") + '</ol><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" id="pchk">افحصوا جزئي</button>' + (this.sec.frontend ? '<button class="btn tl sm" id="apiP">انسخ وصف الـ API للتشات بوت</button><button class="btn ghost sm" id="ex3">اشرح 3 أسطر</button>' : "") + '</div><div id="pres"></div></div>'; }
     else if(!view) h += '<div class="res info">لسا ما إلك جزء. احكوا مع المرشد.</div>';
     h += view ? '</section><div class="ws-main"><div id="wl"></div></div><div id="modal"></div></div>' : '</section><div class="ws-main"><div id="wl"></div></div></div><div id="modal"></div></div>';
-    app.innerHTML = h; setNet();
+    app.innerHTML = h; setNet(); slimTop(app);
     if($("#back")) $("#back").onclick = () => { this.flush(); curTask = null; taskUI = null; WL_ACTIVE = null; renderStudent(); };
     if($("#pchk")) $("#pchk").onclick = () => this.check(part);
     if($("#apiP")) $("#apiP").onclick = () => this.apiPrompt();
