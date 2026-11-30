@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js"></script>
 <style>
 :root{--bg:#F6F8F7;--card:#fff;--ink:#12302F;--dark:#0E4B4A;--teal:#1F8A87;--orange:#F0A030;--line:#DCE6E4;--muted:#4A5C5A;--soft:#EEF3F3;--red:#C62F27;--redbg:#FCE8E6;--green:#1E7A44;--greenbg:#E6F5EC;--code:#12302F;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -229,6 +228,8 @@ const EXPLAIN = [
     { t: "4 · ترتيب elif", c: "score = 85\nif score > 50:\n    print(\"C\")\nelif score > 80:\n    print(\"A\")\nelse:\n    print(\"F\")" },
     { t: "5 · نسخ القيمة", c: "a = 3\nb = a\na = 10\nprint(b)" } ] },
   { g: "for", items: [
+    { t: "0 · 5 مرات بالنسخ", c: "print(\"Jerutech\")\nprint(\"Jerutech\")\nprint(\"Jerutech\")\nprint(\"Jerutech\")\nprint(\"Jerutech\")" },
+    { t: "0 · 1000 مرة بسطرين", c: "for i in range(1000):\n    print(\"Jerutech\")" },
     { t: "1 · العدّاد i", c: "for i in range(4):\n    print(i)" },
     { t: "2 · مثلث من 0", c: "for i in range(4):\n    print(\"★\" * i)" },
     { t: "3 · مثلث من 1", c: "for i in range(1, 5):\n    print(\"★\" * i)" },
@@ -319,22 +320,64 @@ function setNet(){
 }
 
 /* ---------------- python engine (Pyodide) ---------------- */
-const ENGINE_PY = "import sys, io, json, traceback\n\nclass _Too(BaseException):\n    pass\n\n_MAXSTEPS = 3000\n_MAXLINES = 200000\n\ndef _typ(v):\n    if v is None: return 'none'\n    if isinstance(v, bool): return 'bool'\n    if isinstance(v, int): return 'int'\n    if isinstance(v, float): return 'float'\n    if isinstance(v, str): return 'str'\n    if isinstance(v, list): return 'list'\n    if isinstance(v, dict): return 'dict'\n    if callable(v): return 'func'\n    return 'other'\n\ndef _fmt(v):\n    t = _typ(v)\n    if t == 'func':\n        return getattr(v, '__name__', 'f') + '()'\n    try:\n        r = repr(v)\n    except Exception:\n        r = '?'\n    if len(r) > 60:\n        r = r[:57] + '...'\n    return r\n\ndef _frames(frame):\n    chain = []\n    f = frame\n    while f is not None:\n        if f.f_code.co_filename == '<lab>':\n            chain.append(f)\n        f = f.f_back\n    chain.reverse()\n    out = []\n    for fr in chain:\n        nm = fr.f_code.co_name\n        if nm == '<module>':\n            items = [(k, v) for k, v in fr.f_globals.items() if not k.startswith('_')]\n            out.append({'name': '', 'vars': [[k, _fmt(v), _typ(v)] for k, v in items]})\n        elif not nm.startswith('<'):\n            out.append({'name': nm, 'vars': [[k, _fmt(v), _typ(v)] for k, v in fr.f_locals.items()]})\n    return out\n\ndef _tbline(e):\n    if isinstance(e, SyntaxError):\n        return e.lineno or 0\n    ln = 0\n    for fs in traceback.extract_tb(e.__traceback__):\n        if fs.filename == '<lab>':\n            ln = fs.lineno\n    return ln\n\ndef _err(e):\n    return {'type': type(e).__name__, 'msg': str(e), 'line': _tbline(e)}\n\ndef lab_trace(src):\n    steps = []\n    buf = io.StringIO()\n    g = {'__name__': '__main__'}\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'steps': [], 'out': '', 'err': _err(e)})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        nm = frame.f_code.co_name\n        if nm.startswith('<') and nm != '<module>':\n            return None\n        if ev in ('call', 'line', 'return'):\n            if len(steps) >= _MAXSTEPS:\n                raise _Too()\n            st = {'line': frame.f_lineno, 'ev': ev, 'fn': nm, 'frames': _frames(frame), 'out': buf.getvalue()}\n            if ev == 'return' and nm != '<module>':\n                st['ret'] = _fmt(arg)\n                st['rtyp'] = _typ(arg)\n            steps.append(st)\n        return tr\n\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': steps[-1]['line'] if steps else 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'steps': steps, 'out': buf.getvalue(), 'err': err})\n\ndef lab_test(src, tests_json):\n    tests = json.loads(tests_json)\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'err': _err(e), 'res': []})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES:\n            raise _Too()\n        return tr\n\n    res = []\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n        for t in tests:\n            try:\n                got = eval(compile(t['call'], '<lab>', 'eval'), g)\n                exp = eval(t['exp'], {})\n                res.append({'ok': bool(got == exp), 'got': _fmt(got)})\n            except _Too:\n                res.append({'ok': False, 'got': 'Timeout'})\n            except BaseException as e:\n                res.append({'ok': False, 'got': type(e).__name__})\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'err': err, 'res': res})\n";
+const ENGINE_PY = "import sys, io, json, traceback, time\n\nclass _Too(BaseException):\n    pass\n\n_MAXSTEPS = 3000\n_MAXLINES = 200000\n_MAXSEC = 3.0\n\ndef _typ(v):\n    if v is None: return 'none'\n    if isinstance(v, bool): return 'bool'\n    if isinstance(v, int): return 'int'\n    if isinstance(v, float): return 'float'\n    if isinstance(v, str): return 'str'\n    if isinstance(v, list): return 'list'\n    if isinstance(v, dict): return 'dict'\n    if callable(v): return 'func'\n    return 'other'\n\ndef _fmt(v):\n    t = _typ(v)\n    if t == 'func':\n        return getattr(v, '__name__', 'f') + '()'\n    try:\n        r = repr(v)\n    except Exception:\n        r = '?'\n    if len(r) > 60:\n        r = r[:57] + '...'\n    return r\n\ndef _frames(frame):\n    chain = []\n    f = frame\n    while f is not None:\n        if f.f_code.co_filename == '<lab>':\n            chain.append(f)\n        f = f.f_back\n    chain.reverse()\n    out = []\n    for fr in chain:\n        nm = fr.f_code.co_name\n        if nm == '<module>':\n            items = [(k, v) for k, v in fr.f_globals.items() if not k.startswith('_')]\n            out.append({'name': '', 'vars': [[k, _fmt(v), _typ(v)] for k, v in items]})\n        elif not nm.startswith('<'):\n            out.append({'name': nm, 'vars': [[k, _fmt(v), _typ(v)] for k, v in fr.f_locals.items()]})\n    return out\n\ndef _tbline(e):\n    if isinstance(e, SyntaxError):\n        return e.lineno or 0\n    ln = 0\n    for fs in traceback.extract_tb(e.__traceback__):\n        if fs.filename == '<lab>':\n            ln = fs.lineno\n    return ln\n\ndef _err(e):\n    return {'type': type(e).__name__, 'msg': str(e), 'line': _tbline(e)}\n\ndef lab_trace(src):\n    steps = []\n    buf = io.StringIO()\n    g = {'__name__': '__main__'}\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'steps': [], 'out': '', 'err': _err(e)})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        nm = frame.f_code.co_name\n        if nm.startswith('<') and nm != '<module>':\n            return None\n        if ev in ('call', 'line', 'return'):\n            if len(steps) >= _MAXSTEPS:\n                raise _Too()\n            st = {'line': frame.f_lineno, 'ev': ev, 'fn': nm, 'frames': _frames(frame), 'out': buf.getvalue()}\n            if ev == 'return' and nm != '<module>':\n                st['ret'] = _fmt(arg)\n                st['rtyp'] = _typ(arg)\n            steps.append(st)\n        return tr\n\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': steps[-1]['line'] if steps else 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'steps': steps, 'out': buf.getvalue(), 'err': err})\n\ndef lab_test(src, tests_json):\n    tests = json.loads(tests_json)\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    t0 = time.monotonic()\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'err': _err(e), 'res': []})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n\n    res = []\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n        for t in tests:\n            if res and res[-1]['got'] == 'Timeout':\n                res.append({'ok': False, 'got': 'Timeout'})\n                continue\n            sys.settrace(tr)\n            try:\n                got = eval(compile(t['call'], '<lab>', 'eval'), g)\n                exp = eval(t['exp'], {})\n                res.append({'ok': bool(got == exp), 'got': _fmt(got)})\n            except _Too:\n                res.append({'ok': False, 'got': 'Timeout'})\n            except BaseException as e:\n                res.append({'ok': False, 'got': type(e).__name__})\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'err': err, 'res': res})\n";
+const WORKER_SRC = [
+  'let py = null, err = null;',
+  'const ready = (async () => {',
+  '  try { importScripts(self.PYO + "pyodide.js"); py = await loadPyodide({ indexURL: self.PYO, stdin: () => null }); py.runPython(self.ENGINE); }',
+  '  catch (e) { err = String(e); }',
+  '})();',
+  'onmessage = async (e) => {',
+  '  const d = e.data;',
+  '  if (d.init) { self.PYO = d.PYO; self.ENGINE = d.ENGINE; await ready.catch(()=>{}); postMessage({ ready: !err, err }); return; }',
+  '  try { await ready; if (err) throw new Error(err);',
+  '    py.globals.set("_src", d.src);',
+  '    let r; if (d.op === "trace") r = py.runPython("lab_trace(_src)"); else { py.globals.set("_tj", JSON.stringify(d.tests)); r = py.runPython("lab_test(_src, _tj)"); }',
+  '    postMessage({ id: d.id, r });',
+  '  } catch (x) { postMessage({ id: d.id, fail: String(x) }); }',
+  '};'
+].join("\n");
 const Py = {
-  ready: false, loading: null, py: null,
+  ready: false, loading: null, w: null, seq: 0, wait: {},
   load(){
     if(this.loading) return this.loading;
-    this.loading = (async () => {
-      if(!window.loadPyodide) throw new Error("no pyodide");
-      this.py = await loadPyodide({ indexURL: PYO, stdout: () => {}, stderr: () => {} });
-      this.py.runPython(ENGINE_PY);
-      this.ready = true; document.querySelectorAll(".pyst").forEach(e => e.remove()); onPyReady();
-    })();
-    this.loading.catch(e => { console.warn(e); this.loading = null; });
+    this.loading = new Promise((res, rej) => {
+      let w;
+      try{
+        const boot = "self.PYO=" + JSON.stringify(PYO) + ";self.ENGINE=" + JSON.stringify(ENGINE_PY) + ";\n";
+        const url = URL.createObjectURL(new Blob([boot + WORKER_SRC], { type: "text/javascript" }));
+        w = new Worker(url);
+      }catch(e){ rej(e); return; }
+      this.w = w;
+      const t = setTimeout(() => rej(new Error("python load timeout")), 90000);
+      w.onmessage = e => {
+        const d = e.data;
+        if(d.ready !== undefined){ clearTimeout(t); if(d.ready){ this.ready = true; document.querySelectorAll(".pyst").forEach(x => x.remove()); onPyReady(); res(); } else rej(new Error(d.err)); return; }
+        const cb = this.wait[d.id]; if(!cb) return; delete this.wait[d.id]; cb(d);
+      };
+      w.onerror = e => { clearTimeout(t); rej(new Error(e.message || "worker error")); };
+      w.postMessage({ init: true, PYO, ENGINE: ENGINE_PY });
+    });
+    this.loading.catch(e => { console.warn(e); this.loading = null; this.ready = false; if(this.w){ this.w.terminate(); this.w = null; } });
     return this.loading;
   },
-  async trace(src){ await this.load(); this.py.globals.set("_src", src); return JSON.parse(this.py.runPython("lab_trace(_src)")); },
-  async test(src, tests){ await this.load(); this.py.globals.set("_src", src); this.py.globals.set("_tj", JSON.stringify(tests)); return JSON.parse(this.py.runPython("lab_test(_src, _tj)")); }
+  restart(){ if(this.w) this.w.terminate(); this.w = null; this.ready = false; this.loading = null;
+    for(const k in this.wait){ this.wait[k]({ timeout: true }); delete this.wait[k]; } this.load().catch(() => {}); },
+  async call(msg, ms){
+    await this.load();
+    const id = ++this.seq;
+    return new Promise(res => {
+      const tm = setTimeout(() => { delete this.wait[id]; this.restart(); res({ timeout: true }); }, ms);
+      this.wait[id] = d => { clearTimeout(tm); res(d); };
+      this.w.postMessage(Object.assign({ id }, msg));
+    });
+  },
+  async trace(src){ const d = await this.call({ op: "trace", src }, 8000);
+    if(d.timeout) return { steps: [], out: "", err: { type: "Timeout", msg: "", line: 0 } };
+    if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); },
+  async test(src, tests){ const d = await this.call({ op: "test", src, tests }, 8000);
+    if(d.timeout) return { err: { type: "Timeout", msg: "", line: 0 }, res: [] };
+    if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); }
 };
 let pyWaiters = [];
 function onPyReady(){ pyWaiters.forEach(f => f()); pyWaiters = []; }
@@ -361,6 +404,7 @@ function explainErr(e){
   }
   else if(e.type === "IndexError") a = "الخانة مش موجودة. الترقيم بيبلّش من 0.";
   else if(e.type === "ZeroDivisionError") a = "ما في قسمة على صفر.";
+  else if(e.type === "EOFError" || e.type === "OSError") a = "<code>input()</code> ما بتشتغل بهاد المختبر لسا. حطّوا القيمة بالكود مباشرة.";
   else a = "صار خطأ. اقرأوا السطر الأحمر منيح.";
   return "<b class=\"ltr\">" + esc(e.type === "Timeout" ? "وقت طويل" : e.type) + "</b>" + (e.line ? " · سطر " + e.line : "") + "<br>" + a;
 }
@@ -528,7 +572,7 @@ async function boot(){
   if(location.hash !== "#screen" && location.hash !== "#mentor") setTimeout(() => Py.load().catch(() => {}), 300);
 }
 function readAll(){ roster = Store.get(PRE + "roster"); control = Store.get(PRE + "control"); teams = Store.get(PRE + "teams"); }
-let rT = null, lastRoster = "";
+let rT = null, lastRoster = "", mentorBuilt = false;
 function onData(p){
   readAll();
   if(me && p === PRE + "msg/" + me.id){ const m = Store.get(p); if(m && m.at && (!msg || m.at !== msg.at)){ msg = m; toast("رسالة من المرشد: " + m.text, 7000); if(taskUI) taskUI.showMsg(); } }
@@ -537,7 +581,7 @@ function onData(p){
 function route(){
   const h = location.hash;
   view = h === "#mentor" ? "mentor" : h.startsWith("#explain") ? "explain" : h === "#screen" ? "screen" : "student";
-  curTask = null; taskUI = null; render();
+  curTask = null; taskUI = null; mentorBuilt = false; render();
 }
 function render(){
   if(view === "mentor") return renderMentor();
@@ -547,7 +591,8 @@ function render(){
 }
 function refresh(p){
   if(view === "student"){
-    if(curTask && taskUI) taskUI.update();
+    if(curTask && taskUI && me && myDoc && myDoc.sessionId !== sessionId()){ curTask = null; taskUI = null; renderStudent(); toast("المرشد بلّش جلسة جديدة."); }
+    else if(curTask && taskUI) taskUI.update();
     else if(!loadMe()){ const rj = JSON.stringify(students()); if(rj !== lastRoster){ lastRoster = rj; renderStudent(); } }
     else renderStudent();
   }
@@ -614,7 +659,7 @@ function ensureMyDoc(){
   if(!myDoc || myDoc.sessionId !== sessionId()){ myDoc = { name: me.name, sessionId: sessionId(), tasks: {}, seen: Date.now() }; Store.set(PRE + "st/" + me.id, myDoc); }
 }
 let saveT = null;
-function saveMine(now){ clearTimeout(saveT); const f = () => { myDoc.seen = Date.now(); Store.set(PRE + "st/" + me.id, myDoc); }; if(now) f(); else saveT = setTimeout(f, 1500); }
+function saveMine(now){ clearTimeout(saveT); const f = () => { myDoc.seen = Date.now(); Store.set(PRE + "st/" + me.id, myDoc); }; if(now) f(); else saveT = setTimeout(f, 4000); }
 function tsOf(tid){ myDoc.tasks = myDoc.tasks || {}; if(!myDoc.tasks[tid]) myDoc.tasks[tid] = { s: "work", tries: 0, fails: 0, hints: 0, t0: Date.now() }; return myDoc.tasks[tid]; }
 
 function openTask(tid){ curTask = TASKS.find(x => x.id === tid); if(!curTask) return; window.scrollTo(0, 0); taskUI = new TaskUI(curTask); }
@@ -731,14 +776,14 @@ function renderMentor(soft){
     app.innerHTML = topBar() + '<div class="wrap"><div class="card login"><h1 style="font-size:26px">لوحة المرشد</h1><label class="field">الرمز<input id="pin" type="password" inputmode="numeric" dir="ltr"></label><button class="btn dk" id="pgo" style="width:100%;margin-top:14px">ادخل</button><div id="perr"></div></div></div>';
     setNet(); $("#pgo").onclick = () => { if(btoa($("#pin").value.trim()) === MENTOR_KEY){ mentorOk = true; sessionStorage.setItem("lab7:m", "1"); renderMentor(); } else $("#perr").innerHTML = '<div class="res no">الرمز غلط.</div>'; }; return;
   }
-  if(soft && document.activeElement && ["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName) && document.activeElement.closest(".keep")) { drawMentorLive(); return; }
+  if(soft && mentorBuilt && $("#live")){ autoAssign(); syncMentor(); drawMentorLive(); return; }
   if(!control){ control = { open: { for: false, race: false }, teamCount: 6, sessionId: uid() }; Store.set(PRE + "control", control); }
   autoAssign();
   const list = students();
   let h = topBar('<a class="btn sm ghost" href="#explain" target="_blank">وضع الشرح</a><a class="btn sm ghost" href="#screen" target="_blank">شاشة العرض</a>');
   h += '<div class="wrap"><h1 style="font-size:28px;color:var(--dark);margin-bottom:14px">لوحة المرشد · لقاء 7</h1>';
   h += '<div class="grid-home">';
-  h += '<section class="card keep"><h2 style="font-size:20px">1. قائمة الطلاب</h2><p class="muted small">اسم بكل سطر. الرموز بتنعمل لحالها، والقديمة ما بتتغيّر.</p><textarea id="names" dir="auto" rows="7" style="width:100%;padding:10px;border:2px solid #C9D6D4;border-radius:12px">' + esc(list.map(s => s.name).join("\n")) + '</textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm dk" id="saveNames">احفظ القائمة</button><button class="btn sm ghost" id="printCodes">اطبع الرموز</button></div></section>';
+  h += '<section class="card keep"><h2 style="font-size:20px">1. قائمة الطلاب</h2><p class="muted small">اسم بكل سطر. الرموز بتنعمل لحالها، والقديمة ما بتتغيّر.</p><textarea id="names" dir="auto" rows="7" style="width:100%;padding:10px;border:2px solid #C9D6D4;border-radius:12px">' + esc(list.map(s => s.name).join("\n")) + '</textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm dk" id="saveNames">احفظ القائمة</button><button class="btn sm ghost" id="printCodes">اطبع أوراق الدخول</button></div></section>';
   h += '<section class="card keep"><h2 style="font-size:20px">2. فتح الأجزاء</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">' +
     SECTIONS.map(s => '<label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" data-open="' + s.id + '"' + (sectionOpen(s.id) ? " checked" : "") + ' style="width:22px;height:22px"> ' + s.title + "</label>").join("") +
     '</div><h2 style="font-size:20px;margin-top:18px">3. فرق السباق</h2><div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><label class="small" style="font-weight:700">عدد الفرق <input id="tc" type="number" min="2" max="10" value="' + teamCount() + '" style="width:70px;padding:8px;border:2px solid #C9D6D4;border-radius:10px"></label><button class="btn sm dk" id="shuffle">وزّع الفرق عشوائي</button></div><p class="muted small">بيتوزّع اللي دخلوا. اللي بيدخل بعدين بيروح للفريق الأصغر (خلّوا هاي الصفحة مفتوحة).</p>' +
@@ -753,7 +798,11 @@ function renderMentor(soft){
   $("#tc").onchange = () => { control.teamCount = Math.max(2, Math.min(10, parseInt($("#tc").value) || 6)); Store.set(PRE + "control", control); };
   $("#shuffle").onclick = shuffleTeams; $("#copyRes").onclick = copyResults;
   $("#newS").onclick = () => { if(!confirm("جلسة جديدة بتمسح شغل كل الطلاب والفرق. القائمة والرموز بيضلّوا. متأكدين؟")) return; newSession(); };
-  drawMentorLive();
+  mentorBuilt = true; drawMentorLive();
+}
+function syncMentor(){
+  document.querySelectorAll("[data-open]").forEach(c => { c.checked = sectionOpen(c.dataset.open); });
+  const tc = $("#tc"); if(tc && document.activeElement !== tc) tc.value = teamCount();
 }
 function drawMentorLive(){
   const list = students(); const box = $("#live"); if(!box) return;
@@ -799,10 +848,14 @@ function saveNames(){
   roster = { students: next }; Store.set(PRE + "roster", roster); toast("انحفظت " + next.length + " أسماء"); renderMentor();
 }
 function printCodes(){
-  const w = window.open("", "_blank"); if(!w) return;
-  w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>رموز الطلاب</title><style>body{font-family:Tajawal,Arial;padding:24px}td{border:1px solid #999;padding:8px 14px;font-size:18px}</style></head><body><h2>مختبر Jerutech · رموز الطلاب</h2><table>' +
-    students().slice().sort((a, b) => a.name.localeCompare(b.name, "ar")).map(s => "<tr><td>" + esc(s.name) + '</td><td style="font-family:monospace;letter-spacing:4px">' + s.code + "</td></tr>").join("") + "</table></body></html>");
-  w.document.close(); w.print();
+  const w = window.open("", "_blank"); if(!w){ toast("المتصفح منع النافذة. اسمحوا بالنوافذ المنبثقة (pop-ups)."); return; }
+  const link = location.origin + location.pathname;
+  const slips = students().slice().sort((a, b) => a.name.localeCompare(b.name, "ar")).map(s =>
+    '<div class="slip"><div class="nm">' + esc(s.name) + '</div><div class="lb">الرمز</div><div class="cd">' + s.code + '</div><div class="lb">افتحوا على اللابتوب:</div><div class="ln">' + esc(link.replace(/^https:\/\//, "")) + "</div></div>").join("");
+  w.document.write('<html dir="rtl"><head><meta charset="utf-8"><title>رموز الطلاب</title><style>@page{size:A4;margin:10mm}body{font-family:Tajawal,Arial,sans-serif;margin:0}' +
+    '.g{display:grid;grid-template-columns:repeat(3,1fr);gap:0}.slip{border:1px dashed #888;padding:5mm 4mm;text-align:center;height:52mm;box-sizing:border-box;break-inside:avoid}' +
+    '.nm{font-size:16pt;font-weight:800;color:#0E4B4A}.lb{font-size:9pt;color:#555;margin-top:2mm}.cd{font-family:monospace;font-size:26pt;font-weight:700;letter-spacing:6px}.ln{font-family:monospace;font-size:8.5pt;direction:ltr;word-break:break-all}</style></head><body><div class="g">' + slips + "</div></body></html>");
+  w.document.close(); setTimeout(() => w.print(), 400);
 }
 function shuffleTeams(){
   const n = teamCount(); const ids = students().filter(s => { const d = stDoc(s.id); return d && d.sessionId === sessionId(); }).map(s => s.id);
