@@ -222,6 +222,9 @@ const KIND = { predict: "توقّع وشغّل", choice: "توقّع واختا�
 
 const EXPLAIN = [
   { g: "مراجعة", items: [
+    { t: "أ · المتغير علبة", c: "x = 10\nx = x + 1\nprint(x)" },
+    { t: "ب · النوع مهم", c: "print(\"ha\" * 3)\nprint(2 * 3)" },
+    { t: "ج · من فوق لتحت", c: "temp = 30\nif temp > 25:\n    print(\"Hot\")\nelif temp > 15:\n    print(\"Nice\")\nelse:\n    print(\"Cold\")" },
     { t: "1 · x = x + 2", c: "x = 5\nx = x + 2\nprint(x)" },
     { t: "2 · نص × عدد", c: "print(\"5\" * 2)" },
     { t: "3 · المروحة", c: "temp = 20\nif temp >= 28:\n    print(\"Fan on\")\nelse:\n    print(\"Fan off\")" },
