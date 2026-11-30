@@ -592,14 +592,15 @@ function renderStudent(){
   $("#out").onclick = () => { LS.del(ME_KEY); me = null; render(); };
   app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => openTask(b.dataset.t));
 }
+const FOOT = '<nav aria-label="روابط" style="display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:15px"><a href="#mentor">لوحة المرشد</a><a href="#explain">وضع الشرح</a><a href="#screen">شاشة العرض</a></nav>';
 function renderLogin(){
   const app = $("#app"); const list = students(); lastRoster = JSON.stringify(list);
   let h = topBar() + '<div class="wrap"><div class="card login"><h1 style="font-size:28px;color:var(--dark)">أهلا بالمختبر</h1>';
-  if(!list.length){ h += '<p class="muted">المرشد لسا ما جهّز قائمة الأسماء.</p></div></div>'; app.innerHTML = h; setNet(); return; }
+  if(!list.length){ h += '<p class="muted">المرشد لسا ما جهّز قائمة الأسماء.</p></div>' + FOOT + '</div>'; app.innerHTML = h; setNet(); return; }
   h += '<p class="muted" style="margin:6px 0 0">اختاروا اسمكم، واكتبوا الرمز تبعكم (4 أرقام).</p>' +
     '<label class="field">اسمي<select id="who"><option value="">اختاروا…</option>' + list.slice().sort((a, b) => a.name.localeCompare(b.name, "ar")).map(s => '<option value="' + s.id + '">' + esc(s.name) + "</option>").join("") + "</select></label>" +
     '<label class="field">الرمز<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" dir="ltr" style="letter-spacing:8px;text-align:center;font-family:var(--mono)"></label>' +
-    '<button class="btn pri" id="go" style="width:100%;margin-top:16px">ادخلوا</button><div id="lerr"></div></div></div>';
+    '<button class="btn pri" id="go" style="width:100%;margin-top:16px">ادخلوا</button><div id="lerr"></div></div>' + FOOT + '</div>';
   app.innerHTML = h; setNet();
   $("#go").onclick = () => {
     const id = $("#who").value, c = $("#code").value.trim(); const s = list.find(x => x.id === id);
