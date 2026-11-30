@@ -41,7 +41,7 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .task-grid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:1100px){.task-grid{grid-template-columns:1fr}}
 .panel h3{font-size:18px;margin-bottom:10px}
-.prompt{font-size:17px;line-height:1.7}
+.prompt{font-size:17px;line-height:1.7;white-space:pre-line}
 .hint{border:2px solid var(--orange);background:#FFF9EE;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.6}
 .msg{border:2px solid var(--teal);background:#EAF6F4;border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.6}
 .res{border-radius:12px;padding:10px 12px;margin-top:10px;font-weight:700;line-height:1.6}
@@ -129,6 +129,47 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .login{max-width:460px;margin:40px auto}
 .field{display:flex;flex-direction:column;gap:6px;font-weight:700;margin-top:12px}
 .field input,.field select,.field textarea{padding:12px;border:2px solid #C9D6D4;border-radius:12px;background:#fff;font-size:17px;min-height:46px}
+/* list of dicts as a table */
+.tbl{border-collapse:collapse;direction:ltr;font-family:var(--mono);font-size:15px;margin:8px auto}
+.tbl th{background:var(--c);color:#fff;padding:3px 9px;font-weight:700}.tbl td{border:1px solid var(--line);padding:4px 9px;white-space:nowrap}
+.tbl td.ix{background:var(--soft);color:var(--muted);font-weight:700}.tbl tr.chg td{background:#FFE2A8}
+.xp .tbl{font-size:22px}
+/* web lab */
+.wl{display:grid;grid-template-columns:minmax(0,1.05fr) 230px minmax(0,1.2fr);gap:14px;align-items:start}
+@media (max-width:1100px){.wl{grid-template-columns:1fr}}
+.wl-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;flex-wrap:wrap}.wl-h b{font-size:18px;color:var(--dark)}
+.wl-addr{display:flex;gap:6px;margin-bottom:8px}.wl-url{flex:1;min-width:0;padding:8px 10px;border:2px solid #C9D6D4;border-radius:10px;font-family:var(--mono);font-size:15px}
+.wl-routes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;direction:ltr;justify-content:flex-end}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 10px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--dark);min-height:30px}
+.wl-frame{width:100%;height:460px;border:2px solid var(--line);border-radius:12px;background:#fff;display:block}
+.wl.big .wl-frame{height:640px}.wl.big .rq{font-size:16px}.wl.big .wl-h b{font-size:24px}
+.wl-lane{background:var(--soft);border-radius:18px;padding:12px;min-height:220px}
+.wl-reqs{display:flex;flex-direction:column;gap:8px}
+.rq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:13px;overflow:hidden}
+.rq-go,.rq-back{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rq-go{animation:rqL .6s ease-out}.rq-back.show{animation:rqR .6s ease-out}
+.rq .ar{font-weight:800;color:var(--orange);font-size:17px}
+.rq-back{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}.rq-back.pend{color:var(--muted)}
+.st{font-weight:800;border-radius:6px;padding:0 6px;font-family:var(--mono)}.st.ok{background:var(--greenbg);color:var(--green)}.st.warn{background:#FFF4E0;color:#8A5208}.st.bad{background:var(--redbg);color:var(--red)}
+@keyframes rqL{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes rqR{from{transform:translateX(-70px);opacity:0}to{transform:none;opacity:1}}
+.wl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.wl-tab{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;min-height:34px}
+.wl-tab.on{border-color:var(--dark);background:var(--dark);color:#fff}.wl-tab.mine{box-shadow:inset 0 -3px 0 var(--orange)}
+.wl-tab.flash{animation:flash 1.4s}
+@keyframes flash{0%,100%{outline:0 solid transparent}25%{outline:4px solid var(--orange)}}
+.wl-own{margin:4px 0}.wl-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lnk{border:0;background:none;color:var(--dark);text-decoration:underline;font-weight:700;padding:0;font-family:var(--mono)}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.topic{display:flex;flex-direction:column;gap:4px;text-align:right;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px}
+.topic.on{border-color:var(--orange);background:#FFF4E0}
+.part{background:#FFF9EE;border:2px solid var(--orange);border-radius:14px;padding:12px;margin-top:12px}
+.steps{margin:8px 0;padding-right:22px;line-height:1.8}
+.members{display:flex;flex-wrap:wrap;gap:6px}
+.tm{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}.tmt td{padding:4px 8px}.tmt select{padding:4px;border:1px solid #C9D6D4;border-radius:8px}
+.tname{font-weight:800;padding:6px 10px;border:2px solid #C9D6D4;border-radius:10px}
+.x3{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}.x3c{background:var(--soft);border-radius:8px;padding:4px 8px;min-height:24px;white-space:pre-wrap}
+.spec{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -227,7 +268,7 @@ const TASKS_7 = [
 ];
 const LVL = { base: { t: "أساس", c: "#4A5C5A", bg: "#EEF3F3" }, bronze: { t: "برونزي", c: "#8A5A22", bg: "#F6E8D8" },
   silver: { t: "فضي", c: "#4E5B61", bg: "#E8ECEE" }, gold: { t: "ذهبي", c: "#7A5A00", bg: "#FBF0C8" } };
-const KIND = { predict: "توقّع وشغّل", choice: "توقّع واختار", parsons: "رتّب الأسطر", edit: "عدّل", fill: "كمّل الناقص", fix: "صلّح الخطأ", write: "اكتب وافحص" };
+const KIND = { predict: "توقّع وشغّل", choice: "توقّع واختار", parsons: "رتّب الأسطر", edit: "عدّل", fill: "كمّل الناقص", fix: "صلّح الخطأ", write: "اكتب وافحص", web: "اكتب وجرّب (ويب)" };
 
 const EXPLAIN_7 = [
   { g: "مراجعة", items: [
@@ -824,12 +865,22 @@ MEETINGS[8] = {
  ]
 };
 
+/* ---------------- content: meetings 9, holiday, 10, 11 (generated by content9.py) ---------------- */
+const TOPICS = [{"id": "movies", "t": "أفلام ومسلسلات", "hint": "category: النوع (action، comedy…)", "extra": "year (سنة الإصدار)", "ex": {"name": "Inception", "category": "action", "rating": 9, "year": 2010}}, {"id": "food", "t": "أكلات ومطاعم", "hint": "category: نوع الأكل", "extra": "price (السعر)", "ex": {"name": "Musakhan", "category": "main", "rating": 9, "price": 45}}, {"id": "books", "t": "كتب", "hint": "category: نوع الكتاب", "extra": "pages (عدد الصفحات)", "ex": {"name": "Harry Potter", "category": "fantasy", "rating": 9, "pages": 320}}, {"id": "sports", "t": "لاعبين وفرق", "hint": "category: المركز أو الفريق", "extra": "goals (أهداف)", "ex": {"name": "Salah", "category": "forward", "rating": 9, "goals": 22}}, {"id": "places", "t": "أماكن للزيارة", "hint": "category: المدينة", "extra": "price (سعر الدخول)", "ex": {"name": "Old City", "category": "Jerusalem", "rating": 10, "price": 0}}, {"id": "shop", "t": "متجر صغير", "hint": "category: القسم", "extra": "price (السعر)", "ex": {"name": "Headphones", "category": "electronics", "rating": 8, "price": 120}}];
+const PARTS = {"home": {"t": "الصفحة الرئيسية", "path": "/", "files": ["home.py", "index.html"], "steps": ["افتحوا `index.html`. هاد القالب (شكل الصفحة). الدالة `home()` بتبعتله `items` و`team`.", "زيدوا `{% for item in items %}` … `{% endfor %}`، وجوّاها `<li>{{ item.name }}<\/li>`.", "خلّوا كل اسم رابط لصفحته: `<a href=\"/item/{{ item.id }}\">{{ item.name }}<\/a>`.", "اكبسوا «افحصوا جزئي»."], "starter": {"home.py": "from lab import app, render\nfrom data import items, team\n\n@app.get(\"/\")\ndef home():\n    return render(\"index.html\", items=items, team=team)\n", "index.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><title>{{ team.name }}<\/title><\/head>\n<body>\n  <h1>{{ team.name }}<\/h1>\n  <p>أهلا بموقعنا!<\/p>\n  <ul>\n    {# هون: for على items، وكل اسم رابط لصفحته #}\n  <\/ul>\n  <p><a href=\"/top\">الأفضل<\/a> · <a href=\"/about\">عنّا<\/a><\/p>\n<\/body>\n<\/html>\n"}}, "item": {"t": "صفحة عنصر", "path": "/item/{id}", "files": ["item.py", "item.html"], "steps": ["`id` بييجي من العنوان: `/item/2` يعني `id = 2`. و`: int` بتحوّله لرقم.", "إذا `id` أكبر من آخر خانة، رجّعوا `\"<p>مش موجود<\/p>\"`. استعملوا `len(items)`.", "بالقالب اعرضوا كل الحقول: `{% for key in item %}<li>{{ key }}: {{ item[key] }}<\/li>{% endfor %}`.", "جرّبوا `/item/0`، و`/item/99`، واكبسوا «افحصوا جزئي»."], "starter": {"item.py": "from lab import app, render\nfrom data import items\n\n@app.get(\"/item/{id}\")\ndef item(id: int):\n    # إذا id مش موجود: رجّعوا \"<p>مش موجود<\/p>\"\n    return render(\"item.html\", item=items[id])\n", "item.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><\/head>\n<body>\n  <h1>{{ item.name }}<\/h1>\n  {# هون: كل الحقول بـ for على item #}\n  <a href=\"/\">رجوع<\/a>\n<\/body>\n<\/html>\n"}}, "category": {"t": "صفحة فئة", "path": "/category/{name}", "files": ["category.py", "category.html"], "steps": ["`name` بييجي من العنوان: `/category/action` يعني `name = \"action\"`.", "بالدالة: `for` و`if item[\"category\"] == name` و`append`. زي `find_by` بالضبط.", "بالقالب: عنوان فيه `{{ name }}`، وقائمة الأسماء بـ `for`.", "جرّبوا فئة من بياناتكم، واكبسوا «افحصوا جزئي»."], "starter": {"category.py": "from lab import app, render\nfrom data import items\n\n@app.get(\"/category/{name}\")\ndef category(name):\n    result = []\n    # for + if + append: العناصر اللي فئتها name\n    return render(\"category.html\", items=result, name=name)\n", "category.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><\/head>\n<body>\n  <h1>{{ name }}<\/h1>\n  {# هون: for على items، واعرضوا الأسماء #}\n  <a href=\"/\">رجوع<\/a>\n<\/body>\n<\/html>\n"}}, "top": {"t": "الأفضل", "path": "/top", "files": ["top.py", "top.html"], "steps": ["بالدالة: العناصر اللي `rating` إلها 8 وفوق، بقائمة جديدة (فلتر).", "بالقالب: عنوان «الأفضل»، وقائمة الأسماء مع التقييم.", "بونوس: كل اسم رابط لصفحته `/item/{{ item.id }}`.", "اكبسوا «افحصوا جزئي»."], "starter": {"top.py": "from lab import app, render\nfrom data import items\n\n@app.get(\"/top\")\ndef top():\n    best = []\n    # for + if: rating من 8 وفوق\n    return render(\"top.html\", items=best)\n", "top.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><\/head>\n<body>\n  <h1>الأفضل<\/h1>\n  {# هون: for على items، الاسم والتقييم #}\n  <a href=\"/\">رجوع<\/a>\n<\/body>\n<\/html>\n"}}, "about": {"t": "عنّا", "path": "/about", "files": ["about.py", "about.html"], "steps": ["الدالة بتبعت `team` للقالب. `team` قاموس: `name` و`topic` و`members`.", "بالقالب: `{{ team.name }}` بعنوان، و`for` على `team.members`.", "زيدوا جملة عن الفريق ومشروعكم.", "اكبسوا «افحصوا جزئي»."], "starter": {"about.py": "from lab import app, render\nfrom data import team\n\n@app.get(\"/about\")\ndef about():\n    return render(\"about.html\", team=team)\n", "about.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><title>{{ team.name }}<\/title><\/head>\n<body>\n  <h1>عنّا<\/h1>\n  {# هون: اسم الفريق، وقائمة الأعضاء بـ for على team.members #}\n  <a href=\"/\">رجوع<\/a>\n<\/body>\n<\/html>\n"}}, "api_items": {"t": "كل العناصر (API)", "path": "/api/items", "files": ["api_items.py"], "steps": ["رجّعوا `items` زي ما هي. المختبر بيحوّلها لـ JSON لحاله.", "افتحوا `/api/items` بالمتصفح، وشوفوا شكل JSON.", "اكبسوا «افحصوا جزئي». بعدها: الواجهة مع التشات بوت."], "starter": {"api_items.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items\")\ndef api_items():\n    return []   # رجّعوا كل العناصر\n"}}, "api_item": {"t": "عنصر واحد (API)", "path": "/api/items/{id}", "files": ["api_item.py"], "steps": ["رجّعوا `items[id]`: قاموس واحد.", "إذا `id` مش موجود: `return {\"error\": \"مش موجود\"}`. ما بدنا الموقع يوقع.", "جرّبوا `/api/items/0` و`/api/items/99`، واكبسوا «افحصوا جزئي»."], "starter": {"api_item.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items/{id}\")\ndef api_item(id: int):\n    # إذا id مش موجود: return {\"error\": \"مش موجود\"}\n    return {}\n"}}, "api_category": {"t": "فئة (API)", "path": "/api/category/{name}", "files": ["api_category.py"], "steps": ["زي صفحة الفئة، بس رجّعوا القائمة نفسها، مش قالب.", "`for` و`if item[\"category\"] == name` و`append`.", "اكبسوا «افحصوا جزئي»."], "starter": {"api_category.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/category/{name}\")\ndef api_category(name):\n    result = []\n    # for + if + append\n    return result\n"}}, "api_search": {"t": "بحث (API)", "path": "/api/search", "files": ["api_search.py"], "steps": ["`q` بييجي من العنوان بعد `?`: `/api/search?q=co` يعني `q = \"co\"`.", "`in` بتفحص إذا نص جوّا نص: `if q.lower() in item[\"name\"].lower():`", "رجّعوا قائمة باللي لقيتوه. إذا ما في ولا إشي: `[]`.", "اكبسوا «افحصوا جزئي»."], "starter": {"api_search.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/search\")\ndef api_search(q: str = \"\"):\n    result = []\n    # العناصر اللي اسمها فيه q\n    return result\n"}}, "api_stats": {"t": "إحصائيات (API)", "path": "/api/stats", "files": ["api_stats.py"], "steps": ["`count`: عدد العناصر بـ `len`.", "`average`: معدّل `rating`، مقرّب لمنزلة وحدة: `round(total / len(items), 1)`.", "`best`: اسم العنصر الأعلى تقييمًا (زي `max_of` بلقاء 8).", "اكبسوا «افحصوا جزئي»."], "starter": {"api_stats.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/stats\")\ndef api_stats():\n    # احسبوا count و average و best\n    return {\"count\": 0, \"average\": 0, \"best\": \"\"}\n"}}};
+const FRONT_STARTER = "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head>\n<meta charset=\"utf-8\">\n<title>موقعنا<\/title>\n<\/head>\n<body>\n<h1>موقعنا<\/h1>\n<ul id=\"list\"><\/ul>\n<script>\nfetch(\"/api/items\")\n  .then(r => r.json())\n  .then(items => {\n    for (const item of items) {\n      document.getElementById(\"list\").innerHTML += \"<li>\" + item.name + \"<\/li>\";\n    }\n  });\n<\/script>\n<\/body>\n<\/html>\n";
+MEETINGS[9] = {"n": 9, "date": "2026-12-20", "title": "القواميس + «بياناتي»", "sections": [{"id": "dict", "title": "تطبيق القاموس", "sub": "فردي · والجار بيساعد", "race": false}, {"id": "table", "title": "تطبيق قائمة قواميس", "sub": "فردي · والجار بيساعد", "race": false}, {"id": "my", "title": "مشروع «بياناتي»", "sub": "فردي · بيضل معكم لموقع الفريق", "race": false, "kind": "mydata", "need": 5, "mode": "", "prompt": "1. اختاروا موضوع فوق.\n2. اكتبوا 5 عناصر بـ `items`. كل عنصر قاموس فيه `name` و`category` و`rating` (من 1 لـ 10)، وحقل رابع على كيفكم.\n3. كمّلوا `find_by(items, field, value)`: بترجّع قائمة باللي `item[field] == value`.\n4. اطبعوا كل عنصر بسطر مرتّب بـ f-string.\n5. اكبسوا «افحصوا»."}], "tasks": [{"id": "d1", "sec": "dict", "kind": "predict", "lvl": "base", "title": "أي معلومة؟", "prompt": "شو رح يطبع الكود؟ اكتبوا توقّعكم، وبعدين شغّلوا.", "code": "car = {\"brand\": \"Kia\", \"year\": 2020, \"color\": \"red\"}\nprint(car[\"year\"])", "expect": "2020", "hints": ["بالقاموس بندوّر بالاسم (المفتاح)، مش بالرقم.", "المفتاح \"year\" قيمته…"]}, {"id": "d2", "sec": "dict", "kind": "choice", "lvl": "base", "title": "غيّروا السعر", "prompt": "شو رح يطبع الكود؟ اختاروا، وبعدين شغّلوا.", "code": "phone = {\"name\": \"A15\", \"price\": 900}\nphone[\"price\"] = 850\nprint(phone)", "choices": ["{'name': 'A15', 'price': 900}", "{'name': 'A15', 'price': 850}", "{'name': 'A15', 'price': 900, 'price': 850}", "Error"], "answer": 1, "hints": ["المفتاح \"price\" موجود من قبل.", "مفتاح موجود + = يعني بنغيّر القيمة، مش بنزيد مفتاح جديد."]}, {"id": "d3", "sec": "dict", "kind": "fix", "lvl": "base", "title": "مفتاح غلط", "prompt": "الكود بيعطي خطأ. بدنا يطبع عدد الصفحات (412). صلّحوا السطر الأخير.", "code": "book = {\"title\": \"Dune\", \"pages\": 412}\nprint(book[\"page\"])", "expectOut": "412", "hints": ["`KeyError` يعني المفتاح مش موجود.", "قارنوا الكتابة حرف حرف: page و pages."]}, {"id": "d4", "sec": "dict", "kind": "edit", "lvl": "bronze", "title": "زيدوا معلومة", "prompt": "سجّل هدف جديد (`goals` بتصير 21)، وزيدوا مفتاح `team` قيمته `Liverpool`. زيدوا سطرين قبل `print`، بحيث يطبع: `{'name': 'Salah', 'goals': 21, 'team': 'Liverpool'}`", "code": "player = {\"name\": \"Salah\", \"goals\": 20}\n\nprint(player)", "expectOut": "{'name': 'Salah', 'goals': 21, 'team': 'Liverpool'}", "hints": ["`player[\"goals\"] = player[\"goals\"] + 1`", "مفتاح جديد: `player[\"team\"] = \"Liverpool\"`"]}, {"id": "d5", "sec": "dict", "kind": "fill", "lvl": "silver", "title": "الفاتورة", "prompt": "اطلبنا من كل إشي واحد. كم المجموع؟ عبّوا الفراغ ___ (الجواب 25).", "code": "prices = {\"tea\": 5, \"coffee\": 8, \"cake\": 12}\ntotal = 0\nfor item in prices:\n    total = total + ___\nprint(total)", "expectOut": "25", "hints": ["`for` على قاموس بتمشي على المفاتيح: tea، coffee، cake.", "القيمة تبع المفتاح: `prices[item]`"]}, {"id": "d6", "sec": "dict", "kind": "write", "lvl": "gold", "title": "الأغلى", "prompt": "شو اسم أغلى إشي بالقائمة؟ خزّنوا الاسم بعلبة `best`.", "code": "prices = {\"tea\": 5, \"coffee\": 8, \"cake\": 12, \"juice\": 7}\n# find the name of the most expensive item\n\nprint(best)", "expectOut": "cake", "hints": ["زي «أعلى علامة» بلقاء 8، بس بتمشوا على المفاتيح.", "`best = \"tea\"`، وبعدين: إذا `prices[item] > prices[best]`، خلّوا `best = item`."]}, {"id": "t1", "sec": "table", "kind": "predict", "lvl": "base", "title": "مين الثاني؟", "prompt": "شو رح يطبع الكود؟", "code": "pets = [{\"name\": \"Max\", \"type\": \"dog\"}, {\"name\": \"Luna\", \"type\": \"cat\"}, {\"name\": \"Rex\", \"type\": \"dog\"}]\nprint(pets[1][\"name\"])", "expect": "Luna", "hints": ["أول إشي رقم الخانة: `pets[1]` قاموس.", "بعدين المفتاح: `[\"name\"]`."]}, {"id": "t2", "sec": "table", "kind": "fix", "lvl": "base", "title": "قائمة مش قاموس", "prompt": "الكود بيعطي خطأ. بدنا يطبع اسم أول حيوان (`Max`). صلّحوا السطر الأخير.", "code": "pets = [{\"name\": \"Max\", \"type\": \"dog\"}, {\"name\": \"Luna\", \"type\": \"cat\"}, {\"name\": \"Rex\", \"type\": \"dog\"}]\nprint(pets[\"name\"])", "expectOut": "Max", "hints": ["`pets` قائمة. القائمة بنختار منها برقم الخانة.", "`pets[0][\"name\"]`"]}, {"id": "t3", "sec": "table", "kind": "parsons", "lvl": "base", "title": "بس الكلاب", "prompt": "رتّبوا الأسطر بالأسهم ▲▼ بحيث يطبع أسماء الكلاب بس: `Max` و`Rex`.", "lines": ["pets = [{\"name\": \"Max\", \"type\": \"dog\"}, {\"name\": \"Luna\", \"type\": \"cat\"}, {\"name\": \"Rex\", \"type\": \"dog\"}]", "for p in pets:", "    if p[\"type\"] == \"dog\":", "        print(p[\"name\"])"], "start": [2, 0, 3, 1], "expectOut": "Max\nRex", "hints": ["القائمة أول إشي.", "`for` بعدين `if` جوّاها، و`print` جوّا الـ `if`."]}, {"id": "t4", "sec": "table", "kind": "fill", "lvl": "bronze", "title": "جملة لكل واحد", "prompt": "عبّوا الفراغ ___ بحيث يطبع: `Max is a dog`، `Luna is a cat`، `Rex is a dog`.", "code": "pets = [{\"name\": \"Max\", \"type\": \"dog\"}, {\"name\": \"Luna\", \"type\": \"cat\"}, {\"name\": \"Rex\", \"type\": \"dog\"}]\nfor p in pets:\n    print(f\"{p['name']} is a {___}\")", "expectOut": "Max is a dog\nLuna is a cat\nRex is a dog", "hints": ["جوّا `{ }` بالـ f-string بنكتب كود بايثون.", "`p['type']` (علامات تنصيص مفردة جوّا الـ f-string)."]}, {"id": "t5", "sec": "table", "kind": "write", "lvl": "silver", "title": "كم كلب؟", "prompt": "اطبعوا كم كلب في بالقائمة (الجواب 2).", "code": "pets = [{\"name\": \"Max\", \"type\": \"dog\"}, {\"name\": \"Luna\", \"type\": \"cat\"}, {\"name\": \"Rex\", \"type\": \"dog\"}]\ncount = 0\n# your for loop here\n\nprint(count)", "expectOut": "2", "hints": ["زي «العدّ» بلقاء 8.", "`if p[\"type\"] == \"dog\":` وبعدين `count = count + 1`."]}, {"id": "t6", "sec": "table", "kind": "write", "lvl": "gold", "title": "كم مدينة؟ (set)", "prompt": "كم مدينة مختلفة بالقائمة؟ استعملوا `set()`: بتشيل المكرر. خزّنوا الجواب بـ `count`.", "code": "cities = [\"Jerusalem\", \"Haifa\", \"Jerusalem\", \"Nablus\", \"Haifa\", \"Jenin\"]\n# how many different cities? use set()\n\nprint(count)", "expectOut": "4", "need": [{"re": "\\bset\\s*\\(", "msg": "بهاي المهمة استعملوا `set()`."}], "hints": ["`set(cities)` بتعطي المدن بدون تكرار.", "`count = len(set(cities))`"]}], "explain": [{"g": "تثبيت: صلّحوا", "items": [{"t": "1 · return بدري", "c": "def total(nums):\n    t = 0\n    for n in nums:\n        t = t + n\n        return t\n\nprint(total([2, 3, 5]))"}, {"t": "2 · العدّاد جوّا", "c": "def count_big(nums):\n    for n in nums:\n        count = 0\n        if n > 10:\n            count = count + 1\n    return count\n\nprint(count_big([5, 20, 30]))"}, {"t": "3 · آخر اسم", "c": "names = [\"Sara\", \"Omar\", \"Lina\"]\nprint(names[3])"}, {"t": "4 · = بدل append", "c": "def only_positive(nums):\n    result = []\n    for n in nums:\n        if n > 0:\n            result = n\n    return result\n\nprint(only_positive([3, -1, 5]))"}]}, {"g": "القاموس", "items": [{"t": "0 · قائمة ما بتحكي", "c": "student = [\"Sara\", 16, 92, \"Jerusalem\"]\nprint(student[1])\nprint(student[2])"}, {"t": "1 · قاموس", "c": "student = {\"name\": \"Sara\", \"age\": 16, \"score\": 92, \"city\": \"Jerusalem\"}\nprint(student[\"age\"])\nprint(student[\"score\"])"}, {"t": "2 · مفتاح مش موجود", "c": "student = {\"name\": \"Sara\", \"age\": 16, \"score\": 92, \"city\": \"Jerusalem\"}\nprint(student[\"phone\"])"}, {"t": "3 · نغيّر قيمة", "c": "student = {\"name\": \"Sara\", \"age\": 16, \"score\": 92, \"city\": \"Jerusalem\"}\nstudent[\"score\"] = 95\nprint(student)"}, {"t": "4 · نزيد مفتاح", "c": "student = {\"name\": \"Sara\", \"age\": 16, \"score\": 92, \"city\": \"Jerusalem\"}\nstudent[\"grade\"] = 11\nprint(student)\nprint(len(student))"}, {"t": "5 · for على قاموس", "c": "student = {\"name\": \"Sara\", \"age\": 16, \"score\": 92, \"city\": \"Jerusalem\"}\nfor key in student:\n    print(key, student[key])"}]}, {"g": "قائمة قواميس", "items": [{"t": "1 · جدول", "c": "students = [\n    {\"name\": \"Sara\", \"score\": 92, \"city\": \"Jerusalem\"},\n    {\"name\": \"Omar\", \"score\": 75, \"city\": \"Haifa\"},\n    {\"name\": \"Lina\", \"score\": 88, \"city\": \"Jerusalem\"},\n]\nprint(students[0])\nprint(students[0][\"name\"])\nprint(students[2][\"score\"])"}, {"t": "2 · for على الجدول", "c": "students = [\n    {\"name\": \"Sara\", \"score\": 92, \"city\": \"Jerusalem\"},\n    {\"name\": \"Omar\", \"score\": 75, \"city\": \"Haifa\"},\n    {\"name\": \"Lina\", \"score\": 88, \"city\": \"Jerusalem\"},\n]\nfor s in students:\n    print(s[\"name\"], s[\"score\"])"}, {"t": "3 · فلتر بحقل", "c": "students = [\n    {\"name\": \"Sara\", \"score\": 92, \"city\": \"Jerusalem\"},\n    {\"name\": \"Omar\", \"score\": 75, \"city\": \"Haifa\"},\n    {\"name\": \"Lina\", \"score\": 88, \"city\": \"Jerusalem\"},\n]\ntop = []\nfor s in students:\n    if s[\"score\"] >= 85:\n        top.append(s[\"name\"])\nprint(top)"}, {"t": "4 · find_by", "c": "students = [\n    {\"name\": \"Sara\", \"score\": 92, \"city\": \"Jerusalem\"},\n    {\"name\": \"Omar\", \"score\": 75, \"city\": \"Haifa\"},\n    {\"name\": \"Lina\", \"score\": 88, \"city\": \"Jerusalem\"},\n]\n\ndef find_by(items, field, value):\n    result = []\n    for item in items:\n        if item[field] == value:\n            result.append(item)\n    return result\n\nprint(find_by(students, \"city\", \"Jerusalem\"))"}, {"t": "5 · f-string", "c": "students = [\n    {\"name\": \"Sara\", \"score\": 92, \"city\": \"Jerusalem\"},\n    {\"name\": \"Omar\", \"score\": 75, \"city\": \"Haifa\"},\n    {\"name\": \"Lina\", \"score\": 88, \"city\": \"Jerusalem\"},\n]\nfor s in students:\n    print(f\"{s['name']} from {s['city']}: {s['score']}\")"}]}, {"g": "الختام", "items": [{"t": "1 · set: بدون تكرار", "c": "cities = [\"Jerusalem\", \"Haifa\", \"Jerusalem\", \"Nablus\", \"Haifa\"]\nprint(set(cities))\nprint(len(set(cities)))\nprint(\"Haifa\" in set(cities))"}]}]};
+MEETINGS[91] = {"n": 91, "label": "تحدّي العطلة", "date": "2026-12-21", "title": "تحدّي العطلة", "sections": [{"id": "w1", "title": "أسبوع 1: 5 توقّعات", "sub": "15 دقيقة · بيشتغل على التلفون", "race": false, "from": "2026-12-21"}, {"id": "w2", "title": "أسبوع 2: كبّروا «بياناتي» لـ 10", "sub": "20 دقيقة", "race": false, "from": "2026-12-28", "kind": "mydata", "need": 10, "mode": "", "prompt": "زيدوا عناصر على «بياناتي» لحد ما يصيروا 10. نفس المفاتيح بكل العناصر. هاي البيانات رح تكون بموقع فريقكم."}, {"id": "w3", "title": "أسبوع 3: دالة جديدة على بياناتكم", "sub": "20 دقيقة", "race": false, "from": "2027-01-04", "kind": "mydata", "need": 10, "mode": "w3", "prompt": "اكتبوا دالة جديدة بتاخذ `items` بس، وبترجّع إشي عن بياناتكم: عدد، أو معدّل، أو الأعلى، أو قائمة. مثلًا: `def best(items):` بترجّع اسم الأعلى تقييمًا. واطبعوا نتيجتها."}], "tasks": [{"id": "h1", "sec": "w1", "kind": "predict", "lvl": "base", "title": "range", "prompt": "شو رح يطبع الكود؟", "code": "for i in range(2, 5):\n    print(i)", "expect": "2\n3\n4", "hints": ["`range(2, 5)` بتبلّش من 2.", "والـ 5 مش داخلة."]}, {"id": "h2", "sec": "w1", "kind": "predict", "lvl": "base", "title": "دالة", "prompt": "شو رح يطبع الكود؟", "code": "def triple(x):\n    return x * 3\n\nprint(triple(4))", "expect": "12", "hints": ["`x` بتصير 4.", "`return` بترجّع 4 × 3."]}, {"id": "h3", "sec": "w1", "kind": "predict", "lvl": "base", "title": "قائمة", "prompt": "شو رح يطبع الكود؟", "code": "nums = [5, 10, 15]\nnums.append(20)\nprint(nums[1] + nums[3])", "expect": "30", "hints": ["بعد `append`: `[5, 10, 15, 20]`.", "خانة 1 وخانة 3 (من 0)."]}, {"id": "h4", "sec": "w1", "kind": "predict", "lvl": "base", "title": "قاموس", "prompt": "شو رح يطبع الكود؟", "code": "cat = {\"name\": \"Luna\", \"age\": 3}\ncat[\"age\"] = cat[\"age\"] + 1\nprint(cat[\"age\"])", "expect": "4", "hints": ["`cat[\"age\"]` كانت 3.", "وبعدين بتزيد 1."]}, {"id": "h5", "sec": "w1", "kind": "predict", "lvl": "base", "title": "جدول", "prompt": "شو رح يطبع الكود؟", "code": "pets = [{\"name\": \"Max\", \"age\": 5}, {\"name\": \"Luna\", \"age\": 3}]\ntotal = 0\nfor p in pets:\n    total = total + p[\"age\"]\nprint(total)", "expect": "8", "hints": ["`for` بتمشي على القواميس وحدة وحدة.", "5 + 3"]}], "explain": []};
+MEETINGS[10] = {"n": 10, "date": "2027-01-10", "title": "ويب (أ): الخادم والقوالب", "sections": [{"id": "web", "title": "تطبيق ويب", "sub": "فردي · قبل موقع الفريق", "race": false}, {"id": "team", "title": "موقع الفريق", "sub": "فرق · كل عضو صفحة", "race": false, "kind": "team", "parts": ["home", "item", "category", "top", "about"]}, {"id": "my", "title": "«بياناتي»", "sub": "بيانات الفريق بتيجي من هون", "race": false, "kind": "mydata", "need": 10, "mode": "", "prompt": "هاي بياناتكم بموقع الفريق. 10 عناصر، كل عنصر فيه `name` و`category` و`rating` (من 1 لـ 10) وحقل رابع. أي تغيير هون بيبيّن بالموقع."}], "tasks": [{"id": "w1", "sec": "web", "kind": "web", "lvl": "base", "title": "أول صفحة", "prompt": "الصفحة الرئيسية بترجّع نص عادي. خلّوها ترجّع عنوان HTML: `<h1>أهلا بموقعي<\/h1>`. شغّلوا وشوفوا الفرق بالمتصفح.", "files": {"main.py": "from lab import app\n\n@app.get(\"/\")\ndef home():\n    return \"Hello\"\n"}, "edit": ["main.py"], "start": "/", "checks": [{"path": "/", "has": ["<h1>"], "msg": "`/` بترجّع `<h1>`"}], "hints": ["اللي بعد `return` هو اللي بيوصل للمتصفح.", "`return \"<h1>أهلا بموقعي<\/h1>\"`"]}, {"id": "w2", "sec": "web", "kind": "web", "lvl": "base", "title": "صفحة ثانية", "prompt": "في دالة لصفحة «عنّا»، بس عنوانها فاضي `___`. عبّوه بحيث `/about` تشتغل، وجرّبوا الرابط من الصفحة الرئيسية.", "files": {"main.py": "from lab import app\n\n@app.get(\"/\")\ndef home():\n    return \"<h1>أهلا<\/h1><a href='/about'>عنّا<\/a>\"\n\n@app.get(\"___\")\ndef about():\n    return \"<p>إحنا فريق Jerutech<\/p>\"\n"}, "edit": ["main.py"], "start": "/", "checks": [{"path": "/about", "has": ["<p>"], "msg": "`/about` بترجّع فقرة `<p>`"}], "hints": ["كل عنوان بيبلّش بـ `/`.", "`@app.get(\"/about\")`"]}, {"id": "w3", "sec": "web", "kind": "web", "lvl": "base", "title": "قالب وقائمة", "prompt": "بالقالب `index.html` في فراغين `___`. عبّوهم بحيث كل فاكهة تطلع بـ `<li>`.", "files": {"main.py": "from lab import app, render\n\nfruits = [\"apple\", \"banana\", \"cherry\"]\n\n@app.get(\"/\")\ndef home():\n    return render(\"index.html\", fruits=fruits)\n", "index.html": "<h1>الفواكه<\/h1>\n<ul>\n{% for f in ___ %}\n  <li>{{ ___ }}<\/li>\n{% endfor %}\n<\/ul>\n"}, "edit": ["index.html"], "start": "/", "checks": [{"path": "/", "has": ["<li>apple<\/li>", "<li>banana<\/li>", "<li>cherry<\/li>"], "msg": "كل فاكهة بـ `<li>`"}], "hints": ["بايثون بعتت `fruits` للقالب.", "`{% for f in fruits %}` و`{{ f }}`"]}, {"id": "w4", "sec": "web", "kind": "web", "lvl": "silver", "title": "صفحة لكل فاكهة", "prompt": "`/fruit/1` لازم تعرض `<h1>banana<\/h1>`. عبّوا الفراغ ___.", "files": {"main.py": "from lab import app\n\nfruits = [\"apple\", \"banana\", \"cherry\"]\n\n@app.get(\"/fruit/{id}\")\ndef fruit(id: int):\n    return f\"<h1>{___}<\/h1>\"\n"}, "edit": ["main.py"], "start": "/fruit/1", "checks": [{"path": "/fruit/1", "has": ["<h1>banana<\/h1>"], "msg": "`/fruit/1` بتعرض banana"}, {"path": "/fruit/2", "has": ["<h1>cherry<\/h1>"], "msg": "`/fruit/2` بتعرض cherry"}], "hints": ["`id` بييجي من العنوان كرقم.", "`fruits[id]`"]}], "explain": [{"g": "الفكرة: طلب ← دالة ← رد", "items": [{"t": "1 · أول عنوان", "web": {"files": {"main.py": "from lab import app\n\n@app.get(\"/\")\ndef home():\n    return \"Hello\"\n"}, "start": "/"}}, {"t": "2 · HTML بـ f-string", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "main.py": "from lab import app\nfrom data import items\n\n@app.get(\"/\")\ndef home():\n    return f\"<h1>Our Movies<\/h1><p>We have {len(items)} movies<\/p>\"\n"}, "start": "/", "sel": "main.py"}}, {"t": "3 · خمس وسوم", "web": {"files": {"main.py": "from lab import app\n\n@app.get(\"/\")\ndef home():\n    return \"\"\"\n<h1>عنوان كبير<\/h1>\n<p>فقرة نص.<\/p>\n<ul>\n  <li>عنصر<\/li>\n  <li>عنصر ثاني<\/li>\n<\/ul>\n<a href=\"/about\">رابط لصفحة ثانية<\/a>\n<img src=\"\" alt=\"صورة\">\n\"\"\"\n\n@app.get(\"/about\")\ndef about():\n    return \"<h1>عنّا<\/h1><a href='/'>رجوع<\/a>\"\n"}, "start": "/"}}, {"t": "4 · f-string بيطوّل", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "main.py": "from lab import app\nfrom data import items\n\n@app.get(\"/\")\ndef home():\n    html = \"<h1>Our Movies<\/h1><ul>\"\n    for item in items:\n        html = html + f\"<li>{item['name']} ({item['rating']})<\/li>\"\n    html = html + \"<\/ul>\"\n    return html\n"}, "start": "/", "sel": "main.py"}}]}, {"g": "القوالب", "items": [{"t": "5 · قالب و for", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "main.py": "from lab import app, render\nfrom data import items\n\n@app.get(\"/\")\ndef home():\n    return render(\"index.html\", items=items, title=\"Our Movies\")\n", "index.html": "<h1>{{ title }}<\/h1>\n<ul>\n{% for item in items %}\n  <li>{{ item.name }} ({{ item.rating }})<\/li>\n{% endfor %}\n<\/ul>\n"}, "start": "/", "sel": "index.html"}}, {"t": "6 · صفحة لكل عنصر", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "main.py": "from lab import app, render\nfrom data import items\n\n@app.get(\"/\")\ndef home():\n    return render(\"index.html\", items=items)\n\n@app.get(\"/item/{id}\")\ndef item(id: int):\n    if id >= len(items):\n        return \"<p>Not found<\/p>\"\n    return render(\"item.html\", item=items[id])\n", "index.html": "<h1>Our Movies<\/h1>\n<ul>\n{% for item in items %}\n  <li><a href=\"/item/{{ item.id }}\">{{ item.name }}<\/a><\/li>\n{% endfor %}\n<\/ul>\n", "item.html": "<h1>{{ item.name }}<\/h1>\n<ul>\n{% for key in item %}\n  <li>{{ key }}: {{ item[key] }}<\/li>\n{% endfor %}\n<\/ul>\n<a href=\"/\">رجوع<\/a>\n"}, "start": "/", "sel": "main.py"}}]}]};
+MEETINGS[11] = {"n": 11, "date": "2027-01-17", "title": "ويب (ب): أول موقع كامل", "sections": [{"id": "api", "title": "تطبيق JSON", "sub": "فردي · قبل موقع الفريق", "race": false}, {"id": "team", "title": "موقع الفريق: API وواجهة", "sub": "فرق · كل عضو عنوان API", "race": false, "kind": "team", "frontend": true, "parts": ["api_items", "api_item", "api_category", "api_search", "api_stats"]}, {"id": "my", "title": "«بياناتي»", "sub": "بيانات الفريق بتيجي من هون", "race": false, "kind": "mydata", "need": 10, "mode": "", "prompt": "هاي بياناتكم بموقع الفريق. 10 عناصر، كل عنصر فيه `name` و`category` و`rating` (من 1 لـ 10) وحقل رابع. أي تغيير هون بيبيّن بالموقع."}], "tasks": [{"id": "a1", "sec": "api", "kind": "web", "lvl": "base", "title": "من HTML لـ JSON", "prompt": "خلّوا `/api/me` ترجّع قاموس بدل HTML: `{\"name\": \"Sara\", \"score\": 90}`. شوفوا كيف بيبيّن بالمتصفح.", "files": {"main.py": "from lab import app\n\n@app.get(\"/api/me\")\ndef api_me():\n    return \"<h1>Sara<\/h1>\"\n"}, "edit": ["main.py"], "start": "/api/me", "checks": [{"path": "/api/me", "json": {"name": "Sara", "score": 90}, "msg": "`/api/me` بترجّع JSON فيه name و score"}], "hints": ["قاموس بايثون بيتحوّل لـ JSON لحاله.", "`return {\"name\": \"Sara\", \"score\": 90}`"]}, {"id": "a2", "sec": "api", "kind": "web", "lvl": "base", "title": "قائمة JSON", "prompt": "`/api/fruits` لازم ترجّع قائمة الفواكه. عبّوا الفراغ ___.", "files": {"main.py": "from lab import app\n\nfruits = [\"apple\", \"banana\", \"cherry\"]\n\n@app.get(\"/api/fruits\")\ndef api_fruits():\n    return ___\n"}, "edit": ["main.py"], "start": "/api/fruits", "checks": [{"path": "/api/fruits", "json": ["apple", "banana", "cherry"], "msg": "`/api/fruits` بترجّع القائمة"}], "hints": ["القائمة اسمها `fruits`.", "`return fruits`"]}, {"id": "a3", "sec": "api", "kind": "web", "lvl": "bronze", "title": "بحث", "prompt": "`/api/search?q=an` لازم ترجّع `[\"banana\"]`. `in` بتفحص إذا نص جوّا نص. عبّوا الفراغ ___.", "files": {"main.py": "from lab import app\n\nfruits = [\"apple\", \"banana\", \"cherry\"]\n\n@app.get(\"/api/search\")\ndef search(q: str = \"\"):\n    result = []\n    for f in fruits:\n        if q in ___:\n            result.append(f)\n    return result\n"}, "edit": ["main.py"], "start": "/api/search?q=an", "checks": [{"path": "/api/search?q=an", "json": ["banana"], "msg": "`?q=an` ← `[\"banana\"]`"}, {"path": "/api/search?q=e", "json": ["apple", "cherry"], "msg": "`?q=e` ← `[\"apple\", \"cherry\"]`"}], "hints": ["`q` هو اللي بندوّر عليه، و`f` كل فاكهة.", "`if q in f:`"]}, {"id": "a4", "sec": "api", "kind": "web", "lvl": "silver", "title": "واجهة بتطلب", "prompt": "الواجهة `frontend.html` بتطلب بـ `fetch` من عنوان فاضي `___`. عبّوه بعنوان الفواكه، وشوفوا السهم بين الواجهة والخادم.", "files": {"main.py": "from lab import app\n\nfruits = [\"apple\", \"banana\", \"cherry\"]\n\n@app.get(\"/api/fruits\")\ndef api_fruits():\n    return fruits\n", "frontend.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><\/head>\n<body>\n<h1>الفواكه<\/h1>\n<ul id=\"list\"><\/ul>\n<script>\nfetch(\"___\")\n  .then(r => r.json())\n  .then(fruits => {\n    for (const f of fruits) {\n      document.getElementById(\"list\").innerHTML += \"<li>\" + f + \"<\/li>\";\n    }\n  });\n<\/script>\n<\/body>\n<\/html>\n"}, "edit": ["frontend.html"], "start": "/app", "checks": [{"path": "/app", "has": ["fetch(\"/api/fruits\")"], "msg": "الواجهة بتطلب من `/api/fruits`"}], "hints": ["نفس العنوان اللي بالـ `@app.get`.", "`fetch(\"/api/fruits\")`"]}], "explain": [{"g": "JSON و API", "items": [{"t": "1 · قاموس ← JSON", "web": {"files": {"main.py": "from lab import app\n\n@app.get(\"/api/me\")\ndef api_me():\n    return {\"name\": \"Sara\", \"score\": 90, \"city\": \"Jerusalem\"}\n"}, "start": "/api/me"}}, {"t": "2 · /api/items", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "api.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items\")\ndef api_items():\n    return items\n\n@app.get(\"/api/items/{id}\")\ndef api_item(id: int):\n    if id >= len(items):\n        return {\"error\": \"not found\"}\n    return items[id]\n\n@app.get(\"/api/search\")\ndef api_search(q: str = \"\"):\n    result = []\n    for item in items:\n        if q.lower() in item[\"name\"].lower():\n            result.append(item)\n    return result\n"}, "start": "/api/items", "sel": "api.py"}}, {"t": "3 · عنصر، ومش موجود", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "api.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items\")\ndef api_items():\n    return items\n\n@app.get(\"/api/items/{id}\")\ndef api_item(id: int):\n    if id >= len(items):\n        return {\"error\": \"not found\"}\n    return items[id]\n\n@app.get(\"/api/search\")\ndef api_search(q: str = \"\"):\n    result = []\n    for item in items:\n        if q.lower() in item[\"name\"].lower():\n            result.append(item)\n    return result\n"}, "start": "/api/items/99", "sel": "api.py"}}, {"t": "4 · بحث بـ ?q=", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "api.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items\")\ndef api_items():\n    return items\n\n@app.get(\"/api/items/{id}\")\ndef api_item(id: int):\n    if id >= len(items):\n        return {\"error\": \"not found\"}\n    return items[id]\n\n@app.get(\"/api/search\")\ndef api_search(q: str = \"\"):\n    result = []\n    for item in items:\n        if q.lower() in item[\"name\"].lower():\n            result.append(item)\n    return result\n"}, "start": "/api/search?q=co", "sel": "api.py"}}]}, {"g": "الواجهة بتطلب", "items": [{"t": "5 · fetch والأسهم", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "api.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items\")\ndef api_items():\n    return items\n\n@app.get(\"/api/items/{id}\")\ndef api_item(id: int):\n    if id >= len(items):\n        return {\"error\": \"not found\"}\n    return items[id]\n\n@app.get(\"/api/search\")\ndef api_search(q: str = \"\"):\n    result = []\n    for item in items:\n        if q.lower() in item[\"name\"].lower():\n            result.append(item)\n    return result\n", "frontend.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><title>أفلامنا<\/title>\n<style>body{font-family:sans-serif} .card{border:1px solid #ccc;border-radius:10px;padding:8px;margin:6px}<\/style>\n<\/head>\n<body>\n<h1>أفلامنا<\/h1>\n<input id=\"q\" placeholder=\"ابحثوا…\"> <button id=\"go\">بحث<\/button>\n<div id=\"list\"><\/div>\n<script>\nfunction show(items) {\n  let html = \"\";\n  for (const item of items) {\n    html += \"<div class='card'><b>\" + item.name + \"<\/b> · \" + item.category + \" · \" + item.rating + \"<\/div>\";\n  }\n  document.getElementById(\"list\").innerHTML = html;\n}\nfetch(\"/api/items\").then(r => r.json()).then(show);\ndocument.getElementById(\"go\").onclick = () => {\n  const q = document.getElementById(\"q\").value;\n  fetch(\"/api/search?q=\" + q).then(r => r.json()).then(show);\n};\n<\/script>\n<\/body>\n<\/html>\n"}, "start": "/app", "sel": "frontend.html"}}, {"t": "6 · تحدّي التغيير: نجوم", "web": {"files": {"data.py": "items = [\n    {\"name\": \"Inception\", \"category\": \"action\", \"rating\": 9, \"year\": 2010},\n    {\"name\": \"Up\", \"category\": \"animation\", \"rating\": 8, \"year\": 2009},\n    {\"name\": \"Coco\", \"category\": \"animation\", \"rating\": 9, \"year\": 2017},\n    {\"name\": \"Jaws\", \"category\": \"action\", \"rating\": 7, \"year\": 1975},\n    {\"name\": \"Wadjda\", \"category\": \"drama\", \"rating\": 8, \"year\": 2012},\n]\nfor i in range(len(items)):\n    items[i][\"id\"] = i\n", "api.py": "from lab import app\nfrom data import items\n\n@app.get(\"/api/items\")\ndef api_items():\n    for item in items:\n        item[\"stars\"] = \"★\" * item[\"rating\"]\n    return items\n\n@app.get(\"/api/items/{id}\")\ndef api_item(id: int):\n    if id >= len(items):\n        return {\"error\": \"not found\"}\n    return items[id]\n\n@app.get(\"/api/search\")\ndef api_search(q: str = \"\"):\n    result = []\n    for item in items:\n        if q.lower() in item[\"name\"].lower():\n            result.append(item)\n    return result\n", "frontend.html": "<!doctype html>\n<html dir=\"rtl\" lang=\"ar\">\n<head><meta charset=\"utf-8\"><title>أفلامنا<\/title>\n<style>body{font-family:sans-serif} .card{border:1px solid #ccc;border-radius:10px;padding:8px;margin:6px}<\/style>\n<\/head>\n<body>\n<h1>أفلامنا<\/h1>\n<input id=\"q\" placeholder=\"ابحثوا…\"> <button id=\"go\">بحث<\/button>\n<div id=\"list\"><\/div>\n<script>\nfunction show(items) {\n  let html = \"\";\n  for (const item of items) {\n    html += \"<div class='card'><b>\" + item.name + \"<\/b> · \" + item.category + \" · \" + item.stars + \"<\/div>\";\n  }\n  document.getElementById(\"list\").innerHTML = html;\n}\nfetch(\"/api/items\").then(r => r.json()).then(show);\ndocument.getElementById(\"go\").onclick = () => {\n  const q = document.getElementById(\"q\").value;\n  fetch(\"/api/search?q=\" + q).then(r => r.json()).then(show);\n};\n<\/script>\n<\/body>\n<\/html>\n"}, "start": "/app", "sel": "api.py"}}]}]};
+
 
 /* ---------------- meetings: one lab, the content and data of each meeting kept apart ---------------- */
 let CUR = null, TASKS = [], SECTIONS = [], EXPLAIN = [], storeReady = false;
 const FORCE_M = parseInt(new URLSearchParams(location.search).get("m")) || 0;
 function todayJ(){ try{ return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jerusalem" }).format(new Date()); }catch(e){ return new Date().toISOString().slice(0, 10); } }
-function meetingKeys(){ return Object.keys(MEETINGS).map(Number).sort((a, b) => a - b); }
+function meetingKeys(){ return Object.keys(MEETINGS).map(Number).sort((a, b) => MEETINGS[a].date < MEETINGS[b].date ? -1 : MEETINGS[a].date > MEETINGS[b].date ? 1 : a - b); }
+function mName(m){ return m.label || ("لقاء " + m.n); }
 function pickMeeting(){
   if(FORCE_M && MEETINGS[FORCE_M]) return MEETINGS[FORCE_M];
   const o = storeReady ? Store.get(ROOT + "current") : null, t = todayJ();
@@ -838,7 +889,7 @@ function pickMeeting(){
   for(const k of keys) if(MEETINGS[k].date <= t) m = MEETINGS[k];
   return m;
 }
-function setMeeting(m){ CUR = m; TASKS = m.tasks; SECTIONS = m.sections; EXPLAIN = m.explain; document.title = "مختبر Jerutech · لقاء " + m.n; }
+function setMeeting(m){ CUR = m; TASKS = m.tasks; SECTIONS = m.sections; EXPLAIN = m.explain; document.title = "مختبر Jerutech · " + mName(m); }
 function P(x){ return (CUR.n === 7 ? ROOT : ROOT + "m" + CUR.n + "/") + x; }
 function raceSec(){ return SECTIONS.find(x => x.race) || { id: "race", title: "السباق" }; }
 setMeeting(pickMeeting());
@@ -917,7 +968,7 @@ function setNet(){
 }
 
 /* ---------------- python engine (Pyodide) ---------------- */
-const ENGINE_PY = "import sys, io, json, traceback, time\n\nclass _Too(BaseException):\n    pass\n\n_MAXSTEPS = 3000\n_MAXLINES = 200000\n_MAXSEC = 3.0\n\ndef _typ(v):\n    if v is None: return 'none'\n    if isinstance(v, bool): return 'bool'\n    if isinstance(v, int): return 'int'\n    if isinstance(v, float): return 'float'\n    if isinstance(v, str): return 'str'\n    if isinstance(v, list): return 'list'\n    if isinstance(v, dict): return 'dict'\n    if callable(v): return 'func'\n    return 'other'\n\ndef _fmt(v):\n    t = _typ(v)\n    if t == 'func':\n        return getattr(v, '__name__', 'f') + '()'\n    try:\n        r = repr(v)\n    except Exception:\n        r = '?'\n    if len(r) > 60:\n        r = r[:57] + '...'\n    return r\n\ndef _var(k, v):\n    t = _typ(v)\n    r = [k, _fmt(v), t]\n    if t == 'list':\n        r.append([[_fmt(x), _typ(x)] for x in v[:40]])\n        r.append(len(v))\n    elif t == 'dict':\n        r.append([[_fmt(a), _fmt(b), _typ(b)] for a, b in list(v.items())[:30]])\n        r.append(len(v))\n    return r\n\ndef _frames(frame):\n    chain = []\n    f = frame\n    while f is not None:\n        if f.f_code.co_filename == '<lab>':\n            chain.append(f)\n        f = f.f_back\n    chain.reverse()\n    out = []\n    for fr in chain:\n        nm = fr.f_code.co_name\n        if nm == '<module>':\n            items = [(k, v) for k, v in fr.f_globals.items() if not k.startswith('_')]\n            out.append({'name': '', 'vars': [_var(k, v) for k, v in items]})\n        elif not nm.startswith('<'):\n            out.append({'name': nm, 'vars': [_var(k, v) for k, v in fr.f_locals.items()]})\n    return out\n\ndef _tbline(e):\n    if isinstance(e, SyntaxError):\n        return e.lineno or 0\n    ln = 0\n    for fs in traceback.extract_tb(e.__traceback__):\n        if fs.filename == '<lab>':\n            ln = fs.lineno\n    return ln\n\ndef _err(e):\n    return {'type': type(e).__name__, 'msg': str(e), 'line': _tbline(e)}\n\ndef lab_trace(src):\n    steps = []\n    buf = io.StringIO()\n    g = {'__name__': '__main__'}\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'steps': [], 'out': '', 'err': _err(e)})\n\n    cnt = [0]\n    cut = [False]\n    t0 = time.monotonic()\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        nm = frame.f_code.co_name\n        if nm.startswith('<') and nm != '<module>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        if ev in ('call', 'line', 'return'):\n            if len(steps) >= _MAXSTEPS:\n                cut[0] = True\n                return tr\n            st = {'line': frame.f_lineno, 'ev': ev, 'fn': nm, 'frames': _frames(frame), 'out': buf.getvalue()}\n            if ev == 'return' and nm != '<module>':\n                st['ret'] = _fmt(arg)\n                st['rtyp'] = _typ(arg)\n            steps.append(st)\n        return tr\n\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': steps[-1]['line'] if steps else 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    res = {'steps': steps, 'out': buf.getvalue(), 'err': err}\n    if cut[0]:\n        items = [(k, v) for k, v in g.items() if not k.startswith('_')]\n        res['cut'] = {'n': cnt[0], 'frames': [{'name': '', 'vars': [_var(k, v) for k, v in items]}]}\n    return json.dumps(res)\n\ndef lab_test(src, tests_json):\n    tests = json.loads(tests_json)\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    t0 = time.monotonic()\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'err': _err(e), 'res': []})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n\n    res = []\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n        for t in tests:\n            if res and res[-1]['got'] == 'Timeout':\n                res.append({'ok': False, 'got': 'Timeout'})\n                continue\n            sys.settrace(tr)\n            try:\n                got = eval(compile(t['call'], '<lab>', 'eval'), g)\n                exp = eval(t['exp'], {})\n                res.append({'ok': bool(got == exp), 'got': _fmt(got)})\n            except _Too:\n                res.append({'ok': False, 'got': 'Timeout'})\n            except BaseException as e:\n                res.append({'ok': False, 'got': type(e).__name__})\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'err': err, 'res': res})\n";
+const ENGINE_PY = "import sys, io, json, traceback, time\n\nclass _Too(BaseException):\n    pass\n\n_MAXSTEPS = 3000\n_MAXLINES = 200000\n_MAXSEC = 3.0\n\ndef _typ(v):\n    if v is None: return 'none'\n    if isinstance(v, bool): return 'bool'\n    if isinstance(v, int): return 'int'\n    if isinstance(v, float): return 'float'\n    if isinstance(v, str): return 'str'\n    if isinstance(v, list): return 'list'\n    if isinstance(v, dict): return 'dict'\n    if callable(v): return 'func'\n    return 'other'\n\ndef _fmt(v):\n    t = _typ(v)\n    if t == 'func':\n        return getattr(v, '__name__', 'f') + '()'\n    try:\n        r = repr(v)\n    except Exception:\n        r = '?'\n    if len(r) > 60:\n        r = r[:57] + '...'\n    return r\n\ndef _var(k, v):\n    t = _typ(v)\n    r = [k, _fmt(v), t]\n    if t == 'list':\n        r.append([[_fmt(x), _typ(x)] + ([[[_fmt(a), _fmt(b), _typ(b)] for a, b in list(x.items())[:12]]] if isinstance(x, dict) else []) for x in v[:40]])\n        r.append(len(v))\n    elif t == 'dict':\n        r.append([[_fmt(a), _fmt(b), _typ(b)] for a, b in list(v.items())[:30]])\n        r.append(len(v))\n    return r\n\ndef _frames(frame):\n    chain = []\n    f = frame\n    while f is not None:\n        if f.f_code.co_filename == '<lab>':\n            chain.append(f)\n        f = f.f_back\n    chain.reverse()\n    out = []\n    for fr in chain:\n        nm = fr.f_code.co_name\n        if nm == '<module>':\n            items = [(k, v) for k, v in fr.f_globals.items() if not k.startswith('_')]\n            out.append({'name': '', 'vars': [_var(k, v) for k, v in items]})\n        elif not nm.startswith('<'):\n            out.append({'name': nm, 'vars': [_var(k, v) for k, v in fr.f_locals.items()]})\n    return out\n\ndef _tbline(e):\n    if isinstance(e, SyntaxError):\n        return e.lineno or 0\n    ln = 0\n    for fs in traceback.extract_tb(e.__traceback__):\n        if fs.filename == '<lab>':\n            ln = fs.lineno\n    return ln\n\ndef _err(e):\n    return {'type': type(e).__name__, 'msg': str(e), 'line': _tbline(e)}\n\ndef lab_trace(src):\n    steps = []\n    buf = io.StringIO()\n    g = {'__name__': '__main__'}\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'steps': [], 'out': '', 'err': _err(e)})\n\n    cnt = [0]\n    cut = [False]\n    t0 = time.monotonic()\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        nm = frame.f_code.co_name\n        if nm.startswith('<') and nm != '<module>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        if ev in ('call', 'line', 'return'):\n            if len(steps) >= _MAXSTEPS:\n                cut[0] = True\n                return tr\n            st = {'line': frame.f_lineno, 'ev': ev, 'fn': nm, 'frames': _frames(frame), 'out': buf.getvalue()}\n            if ev == 'return' and nm != '<module>':\n                st['ret'] = _fmt(arg)\n                st['rtyp'] = _typ(arg)\n            steps.append(st)\n        return tr\n\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': steps[-1]['line'] if steps else 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    res = {'steps': steps, 'out': buf.getvalue(), 'err': err}\n    if cut[0]:\n        items = [(k, v) for k, v in g.items() if not k.startswith('_')]\n        res['cut'] = {'n': cnt[0], 'frames': [{'name': '', 'vars': [_var(k, v) for k, v in items]}]}\n    return json.dumps(res)\n\ndef lab_test(src, tests_json):\n    tests = json.loads(tests_json)\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    t0 = time.monotonic()\n    try:\n        code = compile(src, '<lab>', 'exec')\n    except SyntaxError as e:\n        return json.dumps({'err': _err(e), 'res': []})\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != '<lab>':\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n\n    res = []\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n        for t in tests:\n            if res and res[-1]['got'] == 'Timeout':\n                res.append({'ok': False, 'got': 'Timeout'})\n                continue\n            sys.settrace(tr)\n            try:\n                got = eval(compile(t['call'], '<lab>', 'eval'), g)\n                exp = eval(t['exp'], {})\n                res.append({'ok': bool(got == exp), 'got': _fmt(got)})\n            except _Too:\n                res.append({'ok': False, 'got': 'Timeout'})\n            except BaseException as e:\n                res.append({'ok': False, 'got': type(e).__name__})\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return json.dumps({'err': err, 'res': res})\n\n\n# ================= my data (meeting 9 project) =================\ndef _run_limited(src, fname='<lab>'):\n    \"\"\"Run student code with a line/time limit. Returns (globals, out, err).\"\"\"\n    g = {'__name__': '__main__'}\n    buf = io.StringIO()\n    cnt = [0]\n    t0 = time.monotonic()\n    try:\n        code = compile(src, fname, 'exec')\n    except SyntaxError as e:\n        return g, '', _err(e)\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename != fname:\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n    err = None\n    old = sys.stdout\n    sys.stdout = buf\n    sys.settrace(tr)\n    try:\n        exec(code, g)\n    except _Too:\n        err = {'type': 'Timeout', 'msg': '', 'line': 0}\n    except BaseException as e:\n        err = _err(e)\n    finally:\n        sys.settrace(None)\n        sys.stdout = old\n    return g, buf.getvalue(), err\n\n\ndef lab_mydata(src, need, mode):\n    need = int(need)\n    g, out, err = _run_limited(src)\n    checks = []\n\n    def add(ok, msg):\n        checks.append({'ok': bool(ok), 'msg': msg})\n    res = {'checks': checks, 'out': out[-3000:], 'err': err, 'n': 0}\n    if err:\n        return json.dumps(res)\n    items = g.get('items')\n    add(isinstance(items, list), '\u0641\u064a \u0642\u0627\u0626\u0645\u0629 \u0627\u0633\u0645\u0647\u0627 `items`')\n    if not isinstance(items, list):\n        return json.dumps(res)\n    res['n'] = len(items)\n    add(len(items) >= need, '\u0641\u064a\u0647\u0627 %d \u0639\u0646\u0627\u0635\u0631 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 (\u0647\u0644\u0623 \u0641\u064a\u0647\u0627 %d)' % (need, len(items)))\n    dicts = len(items) > 0 and all(isinstance(x, dict) for x in items)\n    add(dicts, '\u0643\u0644 \u0639\u0646\u0635\u0631 \u0642\u0627\u0645\u0648\u0633 `{ }`')\n    if dicts:\n        k0 = list(items[0].keys())\n        add(all(k in items[0] for k in ('name', 'category', 'rating')), '\u0643\u0644 \u0639\u0646\u0635\u0631 \u0641\u064a\u0647 `name` \u0648`category` \u0648`rating`')\n        add(len(k0) >= 4, '\u0648\u0641\u064a\u0647 \u062d\u0642\u0644 \u0631\u0627\u0628\u0639 \u0639\u0644\u0649 \u0643\u064a\u0641\u0643\u0645 (\u0647\u0644\u0623 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d: %s)' % '\u060c '.join(map(str, k0)))\n        bad = [i for i, x in enumerate(items) if set(x.keys()) != set(k0)]\n        add(not bad, '\u0643\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0625\u0644\u0647\u0627 \u0646\u0641\u0633 \u0627\u0644\u0645\u0641\u0627\u062a\u064a\u062d' + ('' if not bad else ' (\u0627\u0644\u0639\u0646\u0635\u0631 \u0631\u0642\u0645 %d \u0645\u062e\u062a\u0644\u0641)' % bad[0]))\n        rb = [i for i, x in enumerate(items) if not (isinstance(x.get('rating'), (int, float)) and not isinstance(x.get('rating'), bool) and 1 <= x.get('rating') <= 10)]\n        add(not rb, '`rating` \u0631\u0642\u0645 \u0645\u0646 1 \u0644\u0640 10' + ('' if not rb else ' (\u0627\u0644\u0639\u0646\u0635\u0631 \u0631\u0642\u0645 %d)' % rb[0]))\n    if mode == 'w3':\n        funcs = [(k, v) for k, v in g.items() if callable(v) and getattr(getattr(v, '__code__', None), 'co_filename', '') == '<lab>' and k != 'find_by']\n        one = [(k, v) for k, v in funcs if v.__code__.co_argcount == 1]\n        add(one, '\u0641\u064a \u062f\u0627\u0644\u0629 \u062c\u062f\u064a\u062f\u0629 (\u063a\u064a\u0631 `find_by`) \u0628\u062a\u0627\u062e\u0630 \u0645\u0639\u0627\u0645\u0644 \u0648\u0627\u062d\u062f')\n        if one and dicts:\n            k, f = one[0]\n            try:\n                r = f(items)\n                add(r is not None, '`%s(items)` \u0628\u062a\u0631\u062c\u0651\u0639 \u0642\u064a\u0645\u0629 (\u0631\u062c\u0651\u0639\u062a `%s`)' % (k, _fmt(r)))\n            except BaseException as e:\n                add(False, '`%s(items)` \u0639\u0637\u062a \u062e\u0637\u0623: %s' % (k, type(e).__name__))\n        return json.dumps(res)\n    fb = g.get('find_by')\n    add(callable(fb), '\u0641\u064a \u062f\u0627\u0644\u0629 `find_by(items, field, value)`')\n    if callable(fb) and dicts and 'category' in items[0]:\n        cat = items[0]['category']\n        exp = [x for x in items if x.get('category') == cat]\n        try:\n            got = fb(items, 'category', cat)\n            add(got == exp, '`find_by(items, \"category\", %s)` \u0628\u062a\u0631\u062c\u0651\u0639 %d \u0639\u0646\u0627\u0635\u0631' % (_fmt(cat), len(exp)))\n        except BaseException as e:\n            add(False, '`find_by` \u0639\u0637\u062a \u062e\u0637\u0623: %s' % type(e).__name__)\n        try:\n            add(fb(items, 'category', '@@none@@') == [], '`find_by` \u0628\u062a\u0631\u062c\u0651\u0639 `[]` \u0625\u0630\u0627 \u0645\u0627 \u0641\u064a \u0648\u0644\u0627 \u0639\u0646\u0635\u0631')\n        except BaseException as e:\n            add(False, '`find_by` \u0639\u0637\u062a \u062e\u0637\u0623: %s' % type(e).__name__)\n    return json.dumps(res)\n\n\n# ================= web: a small FastAPI-shaped server inside the lab =================\nimport re, html as _html, importlib, importlib.abc, importlib.util, inspect, types, urllib.parse\n\n\nclass LabWebError(Exception):\n    def __init__(self, msg, file='', line=0, kind='LabError'):\n        Exception.__init__(self, msg)\n        self.msg, self.file, self.line, self.kind = msg, file, line, kind\n\n\nclass _Safe(str):\n    pass\n\n\nclass _Undef(Exception):\n    pass\n\n\nclass _D(dict):\n    def __getattr__(self, k):\n        if k.startswith('__'):\n            raise AttributeError(k)\n        try:\n            return self[k]\n        except KeyError:\n            raise _Undef(k)\n\n\ndef _wrap(v):\n    if isinstance(v, dict) and not isinstance(v, _D):\n        return _D({k: _wrap(x) for k, x in v.items()})\n    if isinstance(v, list):\n        return [_wrap(x) for x in v]\n    return v\n\n\ndef _esc(v):\n    if isinstance(v, _Safe):\n        return str(v)\n    return _html.escape('' if v is None else str(v), quote=True)\n\n\nclass _Loop:\n    def __init__(self, it):\n        self.items = list(it)\n        self.length = len(self.items)\n        self.index0 = -1\n\n    def __iter__(self):\n        for i, x in enumerate(self.items):\n            self.index0 = i\n            yield x\n    index = property(lambda s: s.index0 + 1)\n    first = property(lambda s: s.index0 == 0)\n    last = property(lambda s: s.index0 == s.length - 1)\n\n\n_FLT = {\n    'length': len, 'count': len, 'upper': lambda s: str(s).upper(), 'lower': lambda s: str(s).lower(),\n    'title': lambda s: str(s).title(), 'round': lambda x, n=0: round(x, n), 'int': int, 'string': str,\n    'safe': lambda s: _Safe(s), 'default': lambda v, d='': d if v in (None, '') else v,\n    'join': lambda xs, sep='': sep.join(str(x) for x in xs), 'first': lambda xs: xs[0], 'last': lambda xs: xs[-1],\n    'sum': lambda xs: sum(xs), 'max': lambda xs: max(xs), 'min': lambda xs: min(xs),\n}\n\n\ndef _flt(name):\n    if name not in _FLT:\n        raise LabWebError('\u0627\u0644\u0641\u0644\u062a\u0631 |%s \u0645\u0634 \u0645\u0639\u0631\u0648\u0641. \u0627\u0644\u0645\u0648\u062c\u0648\u062f\u064a\u0646: %s' % (name, '\u060c '.join(sorted(_FLT))), kind='TemplateError')\n    return _FLT[name]\n\n\ndef _split_pipes(e):\n    parts, cur, q = [], '', None\n    for ch in e:\n        if q:\n            cur += ch\n            if ch == q:\n                q = None\n        elif ch in '\"\\'':\n            q = ch\n            cur += ch\n        elif ch == '|':\n            parts.append(cur)\n            cur = ''\n        else:\n            cur += ch\n    parts.append(cur)\n    return parts\n\n\ndef _texpr(e):\n    parts = _split_pipes(e)\n    code = '(' + parts[0].strip() + ')'\n    for f in parts[1:]:\n        m = re.match(r'\\s*(\\w+)\\s*(?:\\((.*)\\))?\\s*$', f, re.S)\n        if not m:\n            raise ValueError(f)\n        code = '_flt(%r)(%s%s)' % (m.group(1), code, (', ' + m.group(2)) if m.group(2) else '')\n    return code\n\n\n_TT = re.compile(r'({{.*?}}|{%.*?%}|{#.*?#})', re.S)\n\n\ndef _tpl_compile(src, name):\n    out = ['_o = []']\n    ind = 0\n    stack = []\n    ln = 1\n    for part in _TT.split(src):\n        if not part:\n            continue\n        pad = '    ' * ind\n        if part.startswith('{#'):\n            pass\n        elif part.startswith('{{'):\n            inner = part[2:-2].strip()\n            if not inner:\n                raise LabWebError('\u0641\u064a {{ }} \u0641\u0627\u0636\u064a\u0629.', name, ln, 'TemplateError')\n            out.append(pad + '_L[0] = %d; _o.append(_esc(%s))' % (ln, _texpr(inner)))\n        elif part.startswith('{%'):\n            st = part[2:-2].strip().strip('-').strip()\n            kw = st.split(None, 1)[0] if st else ''\n            if kw == 'for':\n                m = re.match(r'for\\s+([\\w\\s,]+?)\\s+in\\s+(.+)$', st, re.S)\n                if not m:\n                    raise LabWebError('\u0634\u0643\u0644 for \u0645\u0634 \u0635\u062d. \u0644\u0627\u0632\u0645 \u064a\u0643\u0648\u0646: {% for item in items %}', name, ln, 'TemplateError')\n                k = len(stack)\n                out.append(pad + '_L[0] = %d; _lp%d = _Loop(%s)' % (ln, k, _texpr(m.group(2))))\n                out.append(pad + 'for %s in _lp%d:' % (m.group(1).strip(), k))\n                out.append(pad + '    loop = _lp%d' % k)\n                stack.append(('for', ln))\n                ind += 1\n            elif kw == 'if':\n                out.append(pad + '_L[0] = %d' % ln)\n                out.append(pad + 'if %s:' % _texpr(st[2:].strip()))\n                out.append(pad + '    pass')\n                stack.append(('if', ln))\n                ind += 1\n            elif kw in ('elif', 'else'):\n                if not stack or stack[-1][0] != 'if':\n                    raise LabWebError('{%% %s %%} \u0644\u0627\u0632\u0645 \u062a\u0643\u0648\u0646 \u062c\u0648\u0651\u0627 {%% if %%}.' % kw, name, ln, 'TemplateError')\n                p2 = '    ' * (ind - 1)\n                out.append(p2 + ('elif %s:' % _texpr(st[4:].strip()) if kw == 'elif' else 'else:'))\n                out.append(p2 + '    pass')\n            elif kw in ('endfor', 'endif'):\n                want = kw[3:]\n                if not stack or stack[-1][0] != want:\n                    raise LabWebError('{%% %s %%} \u0632\u064a\u0627\u062f\u0629\u060c \u0623\u0648 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0633\u0643\u0651\u0631\u0627\u062a \u063a\u0644\u0637.' % kw, name, ln, 'TemplateError')\n                stack.pop()\n                ind -= 1\n            else:\n                raise LabWebError('\u0645\u0627 \u0628\u0646\u0639\u0631\u0641 {%% %s %%}. \u0628\u0627\u0644\u0642\u0648\u0627\u0644\u0628 \u0645\u0646\u0633\u062a\u0639\u0645\u0644 for \u0648 if \u0628\u0633.' % kw, name, ln, 'TemplateError')\n        else:\n            out.append(pad + '_o.append(%r)' % part)\n        ln += part.count('\\n')\n    if stack:\n        raise LabWebError('\u0641\u064a {%% %s %%} \u0645\u0627 \u062a\u0633\u0643\u0651\u0631. \u0644\u0627\u0632\u0645 {%% end%s %%}.' % (stack[-1][0], stack[-1][0]), name, stack[-1][1], 'TemplateError')\n    try:\n        return compile('\\n'.join(out), '<tpl:%s>' % name, 'exec')\n    except SyntaxError as e:\n        raise LabWebError('\u0641\u064a \u063a\u0644\u0637\u0629 \u0628\u0643\u062a\u0627\u0628\u0629 \u062a\u0639\u0628\u064a\u0631 \u062c\u0648\u0651\u0627 {{ }} \u0623\u0648 {% %}.', name, 0, 'TemplateError')\n\n\ndef render(_template, /, **ctx):\n    name = _template\n    tpl = _W.get('tpl', {})\n    if name not in tpl:\n        raise LabWebError('\u0645\u0627 \u0641\u064a \u0642\u0627\u0644\u0628 \u0627\u0633\u0645\u0647 %s. \u0627\u0644\u0642\u0648\u0627\u0644\u0628 \u0627\u0644\u0645\u0648\u062c\u0648\u062f\u0629: %s' % (name, '\u060c '.join(sorted(tpl)) or '\u0648\u0644\u0627 \u0648\u0627\u062d\u062f'), kind='TemplateError')\n    key = (name, tpl[name])\n    code = _W['tplc'].get(key)\n    if code is None:\n        code = _tpl_compile(tpl[name], name)\n        _W['tplc'][key] = code\n    ns = {'_esc': _esc, '_flt': _flt, '_Loop': _Loop, '_L': [0], 'true': True, 'false': False, 'none': None, 'range': range, 'len': len, 'round': round}\n    for k, v in ctx.items():\n        ns[k] = _wrap(v)\n    try:\n        exec(code, ns)\n    except LabWebError:\n        raise\n    except NameError as e:\n        n = (re.findall(r\"name '([^']+)'\", str(e)) or ['?'])[0]\n        raise LabWebError('\u0627\u0644\u0642\u0627\u0644\u0628 \u0628\u064a\u0633\u062a\u0639\u0645\u0644 \u0627\u0633\u0645 \u0645\u0634 \u0645\u0639\u0631\u0648\u0641: %s. \u0628\u0639\u062a\u0651\u0648\u0647 \u0645\u0646 \u0628\u0627\u064a\u062b\u0648\u0646\u061f \u0645\u062b\u0644\u064b\u0627 render(\"%s\", %s=...)' % (n, name, n), name, ns['_L'][0], 'TemplateError')\n    except _Undef as e:\n        raise LabWebError('\u0645\u0627 \u0641\u064a \u0645\u0641\u062a\u0627\u062d \u0627\u0633\u0645\u0647 %s \u0628\u0627\u0644\u0642\u0627\u0645\u0648\u0633.' % e.args[0], name, ns['_L'][0], 'TemplateError')\n    except Exception as e:\n        raise LabWebError('\u0635\u0627\u0631 %s \u0628\u0627\u0644\u0642\u0627\u0644\u0628: %s' % (type(e).__name__, e), name, ns['_L'][0], 'TemplateError')\n    return _Safe(''.join(ns['_o']))\n\n\nclass _App:\n    def __init__(self):\n        self.routes = []\n\n    def _add(self, method, path):\n        if not isinstance(path, str) or not path.startswith('/'):\n            raise LabWebError('\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0644\u0627\u0632\u0645 \u064a\u0628\u0644\u0651\u0634 \u0628\u0640 /\u060c \u0632\u064a \"/about\".', kind='RouteError')\n        pat, pos = '', 0\n        for m in re.finditer(r'{(\\w+)}', path):\n            pat += re.escape(path[pos:m.start()]) + '(?P<%s>[^/]+)' % m.group(1)\n            pos = m.end()\n        pat += re.escape(path[pos:])\n        rx = re.compile('^/$' if path == '/' else '^' + pat.rstrip('/') + '/?$')\n\n        def deco(fn):\n            same = [r for r in self.routes if r['m'] == method and r['path'] == path]\n            if same:\n                _W['warn'].append('\u0627\u0644\u0639\u0646\u0648\u0627\u0646 %s %s \u0645\u0648\u062c\u0648\u062f \u0645\u0631\u062a\u064a\u0646: \u0628\u0640 %s \u0648\u0628\u0640 %s.' % (method, path, same[0]['file'], fn.__code__.co_filename))\n            self.routes.append({'m': method, 'path': path, 'rx': rx, 'fn': fn, 'file': fn.__code__.co_filename, 'line': fn.__code__.co_firstlineno})\n            return fn\n        return deco\n\n    def get(self, path):\n        return self._add('GET', path)\n\n    def post(self, path):\n        return self._add('POST', path)\n\n\n_W = {'key': None, 'py': {}, 'tpl': {}, 'tplc': {}, 'app': None, 'err': None, 'warn': [], 'fnames': set(), 'loadlog': ''}\n\n\nclass _Finder(importlib.abc.MetaPathFinder, importlib.abc.Loader):\n    def find_spec(self, name, path=None, target=None):\n        if name in _W['py']:\n            return importlib.util.spec_from_loader(name, self)\n        return None\n\n    def create_module(self, spec):\n        return None\n\n    def exec_module(self, mod):\n        fn = mod.__name__ + '.py'\n        mod.__file__ = fn\n        exec(compile(_W['py'][mod.__name__], fn, 'exec'), mod.__dict__)\n\n\n_FINDER = _Finder()\nif _FINDER not in sys.meta_path:\n    sys.meta_path.insert(0, _FINDER)\n\n\ndef _proj_err(e, default_file=''):\n    if isinstance(e, LabWebError):\n        return {'type': e.kind, 'msg': e.msg, 'file': e.file or default_file, 'line': e.line}\n    if isinstance(e, _Too):\n        return {'type': 'Timeout', 'msg': '', 'file': default_file, 'line': 0}\n    f, ln = default_file, 0\n    if isinstance(e, SyntaxError):\n        f, ln = (e.filename or default_file), (e.lineno or 0)\n    else:\n        for fs in traceback.extract_tb(e.__traceback__):\n            if fs.filename in _W['fnames']:\n                f, ln = fs.filename, fs.lineno\n    return {'type': type(e).__name__, 'msg': str(e), 'file': f, 'line': ln}\n\n\ndef _limited(fn):\n    cnt = [0]\n    t0 = time.monotonic()\n\n    def tr(frame, ev, arg):\n        if frame.f_code.co_filename not in _W['fnames']:\n            return None\n        cnt[0] += 1\n        if cnt[0] > _MAXLINES or (cnt[0] % 2000 == 0 and time.monotonic() - t0 > _MAXSEC):\n            raise _Too()\n        return tr\n    sys.settrace(tr)\n    try:\n        return fn()\n    finally:\n        sys.settrace(None)\n\n\ndef _web_load(files):\n    key = json.dumps(files, sort_keys=True)\n    if key == _W['key']:\n        return\n    for n in list(sys.modules):\n        if n in _W['py'] or n == 'lab':\n            del sys.modules[n]\n    py = {f[:-3]: c for f, c in files.items() if f.endswith('.py')}\n    tpl = {f: c for f, c in files.items() if f.endswith('.html') and f != 'frontend.html'}\n    _W.update(key=key, py=py, tpl=tpl, tplc={}, err=None, warn=[], fnames={n + '.py' for n in py}, files=files)\n    app = _App()\n    lab = types.ModuleType('lab')\n    lab.app = app\n    lab.render = render\n    sys.modules['lab'] = lab\n    _W['app'] = app\n    order = sorted(py, key=lambda n: (0 if n.startswith('data') else 1, n))\n    buf = io.StringIO()\n    old = sys.stdout\n    try:\n        for n in order:\n            sys.stdout = io.StringIO() if n.startswith('data') else buf\n            try:\n                _limited(lambda: importlib.import_module(n))\n            except BaseException as e:\n                _W['err'] = _proj_err(e, n + '.py')\n                break\n    finally:\n        sys.stdout = old\n    _W['loadlog'] = buf.getvalue()\n\n\ndef _routes():\n    app = _W.get('app')\n    return [{'m': r['m'], 'path': r['path'], 'fn': r['fn'].__name__, 'file': r['file'], 'line': r['line']} for r in (app.routes if app else [])]\n\n\ndef _rinfo(v):\n    if isinstance(v, list):\n        return '\u0642\u0627\u0626\u0645\u0629 \u0641\u064a\u0647\u0627 %d' % len(v)\n    if isinstance(v, dict):\n        return '\u0642\u0627\u0645\u0648\u0633 \u0641\u064a\u0647 %d \u0645\u0641\u0627\u062a\u064a\u062d' % len(v)\n    return _typ(v)\n\n\ndef lab_web(files_json, method, url, body):\n    files = json.loads(files_json)\n    method = (method or 'GET').upper()\n    _web_load(files)\n    res = {'status': 200, 'ctype': 'text/html', 'body': '', 'route': None, 'args': {}, 'log': '', 'warn': list(_W['warn']),\n           'err': None, 'routes': _routes(), 'loadlog': _W['loadlog'], 'rinfo': ''}\n    if _W['err']:\n        res.update(status=500, err=_W['err'])\n        return json.dumps(res)\n    u = urllib.parse.urlsplit(url or '/')\n    path = urllib.parse.unquote(u.path) or '/'\n    q = dict(urllib.parse.parse_qsl(u.query))\n    hit, m = None, None\n    if method == 'GET' and path.rstrip('/') == '/app' and 'frontend.html' in files:\n        res.update(body=files['frontend.html'], rinfo='\u0627\u0644\u0648\u0627\u062c\u0647\u0629 (frontend.html)', route={'m': 'GET', 'path': '/app', 'fn': '', 'file': 'frontend.html', 'line': 0})\n        return json.dumps(res)\n    for r in _W['app'].routes:\n        if r['m'] == method:\n            m = r['rx'].match(path)\n            if m:\n                hit = r\n                break\n    if not hit:\n        if method == 'GET' and path in ('/', '/index.html') and 'frontend.html' in files:\n            res.update(body=files['frontend.html'], rinfo='\u0627\u0644\u0648\u0627\u062c\u0647\u0629 (frontend.html)', route={'m': 'GET', 'path': '/', 'fn': '', 'file': 'frontend.html', 'line': 0})\n            return json.dumps(res)\n        res.update(status=404, ctype='text/plain', body='404', err={'type': 'NotFound', 'msg': '%s %s' % (method, path), 'file': '', 'line': 0})\n        return json.dumps(res)\n    fn = hit['fn']\n    res['route'] = {'m': hit['m'], 'path': hit['path'], 'fn': fn.__name__, 'file': hit['file'], 'line': hit['line']}\n    params = m.groupdict()\n    kwargs = {}\n    try:\n        sig = inspect.signature(fn)\n    except (TypeError, ValueError):\n        sig = None\n    for name, p in (sig.parameters.items() if sig else []):\n        ann = p.annotation\n        if name in params:\n            raw = params[name]\n        elif name in q:\n            raw = q[name]\n        elif p.default is not inspect.Parameter.empty:\n            kwargs[name] = p.default\n            continue\n        else:\n            res.update(status=422, ctype='text/plain', body='422', err={'type': 'MissingParam', 'msg': name, 'file': hit['file'], 'line': hit['line']})\n            return json.dumps(res)\n        try:\n            kwargs[name] = int(raw) if ann is int else float(raw) if ann is float else raw\n        except ValueError:\n            res.update(status=422, ctype='text/plain', body='422', err={'type': 'BadParam', 'msg': '%s=%s' % (name, raw), 'file': hit['file'], 'line': hit['line']})\n            return json.dumps(res)\n    res['args'] = {k: _fmt(v) for k, v in kwargs.items()}\n    buf = io.StringIO()\n    old = sys.stdout\n    sys.stdout = buf\n    try:\n        out = _limited(lambda: fn(**kwargs))\n    except BaseException as e:\n        sys.stdout = old\n        res.update(status=500, ctype='text/plain', body='500', err=_proj_err(e, hit['file']), log=buf.getvalue()[-3000:])\n        return json.dumps(res)\n    finally:\n        sys.stdout = old\n    res['log'] = buf.getvalue()[-3000:]\n    if out is None:\n        res.update(ctype='application/json', body='null', rinfo='\u0648\u0644\u0627 \u0625\u0634\u064a (None)')\n        res['warn'].append('\u0627\u0644\u062f\u0627\u0644\u0629 %s \u0645\u0627 \u0631\u062c\u0651\u0639\u062a \u0625\u0634\u064a. \u0646\u0627\u0642\u0635\u0647\u0627 return\u061f' % fn.__name__)\n    elif isinstance(out, str):\n        res.update(ctype='text/html' if '<' in out else 'text/plain', body=str(out), rinfo='\u0635\u0641\u062d\u0629 HTML' if '<' in out else '\u0646\u0635')\n    else:\n        try:\n            res.update(ctype='application/json', body=json.dumps(out, ensure_ascii=False, indent=2), rinfo='JSON: ' + _rinfo(out))\n        except TypeError as e:\n            res.update(status=500, ctype='text/plain', body='500', err={'type': 'NotJSON', 'msg': str(e), 'file': hit['file'], 'line': hit['line']})\n    return json.dumps(res)\n\n\n# ================= team website: checks for each member's part =================\ndef _wget(fj, path):\n    return json.loads(lab_web(fj, 'GET', path, None))\n\n\ndef _jbody(r):\n    try:\n        return json.loads(r['body'])\n    except Exception:\n        return None\n\n\ndef lab_web_check(files_json, part):\n    fj = files_json\n    r0 = _wget(fj, '/__lab_load__')\n    checks = []\n\n    def add(ok, msg):\n        checks.append({'ok': bool(ok), 'msg': msg})\n    if r0['err'] and r0['err']['type'] != 'NotFound':\n        add(False, '\u0627\u0644\u0645\u0648\u0642\u0639 \u0645\u0627 \u0627\u0634\u062a\u063a\u0644. \u0635\u0644\u0651\u062d\u0648\u0627 \u0627\u0644\u062e\u0637\u0623 \u0628\u0627\u0644\u062e\u0627\u062f\u0645 \u0623\u0648\u0644.')\n        return json.dumps(checks)\n    data = sys.modules.get('data')\n    items = getattr(data, 'items', None) if data else None\n    team = getattr(data, 'team', {}) if data else {}\n    if not isinstance(items, list) or not items or not all(isinstance(x, dict) and 'name' in x for x in items):\n        add(False, '\u0644\u0633\u0627 \u0645\u0627 \u0641\u064a \u0628\u064a\u0627\u0646\u0627\u062a \u0644\u0644\u0641\u0631\u064a\u0642. \u0643\u0644 \u0639\u0636\u0648 \u0644\u0627\u0632\u0645 \u064a\u0643\u0645\u0651\u0644 \u00ab\u0628\u064a\u0627\u0646\u0627\u062a\u064a\u00bb.')\n        return json.dumps(checks)\n    names = [str(x.get('name')) for x in items]\n    esc = lambda s: _html.escape(str(s), quote=True)\n    q = urllib.parse.quote\n\n    def has_route(path):\n        return any(r['path'] == path for r in _routes())\n\n    def page(path):\n        r = _wget(fj, path)\n        if r['err']:\n            add(False, '\u0627\u0644\u0637\u0644\u0628 %s \u0639\u0637\u0649 \u062e\u0637\u0623: %s' % (path, r['err']['type']))\n            return None\n        return r['body']\n\n    if part == 'home':\n        add(has_route('/'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/`')\n        b = page('/')\n        if b is not None:\n            add(all(esc(n) in b for n in names), '\u0627\u0644\u0635\u0641\u062d\u0629 \u0628\u062a\u0639\u0631\u0636 \u0623\u0633\u0645\u0627\u0621 \u0643\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 (%d)' % len(names))\n            add(re.search(r'href=[\"\\']/item/0[\"\\']', b), '\u0643\u0644 \u0627\u0633\u0645 \u0631\u0627\u0628\u0637 \u0644\u0635\u0641\u062d\u062a\u0647\u060c \u0632\u064a `href=\"/item/0\"`')\n    elif part == 'item':\n        add(has_route('/item/{id}'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/item/{id}`')\n        b = page('/item/0')\n        if b is not None:\n            add(esc(names[0]) in b and str(items[0].get('rating')) in b, '`/item/0` \u0628\u062a\u0639\u0631\u0636 \u0627\u0633\u0645 \u0648\u062a\u0642\u064a\u064a\u0645 \u0623\u0648\u0644 \u0639\u0646\u0635\u0631')\n        if len(items) > 1:\n            b = page('/item/1')\n            if b is not None:\n                add(esc(names[1]) in b, '`/item/1` \u0628\u062a\u0639\u0631\u0636 \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u062b\u0627\u0646\u064a')\n        b = page('/item/%d' % len(items))\n        if b is not None:\n            add(esc(names[0]) not in b, '`/item/%d` (\u0645\u0634 \u0645\u0648\u062c\u0648\u062f) \u0628\u062a\u0639\u0631\u0636 \u0631\u0633\u0627\u0644\u0629\u060c \u0645\u0634 \u062e\u0637\u0623' % len(items))\n    elif part == 'about':\n        add(has_route('/about'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/about`')\n        b = page('/about')\n        if b is not None:\n            add(esc(team.get('name', '')) in b, '\u0627\u0644\u0635\u0641\u062d\u0629 \u0641\u064a\u0647\u0627 \u0627\u0633\u0645 \u0627\u0644\u0641\u0631\u064a\u0642')\n            add(all(esc(m) in b for m in team.get('members', [])), '\u0627\u0644\u0635\u0641\u062d\u0629 \u0641\u064a\u0647\u0627 \u0623\u0633\u0645\u0627\u0621 \u0643\u0644 \u0627\u0644\u0623\u0639\u0636\u0627\u0621')\n    elif part == 'category':\n        add(has_route('/category/{name}'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/category/{name}`')\n        c = items[0].get('category')\n        b = page('/category/' + q(str(c)))\n        if b is not None:\n            inn = [n for n, x in zip(names, items) if x.get('category') == c]\n            out = [n for n, x in zip(names, items) if x.get('category') != c and n not in inn]\n            add(all(esc(n) in b for n in inn), '`/category/%s` \u0641\u064a\u0647\u0627 \u0643\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0645\u0646 \u0647\u0627\u064a \u0627\u0644\u0641\u0626\u0629 (%d)' % (c, len(inn)))\n            if out:\n                add(not any(esc(n) in b for n in out), '\u0648\u0645\u0627 \u0641\u064a\u0647\u0627 \u0639\u0646\u0627\u0635\u0631 \u0645\u0646 \u0641\u0626\u0627\u062a \u062b\u0627\u0646\u064a\u0629')\n    elif part == 'top':\n        add(has_route('/top'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/top`')\n        b = page('/top')\n        if b is not None:\n            hi = [n for n, x in zip(names, items) if isinstance(x.get('rating'), (int, float)) and x['rating'] >= 8]\n            lo = [n for n, x in zip(names, items) if isinstance(x.get('rating'), (int, float)) and x['rating'] < 8 and n not in hi]\n            add(all(esc(n) in b for n in hi), '\u0641\u064a\u0647\u0627 \u0643\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0644\u064a \u062a\u0642\u064a\u064a\u0645\u0647\u0627 8 \u0648\u0641\u0648\u0642 (%d)' % len(hi))\n            if lo:\n                add(not any(esc(n) in b for n in lo), '\u0648\u0645\u0627 \u0641\u064a\u0647\u0627 \u0639\u0646\u0627\u0635\u0631 \u062a\u0642\u064a\u064a\u0645\u0647\u0627 \u0623\u0642\u0644 \u0645\u0646 8')\n    elif part == 'api_items':\n        add(has_route('/api/items'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/api/items`')\n        r = _wget(fj, '/api/items')\n        j = _jbody(r) if not r['err'] else None\n        add(isinstance(j, list) and len(j) == len(items), '\u0628\u062a\u0631\u062c\u0651\u0639 JSON: \u0642\u0627\u0626\u0645\u0629 \u0641\u064a\u0647\u0627 \u0643\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 (%d)' % len(items))\n        add(isinstance(j, list) and j and isinstance(j[0], dict) and j[0].get('name') == items[0].get('name'), '\u0643\u0644 \u0639\u0646\u0635\u0631 \u0642\u0627\u0645\u0648\u0633 \u0641\u064a\u0647 `name`')\n    elif part == 'api_item':\n        add(has_route('/api/items/{id}'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/api/items/{id}`')\n        r = _wget(fj, '/api/items/0')\n        j = _jbody(r) if not r['err'] else None\n        add(isinstance(j, dict) and j.get('name') == items[0].get('name'), '`/api/items/0` \u0628\u062a\u0631\u062c\u0651\u0639 \u0623\u0648\u0644 \u0639\u0646\u0635\u0631 \u0643\u0642\u0627\u0645\u0648\u0633')\n        r = _wget(fj, '/api/items/%d' % len(items))\n        j = _jbody(r) if not r['err'] else None\n        add(isinstance(j, dict) and 'error' in j, '`/api/items/%d` (\u0645\u0634 \u0645\u0648\u062c\u0648\u062f) \u0628\u062a\u0631\u062c\u0651\u0639 `{\"error\": ...}` \u0645\u0634 \u062e\u0637\u0623' % len(items))\n    elif part == 'api_search':\n        add(has_route('/api/search'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/api/search`')\n        word = names[0][:3]\n        exp = [n for n in names if word.lower() in n.lower()]\n        r = _wget(fj, '/api/search?q=' + q(word))\n        j = _jbody(r) if not r['err'] else None\n        got = [x.get('name') for x in j] if isinstance(j, list) and all(isinstance(x, dict) for x in j) else None\n        add(got == exp, '`/api/search?q=%s` \u0628\u062a\u0631\u062c\u0651\u0639 \u0643\u0644 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0644\u064a \u0627\u0633\u0645\u0647\u0627 \u0641\u064a\u0647 \u00ab%s\u00bb (%d)' % (word, word, len(exp)))\n        r = _wget(fj, '/api/search?q=' + q('zzqq'))\n        add(_jbody(r) == [] and not r['err'], '\u0625\u0630\u0627 \u0645\u0627 \u0641\u064a \u0648\u0644\u0627 \u0639\u0646\u0635\u0631\u060c \u0628\u062a\u0631\u062c\u0651\u0639 `[]`')\n    elif part == 'api_category':\n        add(has_route('/api/category/{name}'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/api/category/{name}`')\n        c = items[0].get('category')\n        exp = [n for n, x in zip(names, items) if x.get('category') == c]\n        r = _wget(fj, '/api/category/' + q(str(c)))\n        j = _jbody(r) if not r['err'] else None\n        got = [x.get('name') for x in j] if isinstance(j, list) and all(isinstance(x, dict) for x in j) else None\n        add(got == exp, '`/api/category/%s` \u0628\u062a\u0631\u062c\u0651\u0639 \u0627\u0644\u0639\u0646\u0627\u0635\u0631 \u0645\u0646 \u0647\u0627\u064a \u0627\u0644\u0641\u0626\u0629 (%d)' % (c, len(exp)))\n    elif part == 'api_stats':\n        add(has_route('/api/stats'), '\u0641\u064a \u062f\u0627\u0644\u0629 \u0644\u0644\u0639\u0646\u0648\u0627\u0646 `/api/stats`')\n        r = _wget(fj, '/api/stats')\n        j = _jbody(r) if not r['err'] else None\n        rs = [x.get('rating') for x in items if isinstance(x.get('rating'), (int, float))]\n        add(isinstance(j, dict) and j.get('count') == len(items), '`count` = \u0639\u062f\u062f \u0627\u0644\u0639\u0646\u0627\u0635\u0631 (%d)' % len(items))\n        avg = round(sum(rs) / len(rs), 1) if rs else 0\n        add(isinstance(j, dict) and isinstance(j.get('average'), (int, float)) and abs(j.get('average') - avg) < 0.06, '`average` = \u0645\u0639\u062f\u0651\u0644 \u0627\u0644\u062a\u0642\u064a\u064a\u0645 (%s)' % avg)\n        best = [str(x.get('name')) for x in items if x.get('rating') == max(rs)] if rs else []\n        add(isinstance(j, dict) and j.get('best') in best, '`best` = \u0627\u0633\u0645 \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u0623\u0639\u0644\u0649 \u062a\u0642\u064a\u064a\u0645\u064b\u0627')\n    elif part == 'frontend':\n        f = json.loads(fj).get('frontend.html', '')\n        add(f.strip() != '', '\u0641\u064a \u0645\u0644\u0641 `frontend.html`')\n        add('fetch(' in f and '/api/' in f, '\u0627\u0644\u0648\u0627\u062c\u0647\u0629 \u0628\u062a\u0637\u0644\u0628 \u0645\u0646 \u0627\u0644\u062e\u0627\u062f\u0645 \u0628\u0640 `fetch(\"/api/...\")`')\n    return json.dumps(checks)\n";
 const WORKER_SRC = [
   'let py = null, err = null;',
   'const ready = (async () => {',
@@ -929,7 +980,9 @@ const WORKER_SRC = [
   '  if (d.init) { self.PYO = d.PYO; self.ENGINE = d.ENGINE; await ready.catch(()=>{}); postMessage({ ready: !err, err }); return; }',
   '  try { await ready; if (err) throw new Error(err);',
   '    py.globals.set("_src", d.src);',
-  '    let r; if (d.op === "trace") r = py.runPython("lab_trace(_src)"); else { py.globals.set("_tj", JSON.stringify(d.tests)); r = py.runPython("lab_test(_src, _tj)"); }',
+  '    let r; if (d.op === "trace") r = py.runPython("lab_trace(_src)"); else if (d.op === "test") { py.globals.set("_tj", JSON.stringify(d.tests)); r = py.runPython("lab_test(_src, _tj)"); }',
+  '    else if (["lab_web", "lab_web_check", "lab_mydata"].includes(d.op)) { py.globals.set("_a", JSON.stringify(d.args || [])); r = py.runPython(d.op + "(*__import__(\'json\').loads(_a))"); }',
+  '    else throw new Error("bad op");',
   '    postMessage({ id: d.id, r });',
   '  } catch (x) { postMessage({ id: d.id, fail: String(x) }); }',
   '};'
@@ -972,6 +1025,15 @@ const Py = {
   async trace(src){ const d = await this.call({ op: "trace", src }, 8000);
     if(d.timeout) return { steps: [], out: "", err: { type: "Timeout", msg: "", line: 0 } };
     if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); },
+  async web(files, method, url, body){ const d = await this.call({ op: "lab_web", args: [JSON.stringify(files), method, url, body] }, 8000);
+    if(d.timeout) return { status: 500, err: { type: "Timeout", msg: "", file: "", line: 0 }, routes: [] };
+    if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); },
+  async webcheck(files, part){ const d = await this.call({ op: "lab_web_check", args: [JSON.stringify(files), part] }, 15000);
+    if(d.timeout) return [{ ok: false, msg: "الفحص طوّل كثير. في تكرار ما بيخلص؟" }];
+    if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); },
+  async mydata(src, need, mode){ const d = await this.call({ op: "lab_mydata", args: [src, need, mode] }, 8000);
+    if(d.timeout) return { checks: [], err: { type: "Timeout", msg: "", line: 0 } };
+    if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); },
   async test(src, tests){ const d = await this.call({ op: "test", src, tests }, 8000);
     if(d.timeout) return { err: { type: "Timeout", msg: "", line: 0 }, res: [] };
     if(d.fail) throw new Error(d.fail); return JSON.parse(d.r); }
@@ -997,6 +1059,7 @@ function explainErr(e){
     else if((mm = m.match(/^(\w+)\(\) takes (\d+) positional argument[s]? but (\d+) (were|was) given$/))) a = "بعتّوا " + mm[3] + " قيم، والدالة <code>" + esc(mm[1]) + "</code> بتستنى " + mm[2] + ".";
     else if(/can only concatenate str|unsupported operand type/.test(m)) a = "ما بنقدر نجمع نص مع عدد. لازم الاثنين نفس النوع.";
     else if(/NoneType/.test(m)) a = "في قيمة <code>None</code>. يمكن الدالة بتطبع بدل ما ترجّع (return)؟";
+    else if(/list indices must be integers or slices, not str/.test(m)) a = "هاي قائمة، مش قاموس. أول اختاروا خانة برقمها: <code>students[0][\"name\"]</code>.";
     else if(/indices must be integers/.test(m)) a = "رقم الخانة لازم يكون عدد صحيح، زي <code>scores[2]</code>.";
     else if(/'list' object is not callable/.test(m)) a = "للخانة منستعمل أقواس مربعة: <code>scores[0]</code> مش <code>scores(0)</code>.";
     else if(/can only concatenate list/.test(m)) a = "ما بنقدر نجمع قائمة مع عدد. لزيادة خانة استعملوا <code>append</code>.";
@@ -1006,6 +1069,7 @@ function explainErr(e){
   else if(e.type === "AttributeError"){ const mm = m.match(/'(\w+)' object has no attribute '(\w+)'/);
     a = mm && mm[1] === "list" ? "القائمة ما عندها <code>" + esc(mm[2]) + "</code>." + (/^(add|push|insert_end)$/.test(mm[2]) ? " لزيادة خانة بالآخر استعملوا <code>append</code>." : "") : "الاسم بعد النقطة مش موجود لهاد النوع."; }
   else if(e.type === "ZeroDivisionError") a = "ما في قسمة على صفر.";
+  else if(e.type === "KeyError") a = "ما في مفتاح اسمه <code>" + esc(m) + "</code> بالقاموس. افحصوا الكتابة (أحرف كبيرة وصغيرة كمان).";
   else if(e.type === "EOFError" || e.type === "OSError") a = "<code>input()</code> ما بتشتغل بهاد المختبر لسا. حطّوا القيمة بالكود مباشرة.";
   else a = "صار خطأ. اقرأوا السطر الأحمر منيح.";
   return "<b class=\"ltr\">" + esc(e.type === "Timeout" ? "وقت طويل" : e.type) + "</b>" + (e.line ? " · سطر " + e.line : "") + "<br>" + a;
@@ -1058,7 +1122,7 @@ class Editor {
   ins(t){ this.ta.setRangeText(t, this.ta.selectionStart, this.ta.selectionEnd, "end"); this.paint(); this.o.onChange && this.o.onChange(this.ta.value); }
   paint(){
     const v = this.ta.value; const n = Math.max(1, v.split("\n").length);
-    this.pre.innerHTML = hl(v) + "\n";
+    this.pre.innerHTML = (this.o.lang === "html" ? hlHtml(v) : hl(v)) + "\n";
     let g = ""; for(let i = 1; i <= n; i++) g += "<div>" + i + "</div>"; this.gut.innerHTML = g;
     const h = (n * this.lh + 24 + 4) + "px"; this.ta.style.height = h; this.ed.querySelector(".area").style.minHeight = h;
     if(this.o.ro) this.pre.style.minHeight = h;
@@ -1120,8 +1184,20 @@ function noteFor(a, b){
   if(!parts.length) parts.push("سطر " + b.line + ".");
   return parts.join(" ");
 }
+function tableBox(v, old, c, isNew){
+  const items = v[3], n = v[4], oi = old && old[3] ? old[3] : [];
+  const keys = []; items.forEach(it => it[2].forEach(r => { if(!keys.includes(r[0])) keys.push(r[0]); }));
+  const val = (it, k) => { const r = it[2].find(x => x[0] === k); return r ? r[1] : ""; };
+  const strip = k => k.replace(/^'(.*)'$/, "$1");
+  let h = '<table class="tbl"><thead><tr><th>#</th>' + keys.map(k => "<th>" + esc(strip(k)) + "</th>").join("") + "</tr></thead><tbody>";
+  items.forEach((it, i) => { const ch = !isNew && old && (i >= oi.length || oi[i][0] !== it[0]);
+    h += '<tr class="' + (ch ? "chg" : "") + '"><td class="ix">' + i + "</td>" + keys.map(k => "<td>" + esc(val(it, k)) + "</td>").join("") + "</tr>"; });
+  h += "</tbody></table>";
+  return '<div class="box lst' + (isNew ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div style="overflow:auto">' + h + '</div><div class="t">قائمة قواميس (جدول) · ' + khana(n) + "</div></div>";
+}
 function listBox(v, old, c, isNew){
   const items = v[3], n = v[4], oi = old && old[3] ? old[3] : [];
+  if(items.length && items.every(it => it[1] === "dict" && it[2])) return tableBox(v, old, c, isNew);
   let cells = items.map((it, i) => { const ch = !isNew && old && (i >= oi.length || oi[i][0] !== it[0]);
     return '<div class="lc' + (ch ? " chg" : "") + '"><div class="lv">' + esc(it[0]) + '</div><div class="li">' + i + "</div></div>"; }).join("");
   if(!items.length) cells = '<div class="lc emp"><div class="lv">فاضية</div><div class="li">&nbsp;</div></div>';
@@ -1193,7 +1269,9 @@ function teamTable(){
   return rows.filter(r => r.members.length);
 }
 function closedAll(){ const o = {}; SECTIONS.forEach(x => o[x.id] = false); return o; }
-function sectionOpen(id){ return !!(control && control.open && control.open[id]); }
+function secById(id){ return SECTIONS.find(x => x.id === id); }
+function sectionOpen(id){ const x = secById(id); return !!(control && control.open && control.open[id]) || !!(x && x.from && todayJ() >= x.from); }
+function fmtDay(d){ const p = d.split("-"); return +p[2] + "." + +p[1]; }
 
 /* ---------------- boot ---------------- */
 async function boot(){
@@ -1214,13 +1292,14 @@ function onData(p){
 }
 function route(){
   const h = location.hash;
-  view = h === "#mentor" ? "mentor" : h.startsWith("#explain") ? "explain" : h === "#screen" ? "screen" : "student";
+  view = h === "#mentor" ? "mentor" : h.startsWith("#explain") ? "explain" : h === "#screen" ? "screen" : h.startsWith("#team") ? "team" : "student";
   curTask = null; taskUI = null; mentorBuilt = false; render();
 }
 function render(){
   if(view === "mentor") return renderMentor();
   if(view === "explain") return renderExplain();
   if(view === "screen") return renderScreen();
+  if(view === "team") return renderTeamView();
   return renderStudent();
 }
 function refresh(p){
@@ -1232,7 +1311,10 @@ function refresh(p){
   }
   else if(view === "mentor") renderMentor(true);
   else if(view === "screen") renderScreen();
+  else if(view === "team" && taskUI) taskUI.update();
 }
+function teamSec(){ const all = [CUR].concat(meetingKeys().map(k => MEETINGS[k]).reverse()); for(const m of all){ const x = m.sections.find(y => y.kind === "team"); if(x) return x; } return null; }
+function renderTeamView(){ const tid = (location.hash.split("?t=")[1] || ""); const x = teamSec(); if(!x){ $("#app").innerHTML = '<div class="wrap">ما في موقع فريق.</div>'; return; } taskUI = new TeamUI(x, { view: true, teamId: tid }); taskUI.update = function(){ this.refresh(); }; }
 function topBar(extra){
   return '<div class="top"><div class="brand"><div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#45D0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7.5 15h9"/></svg></div>مختبر Jerutech</div>' +
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' + (extra || "") + '<span id="net" class="pill"></span></div></div>';
@@ -1248,7 +1330,7 @@ function renderStudent(){
   const t = teamOf(me.id);
   const tchip = t != null ? '<span class="pill" style="background:' + TEAM_COLORS[t % 10] + ';color:#fff">فريق ' + (t + 1) + "</span>" : "";
   let h = topBar(tchip + '<span class="pill"><bdi>' + esc(me.name) + '</bdi></span><button class="btn sm ghost" id="out">خروج</button>');
-  h += '<div class="wrap"><h1 style="font-size:32px;color:var(--dark)">أهلا ' + esc(me.name.split(" ")[0]) + '</h1><p class="muted" style="margin:6px 0 18px">لقاء ' + CUR.n + ' · ' + esc(CUR.title) + '</p>';
+  h += '<div class="wrap"><h1 style="font-size:32px;color:var(--dark)">أهلا ' + esc(me.name.split(" ")[0]) + '</h1><p class="muted" style="margin:6px 0 18px">' + esc(mName(CUR)) + (CUR.label ? "" : ' · ' + esc(CUR.title)) + '</p>';
   if(!Py.ready) h += '<div class="res info pyst">بنجهّز بايثون… أول مرة بتاخذ شوي.</div>';
   h += '<div class="grid-home">';
   for(const sec of SECTIONS){
@@ -1256,7 +1338,11 @@ function renderStudent(){
     h += '<section class="card"><h2 style="font-size:22px">' + sec.title + '</h2><div class="muted small" style="margin:4px 0 12px">' + sec.sub + "</div>";
     if(sec.race && open){ const rows = teamTable(); const mine = rows.find(r => r.i === t);
       h += '<div class="res info">نقاطك: <b>' + racePts(myDoc) + "</b>" + (mine ? " · معدّل فريقك: <b>" + mine.avg.toFixed(1) + "</b>" : " · المرشد لسا ما وزّعك على فريق") + "</div>"; }
-    if(!open){ h += '<div class="lock">لسا مسكّر. المرشد بيفتحه.</div></section>'; continue; }
+    if(!open){ h += '<div class="lock">' + (sec.from ? "بيفتح يوم " + fmtDay(sec.from) + "." : "لسا مسكّر. المرشد بيفتحه.") + '</div></section>'; continue; }
+    if(sec.kind === "mydata"){ const pd = projDoc(me.id) || {}; const ok = pd.ok && pd.ok[sec.mode === "w3" ? "w3" : "n" + (sec.need || 5)];
+      h += '<div class="spec">' + (ok ? '<div class="res ok">خلصت ✓</div>' : pd.topic ? '<div class="res info">الموضوع: ' + esc((TOPICS.find(x => x.id === pd.topic) || {}).t || "") + (pd.n ? " · " + pd.n + " عناصر" : "") + "</div>" : "") + '<button class="btn pri" data-sp="' + sec.id + '">افتحوا «بياناتي»</button></div></section>'; continue; }
+    if(sec.kind === "team"){ const tm = myTeam(me.id); const pt = tm ? partOf(tm, me.id, sec) : null;
+      h += '<div class="spec">' + (tm ? '<div class="res info">فريق <b>' + esc(tm.name) + "</b>" + (pt ? " · جزئك: " + esc(PARTS[pt].t) : "") + "</div>" : '<div class="res info">لسا مش بفريق.</div>') + '<button class="btn pri" data-sp="' + sec.id + '">افتحوا موقع الفريق</button></div></section>'; continue; }
     h += '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">';
     TASKS.filter(x => x.sec === sec.id).forEach((x, i) => {
       const ts = taskState(myDoc, x.id); const s = ts ? ts.s : "none";
@@ -1270,6 +1356,7 @@ function renderStudent(){
   app.innerHTML = h; setNet();
   $("#out").onclick = () => { LS.del(ME_KEY); me = null; render(); };
   app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => openTask(b.dataset.t));
+  app.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => openSpecial(b.dataset.sp));
 }
 const FOOT = '<nav aria-label="روابط" style="display:flex;justify-content:center;gap:18px;margin-top:22px;font-size:15px"><a href="#mentor">لوحة المرشد</a><a href="#explain">وضع الشرح</a><a href="#screen">شاشة العرض</a></nav>';
 function renderLogin(){
@@ -1296,7 +1383,8 @@ let saveT = null;
 function saveMine(now){ clearTimeout(saveT); const f = () => { if(!myDoc || !me) return; myDoc.seen = Date.now(); Store.set(P("st/" + me.id), myDoc); }; if(now) f(); else saveT = setTimeout(f, 4000); }
 function tsOf(tid){ myDoc.tasks = myDoc.tasks || {}; if(!myDoc.tasks[tid]) myDoc.tasks[tid] = { s: "work", tries: 0, fails: 0, hints: 0, t0: Date.now() }; return myDoc.tasks[tid]; }
 
-function openTask(tid){ curTask = TASKS.find(x => x.id === tid); if(!curTask) return; window.scrollTo(0, 0); taskUI = new TaskUI(curTask); }
+function openTask(tid){ curTask = TASKS.find(x => x.id === tid); if(!curTask) return; window.scrollTo(0, 0); taskUI = curTask.kind === "web" ? new WebTaskUI(curTask) : new TaskUI(curTask); }
+function openSpecial(id){ const x = secById(id); if(!x) return; curTask = { id: x.id, spec: true }; window.scrollTo(0, 0); taskUI = x.kind === "team" ? new TeamUI(x) : new MyDataUI(x); }
 function norm(s){ const ls = String(s || "").replace(/\r/g, "").split("\n").map(l => l.replace(/\s+$/, "")); while(ls.length && ls[ls.length - 1] === "") ls.pop(); return ls.join("\n"); }
 function flat(s){ return String(s || "").replace(/\s+/g, " ").trim(); }
 
@@ -1341,7 +1429,8 @@ class TaskUI {
     el.querySelectorAll("[data-d]").forEach(b => b.onclick = () => this.move(+b.dataset.d, 1));
   }
   move(i, d){ const j = i + d; if(j < 0 || j >= this.order.length) return; [this.order[i], this.order[j]] = [this.order[j], this.order[i]]; tsOf(this.t.id).order = this.order.slice(); saveMine(); this.drawParsons(); }
-  banned(){ const code = this.code().replace(/#[^\n]*/g, ""); for(const b of this.t.ban || []){ try{ if(new RegExp(b.re).test(code)) return b.msg; }catch(e){} } return ""; }
+  banned(){ const code = this.code().replace(/#[^\n]*/g, ""); for(const b of this.t.ban || []){ try{ if(new RegExp(b.re).test(code)) return b.msg; }catch(e){} }
+    for(const b of this.t.need || []){ try{ if(!new RegExp(b.re).test(code)) return b.msg; }catch(e){} } return ""; }
   code(){ return this.t.kind === "parsons" ? this.order.map(i => this.t.lines[i]).join("\n") : this.ed.value; }
   drawActs(){
     const t = this.t, el = $("#acts");
@@ -1411,26 +1500,27 @@ class TaskUI {
 function renderMentor(soft){
   const app = $("#app");
   if(!mentorOk && sessionStorage.getItem("lab7:m") === "1") mentorOk = true;
-  document.title = "لوحة المرشد · لقاء " + CUR.n;
+  document.title = "لوحة المرشد · " + mName(CUR);
   if(!mentorOk){
     app.innerHTML = topBar() + '<div class="wrap"><div class="card login"><h1 style="font-size:26px">لوحة المرشد</h1><label class="field">الرمز<input id="pin" type="password" inputmode="numeric" dir="ltr"></label><button class="btn dk" id="pgo" style="width:100%;margin-top:14px">ادخل</button><div id="perr"></div></div></div>';
     setNet(); $("#pgo").onclick = () => { if(btoa($("#pin").value.trim()) === MENTOR_KEY){ mentorOk = true; sessionStorage.setItem("lab7:m", "1"); renderMentor(); } else $("#perr").innerHTML = '<div class="res no">الرمز غلط.</div>'; }; return;
   }
   if(soft && mentorBuilt && $("#live")){ autoAssign(); syncMentor(); drawMentorLive(); return; }
-  if(!control){ control = { open: closedAll(), teamCount: 6, sessionId: uid() }; Store.set(P("control"), control); }
+  if(!control){ control = { open: closedAll(), teamCount: 6, sessionId: "s0" }; Store.set(P("control"), control); }
   autoAssign();
   const list = students();
   let h = topBar('<a class="btn sm ghost" href="#explain" target="_blank">وضع الشرح</a><a class="btn sm ghost" href="#screen" target="_blank">شاشة العرض</a>');
-  h += '<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px"><h1 style="font-size:28px;color:var(--dark)">لوحة المرشد · لقاء ' + CUR.n + ' · ' + esc(CUR.title) + '</h1><label class="small" style="font-weight:700">اللقاء <select id="mtg" style="padding:8px;border:2px solid #C9D6D4;border-radius:10px;font-weight:700">' + meetingKeys().map(k => '<option value="' + k + '"' + (k === CUR.n ? " selected" : "") + ">لقاء " + k + " · " + esc(MEETINGS[k].title) + "</option>").join("") + '</select></label></div>';
+  h += '<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px"><h1 style="font-size:28px;color:var(--dark)">لوحة المرشد · ' + esc(mName(CUR)) + (CUR.label ? "" : ' · ' + esc(CUR.title)) + '</h1><label class="small" style="font-weight:700">اللقاء <select id="mtg" style="padding:8px;border:2px solid #C9D6D4;border-radius:10px;font-weight:700">' + meetingKeys().map(k => '<option value="' + k + '"' + (k === CUR.n ? " selected" : "") + ">" + esc(mName(MEETINGS[k])) + (MEETINGS[k].label ? "" : " · " + esc(MEETINGS[k].title)) + "</option>").join("") + '</select></label></div>';
   h += '<div class="grid-home">';
   h += '<section class="card keep"><h2 style="font-size:20px">1. قائمة الطلاب</h2><p class="muted small">اسم بكل سطر. الرموز بتنعمل لحالها، والقديمة ما بتتغيّر.</p><textarea id="names" dir="auto" rows="7" style="width:100%;padding:10px;border:2px solid #C9D6D4;border-radius:12px">' + esc(list.map(s => s.name).join("\n")) + '</textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm dk" id="saveNames">احفظ القائمة</button><button class="btn sm ghost" id="printCodes">اطبع أوراق الدخول</button></div></section>';
   h += '<section class="card keep"><h2 style="font-size:20px">2. فتح الأجزاء</h2><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">' +
-    SECTIONS.map(s => '<label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" data-open="' + s.id + '"' + (sectionOpen(s.id) ? " checked" : "") + ' style="width:22px;height:22px"> ' + s.title + "</label>").join("") +
+    SECTIONS.map(s => '<label style="display:flex;align-items:center;gap:10px;font-weight:700"><input type="checkbox" data-open="' + s.id + '"' + (sectionOpen(s.id) ? " checked" : "") + ' style="width:22px;height:22px"> ' + s.title + (s.from ? ' <span class="small muted">(بيفتح لحاله يوم ' + fmtDay(s.from) + ")</span>" : "") + "</label>").join("") +
     '</div><h2 style="font-size:20px;margin-top:18px">3. فرق السباق</h2><div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><label class="small" style="font-weight:700">عدد الفرق <input id="tc" type="number" min="2" max="10" value="' + teamCount() + '" style="width:70px;padding:8px;border:2px solid #C9D6D4;border-radius:10px"></label><button class="btn sm dk" id="shuffle">وزّع الفرق عشوائي</button></div><p class="muted small">بيتوزّع اللي دخلوا. اللي بيدخل بعدين بيروح للفريق الأصغر (خلّوا هاي الصفحة مفتوحة).</p>' +
     '<h2 style="font-size:20px;margin-top:18px">4. جلسة</h2><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm ghost" id="copyRes">انسخ النتائج</button><button class="btn sm red" id="newS">جلسة جديدة (بتمسح الشغل)</button></div></section>';
   h += "</div>";
   h += '<section class="card" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="font-size:20px">مين وين</h2><div id="hard"></div></div><div id="live" class="mgrid" style="margin-top:10px"></div></section>';
   h += '<section class="card" style="margin-top:18px"><h2 style="font-size:20px">الفرق</h2><div id="teamsBox" style="margin-top:10px"></div></section>';
+  h += '<div id="ptBox"></div>';
   h += '<div id="modal"></div></div>';
   app.innerHTML = h; setNet();
   $("#saveNames").onclick = saveNames; $("#printCodes").onclick = printCodes;
@@ -1439,21 +1529,31 @@ function renderMentor(soft){
   $("#tc").onchange = () => { control.teamCount = Math.max(2, Math.min(10, parseInt($("#tc").value) || 6)); Store.set(P("control"), control); };
   $("#shuffle").onclick = shuffleTeams; $("#copyRes").onclick = copyResults;
   $("#newS").onclick = () => { if(!confirm("جلسة جديدة بتمسح شغل كل الطلاب والفرق. القائمة والرموز بيضلّوا. متأكدين؟")) return; newSession(); };
-  mentorBuilt = true; drawMentorLive();
+  mentorBuilt = true; lastPt = ""; drawMentorLive();
 }
 function syncMentor(){
   document.querySelectorAll("[data-open]").forEach(c => { c.checked = sectionOpen(c.dataset.open); });
   const tc = $("#tc"); if(tc && document.activeElement !== tc) tc.value = teamCount();
 }
+function specCols(){
+  return SECTIONS.filter(x => x.kind).map(x => ({ id: x.id, title: x.title, spec: x }));
+}
+function specState(x, sid, d){
+  if(x.kind === "mydata"){ const pd = projDoc(sid); if(!pd) return null; return { s: pd.ok && pd.ok[x.mode === "w3" ? "w3" : "n" + (x.need || 5)] ? "done" : "work" }; }
+  return taskState(d, x.id);
+}
+let lastPt = "";
 function drawMentorLive(){
   const list = students(); const box = $("#live"); if(!box) return;
-  const cols = TASKS;
+  const cols = TASKS.concat(specCols());
+  const tsec = SECTIONS.find(x => x.kind === "team"); const pb = $("#ptBox");
+  if(pb){ const ph = tsec ? teamPanelHtml(tsec) : ""; if(ph !== lastPt && !(document.activeElement && pb.contains(document.activeElement) && document.activeElement.tagName === "SELECT")){ lastPt = ph; pb.innerHTML = ph; bindTeamPanel(); } }
   let h = '<table><thead><tr><th style="text-align:right">الطالب</th>' + cols.map(t => '<th title="' + esc(t.title) + '">' + t.id + "</th>").join("") + "<th>نقاط</th></tr></thead><tbody>";
   const stuckCount = {};
   for(const s of list.slice().sort((a, b) => a.name.localeCompare(b.name, "ar"))){
     const d = stDoc(s.id); const on = d && d.sessionId === sessionId(); const tm = teamOf(s.id);
     h += '<tr><td class="nm" data-s="' + s.id + '">' + (tm != null ? '<span class="teamc" style="background:' + TEAM_COLORS[tm % 10] + '"></span>' : "") + "<bdi>" + esc(s.name) + "</bdi>" + (on ? "" : ' <span class="small muted">(ما دخل)</span>') + "</td>";
-    for(const t of cols){ const ts = taskState(d, t.id); const st = ts ? ts.s : "none"; if(st === "stuck") stuckCount[t.id] = (stuckCount[t.id] || 0) + 1;
+    for(const t of cols){ const ts = t.spec ? specState(t.spec, s.id, d) : taskState(d, t.id); const st = ts ? ts.s : "none"; if(st === "stuck") stuckCount[t.id] = (stuckCount[t.id] || 0) + 1;
       h += '<td><div class="cell c-' + st + '" data-s="' + s.id + '" data-t="' + t.id + '">' + (st === "done" ? "✓" : st === "stuck" ? "!" : st === "work" ? "…" : "") + "</div></td>"; }
     h += '<td style="font-weight:800;text-align:center">' + racePts(d) + "</td></tr>";
   }
@@ -1461,7 +1561,7 @@ function drawMentorLive(){
   box.innerHTML = list.length ? h : '<div class="empty">لسا ما في أسماء.</div>';
   box.querySelectorAll("[data-s]").forEach(c => c.onclick = () => openStudent(c.dataset.s, c.dataset.t));
   const top = Object.entries(stuckCount).sort((a, b) => b[1] - a[1])[0];
-  $("#hard").innerHTML = top ? '<span class="pill bad">الأصعب هلأ: ' + esc(TASKS.find(t => t.id === top[0]).title) + " · " + top[1] + ' عالقين</span> <a class="btn sm ghost" target="_blank" href="#explain?t=' + top[0] + '">افتح بوضع الشرح</a>' : "";
+  $("#hard").innerHTML = top && TASKS.find(t => t.id === top[0]) ? '<span class="pill bad">الأصعب هلأ: ' + esc(TASKS.find(t => t.id === top[0]).title) + " · " + top[1] + ' عالقين</span> <a class="btn sm ghost" target="_blank" href="#explain?t=' + top[0] + '">افتح بوضع الشرح</a>' : "";
   const tb = $("#teamsBox"); if(tb){ const rows = teamTable().sort((a, b) => b.avg - a.avg);
     tb.innerHTML = rows.length ? rows.map(r => '<div style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="teamc" style="background:' + TEAM_COLORS[r.i % 10] + '"></span><b>فريق ' + (r.i + 1) + "</b> · معدّل " + r.avg.toFixed(1) + ' · <span class="muted">' + r.members.map(m => "<bdi>" + esc(m.name) + "</bdi>").join("، ") + "</span></div>").join("") : '<div class="empty">لسا ما توزّعت الفرق.</div>'; }
 }
@@ -1535,10 +1635,21 @@ function renderExplain(){
   const app = $("#app");
   const q = (location.hash.split("?t=")[1] || "");
   const XM = explainM || CUR;
-  const groups = XM.explain.concat([{ g: "مهمات الطلاب", items: XM.tasks.map(t => ({ t: t.id + " · " + t.title, c: t.kind === "parsons" ? t.lines.join("\n") : t.code, tid: t.id })) }]);
+  const groups = XM.explain.concat([{ g: "مهمات الطلاب", items: XM.tasks.map(t => ({ t: t.id + " · " + t.title, c: t.kind === "parsons" ? t.lines.join("\n") : t.code, tid: t.id, web: t.kind === "web" ? { files: t.files, start: t.start, sel: t.edit[0] } : null })) }]);
   if(!explainSel){ explainSel = q ? groups[groups.length - 1].items.find(i => i.tid === q) || groups[0].items[0] : groups[0].items[0]; }
   let h = topBar() + '<div class="wrap xp" style="max-width:1700px"><div style="display:grid;grid-template-columns:240px minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start">';
-  h += '<nav class="card xlist" aria-label="الأمثلة"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '" style="width:auto;display:inline-flex">لقاء ' + k + "</button>").join("") + "</div>" + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
+  h += '<nav class="card xlist" aria-label="الأمثلة"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '" style="width:auto;display:inline-flex">' + esc(MEETINGS[k].label ? "عطلة" : "لقاء " + k) + "</button>").join("") + "</div>" + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
+  if(explainSel.web){
+    h = h.replace('grid-template-columns:240px minmax(0,1.2fr) minmax(0,1fr)', 'grid-template-columns:240px minmax(0,1fr)');
+    h += '<div><div id="xwl"></div><div class="small muted" style="margin-top:8px">بتقدر تعدّل الملفات هون قدام الصف. التغيير ما بينحفظ.</div></div></div></div>';
+    app.innerHTML = h; setNet();
+    const files = Object.assign({}, explainSel.web.files); const order = Object.keys(files);
+    new WebLab($("#xwl"), { big: true, files: () => files, order: () => order, start: explainSel.web.start || "/", selected: explainSel.web.sel || order[order.length - 1],
+      meta: n => ({ canEdit: true, badge: "", note: "" }), onEdit: (n, v) => { files[n] = v; } });
+    app.querySelectorAll("[data-xm]").forEach(b => b.onclick = () => { explainM = MEETINGS[parseInt(b.dataset.xm)]; explainSel = null; renderExplain(); });
+    app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); explainSel = groups[g].items[i]; renderExplain(); });
+    return;
+  }
   h += '<section><div id="xed"></div><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="xrun" style="font-size:20px">شغّل</button><button class="btn ghost" id="xreset">رجّع الكود</button></div><div class="small muted" style="margin-top:8px">بتقدر تعدّل الكود هون قدام الصف.</div></section>';
   h += '<section class="card viz"><h3 style="font-size:24px">شو صار؟</h3><div id="xviz"></div></section></div></div>';
   app.innerHTML = h; setNet();
@@ -1560,6 +1671,429 @@ function renderScreen(){
   h += '<p style="color:#9FD8D2;font-size:20px;margin-top:22px">نقاط الفريق = معدّل نقاط أعضائه. ساعدوا بعض بالشرح، مش بالكود.</p></div>';
   app.innerHTML = h; setNet();
 }
+
+/* ================= web lab: browser ↔ requests ↔ python server ================= */
+const SHIM = '<script>(function(){var seq=0,wait={};' +
+  'window.addEventListener("message",function(e){var d=e.data||{};if(d.__lab==="resp"&&wait[d.id]){wait[d.id](d);delete wait[d.id];}});' +
+  'function rel(u){try{var x=new URL(u,"http://site.local"+(window.__labPath||"/"));return x.origin==="http://site.local"?x.pathname+x.search:null;}catch(e){return null;}}' +
+  'window.fetch=function(input,init){init=init||{};var u=typeof input==="string"?input:(input&&input.url)||String(input);var p=rel(u);' +
+  'if(p===null){parent.postMessage({__lab:"ext",url:u},"*");return Promise.reject(new TypeError("lab: only this site"));}' +
+  'var id=++seq;parent.postMessage({__lab:"fetch",id:id,method:(init.method||"GET").toUpperCase(),url:p,body:init.body||null},"*");' +
+  'return new Promise(function(res){wait[id]=function(d){res(new Response(d.body,{status:d.status,headers:{"Content-Type":d.ctype}}));};});};' +
+  'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href");if(!h||h.charAt(0)==="#"||/^javascript:/i.test(h))return;e.preventDefault();var p=rel(h);' +
+  'parent.postMessage(p===null?{__lab:"ext",url:h}:{__lab:"nav",url:p},"*");},true);' +
+  'document.addEventListener("submit",function(e){var f=e.target;e.preventDefault();var p=rel(f.getAttribute("action")||window.__labPath||"/")||"/";var q=new URLSearchParams(new FormData(f)).toString();parent.postMessage({__lab:"nav",url:p.split("?")[0]+(q?"?"+q:"")},"*");},true);' +
+  'window.addEventListener("error",function(e){parent.postMessage({__lab:"jserr",msg:String(e.message||e),line:e.lineno||0},"*");});' +
+  'window.addEventListener("unhandledrejection",function(e){parent.postMessage({__lab:"jserr",msg:String(e.reason&&e.reason.message||e.reason),line:0},"*");});' +
+  '})();<\/script>';
+
+function hlHtml(src){
+  return esc(src).replace(/(\{\{[\s\S]*?\}\}|\{%[\s\S]*?%\}|\{#[\s\S]*?#\})/g, '<span class="tk-b">$1</span>')
+    .replace(/(&lt;\/?)([a-zA-Z0-9]+)/g, '$1<span class="tk-k">$2</span>')
+    .replace(/(&quot;[^&\n]*?&quot;)/g, '<span class="tk-s">$1</span>');
+}
+function explainWebErr(e, routes){
+  if(!e) return "";
+  const where = e.file ? " · <span class=\"ltr\">" + esc(e.file) + "</span>" + (e.line ? " سطر " + e.line : "") : "";
+  let a = "";
+  if(e.type === "NotFound") a = "ما في دالة لهاد العنوان: <code>" + esc(e.msg) + "</code>." + (routes && routes.length ? " العناوين الموجودة: " + routes.map(r => "<code>" + esc(r.path) + "</code>").join("، ") : " لسا ما في ولا عنوان.");
+  else if(e.type === "MissingParam") a = "الدالة بتستنى <code>" + esc(e.msg) + "</code>، والعنوان ما فيه. مثلًا: <code>?" + esc(e.msg) + "=...</code>";
+  else if(e.type === "BadParam") a = "<code>" + esc(e.msg.split("=")[0]) + "</code> لازم يكون رقم، ووصل <code>" + esc(e.msg.split("=").slice(1).join("=")) + "</code>.";
+  else if(e.type === "TemplateError") a = /___/.test(e.msg) ? "لسا في فراغ <code>___</code> بالقالب ما عبّيتوه." : esc(e.msg);
+  else if(e.type === "RouteError" || e.type === "LabError") a = esc(e.msg);
+  else if(e.type === "NotJSON") a = "الدالة رجّعت إشي ما بيتحوّل لـ JSON. رجّعوا قاموس أو قائمة أو نص.";
+  else if(e.type === "ModuleNotFoundError") a = "<code>import</code> لملف مش موجود: " + esc(e.msg) + ". بالمختبر منستعمل <code>from lab import app, render</code> و<code>from data import items</code>.";
+  else if(e.type === "TypeError" && /indices must be integers/.test(e.msg)) a = "الرقم من العنوان بيوصل كنص. اكتبوا بالدالة <code>id: int</code>.";
+  else return explainErr({ type: e.type, msg: e.msg, line: e.line }).replace(/ · سطر \d+/, "") .replace("</b>", "</b>" + where);
+  return "<b class=\"ltr\">" + esc(e.type) + "</b>" + where + "<br>" + a;
+}
+let WL_ACTIVE = null;
+window.addEventListener("message", e => { if(WL_ACTIVE && WL_ACTIVE.frame && e.source === WL_ACTIVE.frame.contentWindow) WL_ACTIVE.onMsg(e.data || {}); });
+
+class WebLab {
+  constructor(host, o){
+    this.host = host; this.o = Object.assign({ start: "/", big: false, extra: "" }, o);
+    this.path = this.o.start; this.hist = []; this.sel = this.o.selected || this.o.order()[0]; this.ed = null;
+    WL_ACTIVE = this; this.build(); this.go(this.path, true);
+  }
+  build(){
+    const o = this.o;
+    this.host.innerHTML = '<div class="wl' + (o.big ? " big" : "") + '">' +
+      '<section class="card wl-front"><div class="wl-h"><b>الواجهة</b><span class="muted small">المتصفح · Frontend</span></div>' +
+      '<div class="wl-addr"><button class="btn sm ghost" data-w="back" aria-label="رجوع">رجوع</button><input class="wl-url" dir="ltr" spellcheck="false" aria-label="العنوان"><button class="btn sm tl" data-w="go">افتح</button></div>' +
+      '<div class="wl-routes"></div><iframe class="wl-frame" sandbox="allow-scripts allow-forms" title="الموقع"></iframe><div class="wl-jserr"></div></section>' +
+      '<section class="wl-lane"><div class="wl-h"><b>الطلبات</b></div><div class="wl-reqs"><div class="empty">كل طلب بيبيّن هون: رايح للخادم، وراجع للواجهة.</div></div></section>' +
+      '<section class="card wl-back"><div class="wl-h"><b>الخادم</b><span class="muted small">بايثون · Backend</span></div>' +
+      '<div class="wl-tabs"></div><div class="wl-own small muted"></div><div class="wl-ed"></div>' +
+      '<div class="wl-acts"><button class="btn pri" data-w="run">شغّل الموقع</button>' + o.extra + '</div>' +
+      '<div class="wl-hit"></div><div class="wl-err"></div>' +
+      '<div class="small muted" style="margin-top:10px;font-weight:700">سجل الخادم (print)</div><div class="out wl-log"><span dir="rtl" style="color:#7F9C99;font-family:Tajawal,sans-serif">فاضي</span></div></section></div>';
+    const q = s => this.host.querySelector(s);
+    this.frame = q(".wl-frame"); this.url = q(".wl-url"); this.reqs = q(".wl-reqs");
+    q('[data-w="go"]').onclick = () => this.go(this.url.value || "/", true);
+    this.url.onkeydown = e => { if(e.key === "Enter") this.go(this.url.value || "/", true); };
+    q('[data-w="back"]').onclick = () => { if(this.hist.length > 1){ this.hist.pop(); this.go(this.hist.pop(), true); } };
+    q('[data-w="run"]').onclick = () => this.go(this.path, false);
+    this.tabs(); this.openFile(this.sel);
+  }
+  tabs(){
+    const el = this.host.querySelector(".wl-tabs"); const names = this.o.order();
+    el.innerHTML = names.map(n => { const m = this.o.meta(n);
+      return '<button class="wl-tab' + (n === this.sel ? " on" : "") + (m.canEdit ? " mine" : "") + '" data-f="' + esc(n) + '"><span class="ltr">' + esc(n) + "</span>" + (m.badge ? ' <bdi class="small">' + esc(m.badge) + "</bdi>" : "") + "</button>"; }).join("");
+    el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => this.openFile(b.dataset.f));
+  }
+  openFile(n){
+    if(!(n in this.o.files())) n = this.o.order()[0];
+    this.sel = n; this.tabs(); const m = this.o.meta(n);
+    this.host.querySelector(".wl-own").innerHTML = m.note || "";
+    this.ed = new Editor(this.host.querySelector(".wl-ed"), { code: this.o.files()[n] || "", ro: !m.canEdit, name: n, fs: this.o.big ? 22 : 15, lang: /\.html$/.test(n) ? "html" : "py",
+      onChange: v => { this.o.onEdit && this.o.onEdit(n, v); } });
+  }
+  sync(){ // teammates changed files: refresh tabs, and the open file if I can't edit it
+    this.tabs(); const m = this.o.meta(this.sel);
+    if(this.ed && !m.canEdit){ const v = this.o.files()[this.sel] || ""; if(this.ed.value !== v) this.ed.value = v; }
+    this.host.querySelector(".wl-own").innerHTML = m.note || "";
+  }
+  addReq(method, url, kind){
+    const em = this.reqs.querySelector(".empty"); if(em) em.remove();
+    const d = document.createElement("div"); d.className = "rq";
+    d.innerHTML = '<div class="rq-go"><span class="ar">←</span><b class="ltr">' + esc(method + " " + url) + '</b><span class="tag">' + (kind === "fetch" ? "fetch" : "صفحة") + '</span></div><div class="rq-back pend">…</div>';
+    this.reqs.prepend(d); while(this.reqs.children.length > 25) this.reqs.lastChild.remove(); return d;
+  }
+  doneReq(card, r){
+    const b = card.querySelector(".rq-back"); b.classList.remove("pend");
+    const st = r.status || 0, cls = st >= 500 ? "bad" : st >= 400 ? "warn" : "ok";
+    b.innerHTML = '<span class="ar">→</span><span class="st ' + cls + '">' + st + "</span>" + (r.route && r.route.fn ? '<code>' + esc(r.route.fn) + "()</code>" : "") + '<span class="small">' + esc(r.err ? (r.err.type === "NotFound" ? "مش موجود" : "خطأ") : r.rinfo || "") + "</span>";
+    b.classList.add("show");
+  }
+  async request(method, url, body){
+    let r;
+    try{ r = await Py.web(this.o.files(), method, url, body); }
+    catch(e){ r = { status: 0, err: { type: "Python", msg: "بايثون ما اشتغل. اعملوا تحديث للصفحة." }, routes: [] }; }
+    this.routes(r.routes || []);
+    const hit = this.host.querySelector(".wl-hit"), er = this.host.querySelector(".wl-err");
+    if(r.route && r.route.fn){
+      const args = Object.entries(r.args || {}).map(([k, v]) => k + "=" + v).join(", ");
+      hit.innerHTML = '<div class="res info">اشتغلت: <code>' + esc(r.route.fn + "(" + args + ")") + '</code> بملف <button class="lnk ltr" data-of="' + esc(r.route.file) + '">' + esc(r.route.file) + "</button> سطر " + r.route.line + "</div>";
+      hit.querySelector("[data-of]").onclick = ev => this.openFile(ev.target.dataset.of);
+      const tab = this.host.querySelector('.wl-tab[data-f="' + CSS.escape(r.route.file) + '"]'); if(tab){ tab.classList.remove("flash"); void tab.offsetWidth; tab.classList.add("flash"); }
+    } else hit.innerHTML = "";
+    const warn = (r.warn || []).map(w => '<div class="res info">' + esc(w) + "</div>").join("");
+    er.innerHTML = (r.err ? '<div class="errbox">' + explainWebErr(r.err, r.routes) + "</div>" : "") + warn;
+    if(r.err && r.err.file === this.sel && this.ed) this.ed.mark([{ line: r.err.line, kind: "err" }]); else if(this.ed) this.ed.mark([]);
+    const log = this.host.querySelector(".wl-log"), txt = (r.loadlog || "") + (r.log || "");
+    if(txt) log.textContent = txt;
+    return r;
+  }
+  routes(list){
+    const el = this.host.querySelector(".wl-routes");
+    const ps = list.filter(r => r.m === "GET").map(r => r.path); if("frontend.html" in this.o.files() && !ps.includes("/app")) ps.unshift("/app");
+    el.innerHTML = ps.map(p => '<button class="chip ltr" data-p="' + esc(p) + '">' + esc(p) + "</button>").join("");
+    el.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const p = b.dataset.p.replace("{id}", "0");
+      if(/\{/.test(p)){ this.url.value = p; this.url.focus(); const i = p.indexOf("{"); this.url.setSelectionRange(i, p.indexOf("}") + 1); } else this.go(p, true); });
+  }
+  async go(path, push){
+    path = String(path || "/").trim(); if(!path.startsWith("/")) path = "/" + path;
+    this.path = path; this.url.value = path; if(push) this.hist.push(path);
+    this.host.querySelector(".wl-jserr").innerHTML = "";
+    const card = this.addReq("GET", path, "nav");
+    const r = await this.request("GET", path, null); this.doneReq(card, r);
+    this.frame.srcdoc = this.page(r, path);
+    this.o.onNav && this.o.onNav(path, r);
+  }
+  page(r, path){
+    const pre = '<meta charset="utf-8"><script>window.__labPath=' + JSON.stringify(path) + ";<\/script>" + SHIM;
+    const shell = (t, c) => pre + '<body style="font-family:system-ui,sans-serif;margin:0;padding:16px;direction:rtl;color:#12302F">' + '<div style="font-size:13px;color:#4A5C5A;margin-bottom:8px">' + t + "</div>" + c + "</body>";
+    if(r.err) return shell("صار خطأ بالخادم", '<div style="background:#FCE8E6;border-radius:10px;padding:12px">الصفحة ما انبنت. شوفوا الخطأ عند «الخادم».</div>');
+    if(/json/.test(r.ctype || "")) return shell("JSON: هيك البيانات بتسافر", '<pre dir="ltr" style="background:#12302F;color:#E8F6F4;border-radius:10px;padding:12px;white-space:pre-wrap;font-size:14px;line-height:1.5">' + esc(r.body) + "</pre>");
+    if(/plain/.test(r.ctype || "")) return shell("نص", '<pre dir="auto" style="font-size:16px">' + esc(r.body) + "</pre>");
+    const b = r.body || ""; return /<head[^>]*>/i.test(b) ? b.replace(/<head[^>]*>/i, m => m + pre) : pre + b;
+  }
+  async onMsg(d){
+    if(d.__lab === "nav") this.go(d.url, true);
+    else if(d.__lab === "ext") toast("الروابط لبرّا الموقع ما بتشتغل هون.");
+    else if(d.__lab === "jserr") this.host.querySelector(".wl-jserr").innerHTML = '<div class="errbox"><b>خطأ بالواجهة (JavaScript)</b>' + (d.line ? " · سطر " + d.line : "") + '<br><span class="ltr">' + esc(d.msg) + "</span></div>";
+    else if(d.__lab === "fetch"){
+      const card = this.addReq(d.method, d.url, "fetch");
+      const r = await this.request(d.method, d.url, d.body); this.doneReq(card, r);
+      this.frame.contentWindow.postMessage({ __lab: "resp", id: d.id, status: r.err ? (r.status || 500) : r.status, body: r.err ? JSON.stringify({ error: r.err.type }) : r.body, ctype: r.err ? "application/json" : r.ctype }, "*");
+    }
+  }
+}
+
+/* ---------------- web tasks (individual) ---------------- */
+async function runWebChecks(files, checks){
+  const out = [];
+  for(const c of checks){
+    let r; try{ r = await Py.web(files, "GET", c.path, null); }catch(e){ out.push({ ok: false, msg: c.msg, why: "بايثون ما اشتغل" }); continue; }
+    let ok = !r.err && r.status === 200, why = r.err ? (r.err.type === "NotFound" ? "العنوان " + c.path + " مش موجود" : "صار خطأ") : "";
+    if(ok && c.has) for(const h of c.has) if(!(r.body || "").includes(h)){ ok = false; why = "الناتج ما فيه " + h; break; }
+    if(ok && c.json !== undefined){ let j = null; try{ j = JSON.parse(r.body); }catch(e){} if(JSON.stringify(j) !== JSON.stringify(c.json)){ ok = false; why = "بدنا " + JSON.stringify(c.json); } }
+    out.push({ ok, msg: c.msg, why });
+  }
+  return out;
+}
+class WebTaskUI {
+  constructor(t){
+    this.t = t; const app = $("#app"); ensureMyDoc(); const ts = taskState(myDoc, t.id) || {}; const L = LVL[t.lvl];
+    this.files = Object.assign({}, t.files, ts.files || {});
+    let h = topBar('<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
+    h += '<div class="wrap" style="max-width:1700px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button><h1 style="font-size:24px;color:var(--dark)">' + esc(t.title) + '</h1><span class="tag" style="color:' + L.c + ";background:" + L.bg + '">' + L.t + '</span><span class="pill">' + KIND[t.kind] + '</span><span id="stat"></span></div>';
+    h += '<section class="card" style="margin-bottom:14px"><div class="prompt">' + fmtT(t.prompt) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="chk">افحصوا</button><button class="btn ghost" id="rst">من الأول</button></div><div id="result"></div><div id="hints" style="margin-top:10px"></div><div id="mmsg"></div></section><div id="wl"></div></div>';
+    app.innerHTML = h; setNet();
+    $("#back").onclick = () => { saveMine(true); curTask = null; taskUI = null; WL_ACTIVE = null; renderStudent(); };
+    $("#chk").onclick = () => this.check();
+    $("#rst").onclick = () => { if(!confirm("ترجعوا الملفات لأولها؟")) return; this.files = Object.assign({}, t.files); const s = tsOf(t.id); s.files = {}; saveMine(); this.mount(); };
+    this.mount(); this.drawHints(); this.showMsg(); this.update(); if(!taskState(myDoc, t.id)){ tsOf(t.id); saveMine(true); }
+  }
+  mount(){
+    const t = this.t; const order = Object.keys(this.files);
+    this.wl = new WebLab($("#wl"), { files: () => this.files, order: () => order, start: t.start || "/", selected: t.edit[0],
+      meta: n => ({ canEdit: t.edit.includes(n), badge: t.edit.includes(n) ? "" : "قراءة بس", note: t.edit.includes(n) ? "" : "هاد الملف للقراءة بس." }),
+      onEdit: (n, v) => { this.files[n] = v; const s = tsOf(t.id); s.files = s.files || {}; s.files[n] = v; if(s.s !== "done") s.s = s.fails >= 3 ? "stuck" : "work"; saveMine(); } });
+  }
+  update(){ TaskUI.prototype.update.call(this); }
+  drawHints(){ TaskUI.prototype.drawHints.call(this); }
+  showMsg(){ TaskUI.prototype.showMsg.call(this); }
+  async check(){
+    $("#result").innerHTML = '<div class="res info">بنفحص…</div>';
+    if(!Py.ready){ try{ await Py.load(); }catch(e){ $("#result").innerHTML = '<div class="res no">بايثون ما اشتغل. اعملوا تحديث للصفحة.</div>'; return; } }
+    const res = await runWebChecks(this.files, this.t.checks);
+    const h = '<div class="tests">' + res.map(x => '<div class="test ' + (x.ok ? "ok" : "no") + '"><span>' + fmtT(x.msg) + (x.ok ? "" : ' <span class="small">(' + esc(x.why) + ")</span>") + "</span><b>" + (x.ok ? "✓" : "✗") + "</b></div>").join("") + "</div>";
+    this.finish(res.every(x => x.ok), null, h);
+    this.wl.go(this.wl.path, false);
+  }
+  code(){ return JSON.stringify(this.files); }
+  finish(ok, res, extra){ TaskUI.prototype.finish.call(this, ok, res, extra); }
+}
+
+/* ---------------- my data (بياناتي) ---------------- */
+function projDoc(id){ return Store.get(ROOT + "proj/" + id); }
+function topicOf(id){ const d = projDoc(id); return d && d.topic || ""; }
+function myStarter(tp){
+  const t = TOPICS.find(x => x.id === tp) || TOPICS[0];
+  const ex = "{" + Object.entries(t.ex).map(([k, v]) => JSON.stringify(k) + ": " + JSON.stringify(v)).join(", ") + "}";
+  return "# بياناتي: " + t.t + "\n# كل عنصر قاموس: name و category و rating (من 1 لـ 10) و" + t.extra + "\nitems = [\n    " + ex + ",\n    # زيدوا 4 عناصر كمان بنفس الشكل\n]\n\ndef find_by(items, field, value):\n    result = []\n    # for + if + append\n    return result\n\nprint(find_by(items, \"category\", " + JSON.stringify(t.ex.category) + "))\n";
+}
+class MyDataUI {
+  constructor(sec){
+    this.sec = sec; const app = $("#app"); const d = projDoc(me.id) || {};
+    this.doc = Object.assign({ topic: "", code: "", ok: {} }, JSON.parse(JSON.stringify(d)));
+    let h = topBar('<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
+    h += '<div class="wrap"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button><h1 style="font-size:24px;color:var(--dark)">' + esc(sec.title) + '</h1><span id="stat"></span></div>';
+    h += '<section class="card" style="margin-bottom:14px"><h3 style="font-size:18px">1. الموضوع</h3><p class="muted small" style="margin:4px 0 10px">بلقاء 10 اللي إلهم نفس الموضوع بيصيروا فريق، وبيبنوا موقع من بياناتهم.</p><div class="topics" id="topics"></div></section>';
+    h += '<div class="task-grid"><section class="card panel"><h3>المطلوب</h3><div class="prompt">' + fmtT(sec.prompt || "") + '</div><div id="result"></div></section>' +
+      '<section><div id="ed"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn tl" id="run">شغّلوا</button><button class="btn pri" id="chk">افحصوا</button></div></section>' +
+      '<section class="card viz"><h3>شو صار؟</h3><div id="viz"></div></section></div></div>';
+    app.innerHTML = h; setNet();
+    $("#back").onclick = () => { this.save(true); curTask = null; taskUI = null; renderStudent(); };
+    this.drawTopics(); this.mountEd();
+    $("#run").onclick = () => this.run(); $("#chk").onclick = () => this.check(); this.update();
+  }
+  drawTopics(){
+    $("#topics").innerHTML = TOPICS.map(t => '<button class="topic' + (t.id === this.doc.topic ? " on" : "") + '" data-tp="' + t.id + '"><b>' + esc(t.t) + '</b><span class="small muted">' + esc(t.hint) + "</span></button>").join("");
+    document.querySelectorAll("[data-tp]").forEach(b => b.onclick = () => {
+      const tp = b.dataset.tp; if(tp === this.doc.topic) return;
+      const fresh = !this.doc.code || this.doc.code === myStarter(this.doc.topic);
+      if(!fresh && !confirm("تغيّروا الموضوع؟ الكود تبعكم بيضل زي ما هو.")) return;
+      this.doc.topic = tp; if(fresh){ this.doc.code = myStarter(tp); this.ed.value = this.doc.code; } this.save(true); this.drawTopics(); });
+  }
+  mountEd(){
+    if(!this.doc.code && this.doc.topic) this.doc.code = myStarter(this.doc.topic);
+    this.ed = new Editor($("#ed"), { code: this.doc.code || "# اختاروا موضوع فوق أول.\n", name: "my_data.py", onChange: v => { this.doc.code = v; this.save(); } });
+    this.viz = new Viz($("#viz"), this.ed, { jump: true });
+  }
+  save(now){ clearTimeout(this.t0); const f = () => { this.doc.at = Date.now(); this.doc.name = me.name; Store.set(ROOT + "proj/" + me.id, this.doc); }; if(now) f(); else this.t0 = setTimeout(f, 4000); }
+  async ready(){ if(Py.ready) return true; $("#result").innerHTML = '<div class="res info">بنجهّز بايثون… لحظة.</div>'; try{ await Py.load(); return true; }catch(e){ $("#result").innerHTML = '<div class="res no">بايثون ما اشتغل. اعملوا تحديث للصفحة.</div>'; return false; } }
+  async run(){ if(!(await this.ready())) return; const r = await Py.trace(this.ed.value); this.viz.load(r); $("#result").innerHTML = r.err ? '<div class="errbox">' + explainErr(r.err) + "</div>" : '<div class="res info">اشتغل. لما تكونوا جاهزين اكبسوا «افحصوا».</div>'; }
+  async check(){
+    if(!this.doc.topic){ $("#result").innerHTML = '<div class="res no">اختاروا موضوع أول.</div>'; return; }
+    if(!(await this.ready())) return;
+    const r = await Py.mydata(this.ed.value, this.sec.need || 5, this.sec.mode || "");
+    let h = r.err ? '<div class="errbox">' + explainErr(r.err) + "</div>" : "";
+    h += '<div class="tests">' + (r.checks || []).map(c => '<div class="test ' + (c.ok ? "ok" : "no") + '"><span>' + fmtT(c.msg) + "</span><b>" + (c.ok ? "✓" : "✗") + "</b></div>").join("") + "</div>";
+    const ok = !r.err && r.checks && r.checks.length && r.checks.every(c => c.ok);
+    const key = this.sec.mode === "w3" ? "w3" : "n" + (this.sec.need || 5);
+    this.doc.ok = this.doc.ok || {}; if(ok) this.doc.ok[key] = true; this.doc.n = r.n || 0; this.save(true);
+    const ts = tsOf(this.sec.id); ts.tries = (ts.tries || 0) + 1; if(ok) ts.s = "done"; else if(ts.s !== "done") ts.s = "work"; saveMine(true);
+    h += ok ? '<div class="res ok">زبط! «بياناتي» جاهزة.</div>' : '<div class="res no">لسا في إشي ناقص. شوفوا اللي عليه ✗.</div>';
+    $("#result").innerHTML = h; this.update();
+  }
+  update(){ const ok = this.doc.ok && this.doc.ok[this.sec.mode === "w3" ? "w3" : "n" + (this.sec.need || 5)]; const el = $("#stat"); if(el) el.innerHTML = ok ? '<span class="pill live">خلصت ✓</span>' : ""; }
+}
+
+/* ---------------- team website ---------------- */
+function teamsAll(){ return Store.coll(ROOT + "pt").map(r => Object.assign({ id: r.id }, r.data)).filter(t => t && t.members); }
+function myTeam(id){ return teamsAll().find(t => t.members.includes(id)) || null; }
+function nameOf(id){ const s = students().find(x => x.id === id); return s ? s.name : "؟"; }
+function partOf(team, sid, sec){ const slot = team.slots && team.slots[sid]; return slot == null ? null : (sec.parts[slot] || null); }
+function teamFiles(team, sec){
+  const files = {}, meta = {};
+  const mem = team.members.filter(id => projDoc(id) && projDoc(id).code);
+  mem.forEach((id, i) => { const f = "data_" + (i + 1) + ".py"; files[f] = projDoc(id).code; meta[f] = { owner: id, gen: "data" }; });
+  const tm = { name: team.name || "", topic: team.topic || "", members: team.members.map(nameOf) };
+  files["data.py"] = "# data.py: بيانات الفريق. المختبر بيبنيه لحاله من «بياناتي» تبع كل عضو.\n" +
+    mem.map((id, i) => "from data_" + (i + 1) + " import items as items_" + (i + 1) + "   # " + nameOf(id)).join("\n") + "\n\n" +
+    "team = " + JSON.stringify(tm, null, 0).replace(/","/g, '", "').replace(/":/g, '": ') + "\n" +
+    "items = " + (mem.length ? mem.map((_, i) => "items_" + (i + 1)).join(" + ") : "[]") + "\n" +
+    "for i in range(len(items)):\n    items[i][\"id\"] = i\n";
+  meta["data.py"] = { gen: "team" };
+  for(const r of Store.coll(ROOT + "pf/" + team.id)){ if(r.data && r.data.code != null){ files[r.id] = r.data.code; meta[r.id] = { owner: r.data.owner, lock: r.data.lock, shared: r.data.shared }; } }
+  return { files, meta };
+}
+function partFiles(part){ return (PARTS[part] && PARTS[part].files) || []; }
+class TeamUI {
+  constructor(sec, opt){
+    this.sec = sec; this.opt = opt || {}; this.local = {}; this.render();
+  }
+  team(){ return this.opt.teamId ? teamsAll().find(t => t.id === this.opt.teamId) : myTeam(me.id); }
+  ensureStarters(team){
+    if(this.opt.view) return;
+    const part = partOf(team, me.id, this.sec); if(!part) return;
+    const { files } = teamFiles(team, this.sec);
+    for(const f of partFiles(part)) if(!(f in files)) Store.set(ROOT + "pf/" + team.id + "/" + f, { code: PARTS[part].starter[f], owner: me.id, at: Date.now() });
+    if(this.sec.frontend && !("frontend.html" in files)) Store.set(ROOT + "pf/" + team.id + "/frontend.html", { code: FRONT_STARTER, owner: "", shared: true, at: Date.now() });
+  }
+  render(){
+    const app = $("#app"); const team = this.team(); this.tid = team && team.id;
+    const view = !!this.opt.view;
+    let h = view ? topBar('<span class="pill">عرض</span>') : topBar('<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
+    h += '<div class="wrap" style="max-width:1760px">';
+    if(!view) h += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button><h1 style="font-size:24px;color:var(--dark)">' + esc(this.sec.title) + "</h1></div>";
+    if(!team){ h += '<div class="lock">لسا مش بفريق. المرشد بيكوّن الفرق حسب موضوع «بياناتي».</div></div>'; app.innerHTML = h; setNet(); if($("#back")) $("#back").onclick = () => { curTask = null; taskUI = null; renderStudent(); }; return; }
+    this.ensureStarters(team);
+    const part = view ? null : partOf(team, me.id, this.sec);
+    h += '<section class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="font-size:' + (view ? 34 : 22) + 'px">' + esc(team.name || "فريق") + ' <span class="muted small">· ' + esc((TOPICS.find(x => x.id === team.topic) || {}).t || "") + "</span></h2>" +
+      '<div class="members">' + team.members.map(id => { const p = partOf(team, id, this.sec); return '<span class="pill"><bdi>' + esc(nameOf(id)) + "</bdi>" + (p ? " · " + esc(PARTS[p].t) : "") + "</span>"; }).join("") + "</div></div>";
+    if(part){ const P = PARTS[part];
+      h += '<div class="part"><div><b>جزئك: ' + esc(P.t) + '</b> <code>' + esc(P.path) + '</code> · الملفات: ' + P.files.map(f => '<code>' + esc(f) + "</code>").join(" و") + '</div><ol class="steps">' + P.steps.map(s => "<li>" + fmtT(s) + "</li>").join("") + '</ol><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" id="pchk">افحصوا جزئي</button>' + (this.sec.frontend ? '<button class="btn tl sm" id="apiP">انسخ وصف الـ API للتشات بوت</button><button class="btn ghost sm" id="ex3">اشرح 3 أسطر</button>' : "") + '</div><div id="pres"></div></div>'; }
+    else if(!view) h += '<div class="res info">لسا ما إلك جزء. احكوا مع المرشد.</div>';
+    h += '</section><div id="wl"></div><div id="modal"></div></div>';
+    app.innerHTML = h; setNet();
+    if($("#back")) $("#back").onclick = () => { this.flush(); curTask = null; taskUI = null; WL_ACTIVE = null; renderStudent(); };
+    if($("#pchk")) $("#pchk").onclick = () => this.check(part);
+    if($("#apiP")) $("#apiP").onclick = () => this.apiPrompt();
+    if($("#ex3")) $("#ex3").onclick = () => this.explain3();
+    this.mount(team, part);
+  }
+  data(){ const team = this.team(); const t = teamFiles(team, this.sec); for(const k in this.local) t.files[k] = this.local[k]; return t; }
+  canEdit(n, meta){
+    if(this.opt.view || !meta) return false;
+    if(meta.shared){ const lk = meta.lock; return !lk || lk.by === me.id || lk.until < Date.now(); }
+    return meta.owner === me.id && !meta.gen;
+  }
+  mount(team, part){
+    const sec = this.sec;
+    const order = () => { const t = this.data(); const ks = Object.keys(t.files);
+      const rank = n => n === "data.py" ? 1 : /^data_/.test(n) ? 0 : n === "frontend.html" ? 3 : /\.py$/.test(n) ? 2 : 2.5;
+      return ks.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b)); };
+    const mine = part ? partFiles(part)[0] : (sec.frontend ? "frontend.html" : "data.py");
+    this.wl = new WebLab($("#wl"), { big: !!this.opt.view, start: sec.frontend ? "/app" : "/", selected: mine,
+      files: () => this.data().files, order,
+      meta: n => { const m = this.data().meta[n] || {}; const ce = this.canEdit(n, m);
+        let note = "", badge = "";
+        if(m.gen === "team"){ note = "بيتولّد لحاله من بيانات الأعضاء. للقراءة بس."; badge = "تلقائي"; }
+        else if(m.gen === "data"){ note = "«بياناتي» تبع " + esc(nameOf(m.owner)) + ". بتتعدّل من صفحة «بياناتي»."; badge = nameOf(m.owner); }
+        else if(m.shared){ const lk = m.lock; note = lk && lk.by !== (me && me.id) && lk.until > Date.now() ? "بيعدّل هلأ: " + esc(nameOf(lk.by)) + ". استنّوا دقيقة." : "ملف مشترك للفريق. واحد بيعدّل بنفس الوقت."; badge = "مشترك"; }
+        else { badge = m.owner === (me && me.id) ? "إلك" : nameOf(m.owner); note = ce ? "" : "تبع " + esc(nameOf(m.owner)) + ". للقراءة بس."; }
+        return { canEdit: ce, note, badge }; },
+      onEdit: (n, v) => { this.local[n] = v; this.save(n); } });
+  }
+  save(n, now){
+    clearTimeout(this["t_" + n]);
+    const f = () => { const team = this.team(); const m = this.data().meta[n] || {}; const v = this.local[n]; if(v == null) return;
+      const doc = { code: v, owner: m.owner || me.id, at: Date.now() };
+      if(m.shared){ doc.shared = true; doc.owner = ""; doc.lock = { by: me.id, until: Date.now() + 90000 }; }
+      Store.set(ROOT + "pf/" + team.id + "/" + n, doc); delete this.local[n]; };
+    if(now) f(); else this["t_" + n] = setTimeout(f, 3000);
+  }
+  flush(){ Object.keys(this.local).forEach(n => this.save(n, true)); }
+  update(){ const t = this.team(); if(!this.wl || !t || t.id !== this.tid){ this.flush(); this.render(); return; } this.refresh(); }
+  refresh(){ if(this.wl) this.wl.sync(); }
+  async check(part){
+    $("#pres").innerHTML = '<div class="res info">بنفحص…</div>';
+    if(!Py.ready){ try{ await Py.load(); }catch(e){ $("#pres").innerHTML = '<div class="res no">بايثون ما اشتغل.</div>'; return; } }
+    const files = this.data().files; let cs = await Py.webcheck(files, part);
+    if(this.sec.frontend){ const fc = await Py.webcheck(files, "frontend"); cs = cs.concat(fc); }
+    const ok = cs.length && cs.every(c => c.ok);
+    $("#pres").innerHTML = '<div class="tests">' + cs.map(c => '<div class="test ' + (c.ok ? "ok" : "no") + '"><span>' + fmtT(c.msg) + "</span><b>" + (c.ok ? "✓" : "✗") + "</b></div>").join("") + "</div>" + (ok ? '<div class="res ok">جزئك شغّال! اشرحوه لزميلكم.</div>' : "");
+    const ts = tsOf(this.sec.id); ts.tries = (ts.tries || 0) + 1; ts.part = part; ts.pass = cs.filter(c => c.ok).length; ts.total = cs.length;
+    if(ok) ts.s = "done"; else if(ts.s !== "done") ts.s = "work"; saveMine(true);
+    this.wl.go(this.wl.path, false);
+  }
+  async apiPrompt(){
+    const team = this.team(); const files = this.data().files;
+    const r0 = await Py.web(files, "GET", "/__routes__", null); const routes = (r0.routes || []).filter(r => r.m === "GET" && r.path.startsWith("/api/"));
+    if(!routes.length){ toast("لسا ما في عناوين /api/. كمّلوا الباك اند أول."); return; }
+    const items = await Py.web(files, "GET", "/api/items", null); let sample = []; try{ sample = JSON.parse(items.body).slice(0, 2); }catch(e){}
+    const cat = sample[0] && sample[0].category || "x", word = sample[0] && String(sample[0].name).slice(0, 3) || "a";
+    const lines = [];
+    for(const r of routes){ const p = r.path.replace("{id}", "0").replace("{name}", encodeURIComponent(cat)) + (r.path === "/api/search" ? "?q=" + encodeURIComponent(word) : "");
+      const x = await Py.web(files, "GET", p, null); let b = x.body || ""; try{ const j = JSON.parse(b); b = JSON.stringify(Array.isArray(j) ? j.slice(0, 2) : j); }catch(e){}
+      lines.push("- GET " + r.path + (r.path === "/api/search" ? "?q=كلمة" : "") + "   مثال: GET " + p + "  ←  " + b.slice(0, 400)); }
+    const topic = (TOPICS.find(x => x.id === team.topic) || {}).t || "";
+    const txt = "اكتب لي صفحة ويب وحدة (HTML و CSS و JavaScript بنفس الملف) لموقع فريقنا «" + (team.name || "") + "» عن: " + topic + ".\n" +
+      "الصفحة بالعربي، ومن اليمين لليسار (dir=\"rtl\")، وبسيطة وحلوة.\n\n" +
+      "الخادم جاهز. استعمل fetch لهاي العناوين بس، وبعناوين نسبية (بدون http):\n" + lines.join("\n") + "\n\n" +
+      "بدنا بالصفحة:\n1. كل العناصر ككروت (الاسم، والفئة، والتقييم).\n2. خانة بحث بتستعمل /api/search?q= إذا موجود.\n3. لما نكبس على كرت، بتبيّن تفاصيله من /api/items/{id} إذا موجود.\n4. إذا في /api/stats، اعرض العدد والمعدّل والأفضل فوق.\n\n" +
+      "شروط: بدون مكتبات أو خطوط من برّا، وكل الكود بملف واحد. اكتب الكود كامل، وبعدين اشرح بجملة شو بيعمل كل fetch.";
+    $("#modal").innerHTML = '<div class="modal"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px">وصف الـ API للتشات بوت</h2><button class="btn sm ghost" id="mx">سكّر</button></div><p class="small muted">انسخوه للتشات بوت (ChatGPT أو Gemini). الكود اللي بيرجع، الزقوه بملف <code>frontend.html</code>، واكبسوا «شغّل الموقع».</p><textarea id="apiTxt" dir="auto" style="width:100%;height:300px;padding:10px;border:2px solid #C9D6D4;border-radius:12px">' + esc(txt) + '</textarea><button class="btn pri sm" id="cp" style="margin-top:8px">انسخ</button></div></div>';
+    $("#mx").onclick = () => $("#modal").innerHTML = "";
+    $("#cp").onclick = () => { const ta = $("#apiTxt"); ta.select(); (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).then(() => toast("انتسخ"), () => { document.execCommand && document.execCommand("copy"); toast("انتسخ"); }); };
+  }
+  explain3(){
+    const d = Store.get(ROOT + "x3/" + me.id) || { rows: [{ line: "", text: "" }, { line: "", text: "" }, { line: "", text: "" }] };
+    const code = (this.data().files["frontend.html"] || "").split("\n");
+    $("#modal").innerHTML = '<div class="modal"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 style="font-size:20px">اشرح 3 أسطر من الواجهة</h2><button class="btn sm ghost" id="mx">سكّر</button></div><p class="small muted">اختاروا 3 أسطر من <code>frontend.html</code> (رقم السطر)، واكتبوا بكلامكم شو بيعمل كل واحد. واحد منهم على الأقل فيه <code>fetch</code>.</p>' +
+      d.rows.map((r, i) => '<div class="x3"><label class="field">رقم السطر<input data-l="' + i + '" inputmode="numeric" value="' + esc(r.line) + '" dir="ltr" style="width:110px"></label><div class="mono ltr small x3c" id="x3c' + i + '"></div><label class="field">شو بيعمل؟<input data-t="' + i + '" value="' + esc(r.text) + '"></label></div>').join("") +
+      '<button class="btn pri sm" id="x3s" style="margin-top:10px">احفظ</button></div></div>';
+    const show = i => { const n = parseInt(document.querySelector('[data-l="' + i + '"]').value); $("#x3c" + i).textContent = n > 0 && code[n - 1] != null ? code[n - 1] : ""; };
+    [0, 1, 2].forEach(i => { show(i); document.querySelector('[data-l="' + i + '"]').oninput = () => show(i); });
+    $("#mx").onclick = () => $("#modal").innerHTML = "";
+    $("#x3s").onclick = () => { const rows = [0, 1, 2].map(i => ({ line: document.querySelector('[data-l="' + i + '"]').value.trim(), text: document.querySelector('[data-t="' + i + '"]').value.trim() }));
+      if(rows.some(r => !r.line || r.text.length < 5)){ toast("عبّوا الثلاثة: رقم سطر وجملة."); return; }
+      Store.set(ROOT + "x3/" + me.id, { rows, code: rows.map(r => code[parseInt(r.line) - 1] || ""), at: Date.now() }); toast("انحفظ"); $("#modal").innerHTML = ""; };
+  }
+}
+
+/* ---------------- mentor: teams by topic ---------------- */
+function formTeams(){
+  const byTopic = {};
+  for(const s of students()){ const tp = topicOf(s.id); if(!tp) continue; (byTopic[tp] = byTopic[tp] || []).push(s.id); }
+  for(const t of teamsAll()) Store.del(ROOT + "pt/" + t.id);
+  let n = 0;
+  for(const tp of Object.keys(byTopic)){
+    const ids = byTopic[tp].slice(); for(let i = ids.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    const k = Math.ceil(ids.length / 5); const label = (TOPICS.find(x => x.id === tp) || {}).t || tp;
+    for(let g = 0; g < k; g++){ const mem = ids.filter((_, i) => i % k === g); const slots = {}; mem.forEach((id, i) => slots[id] = i);
+      Store.set(ROOT + "pt/t" + (++n) + uid().slice(0, 4), { name: label + (k > 1 ? " " + (g + 1) : ""), topic: tp, members: mem, slots }); }
+  }
+  toast("تكوّنت " + n + " فرق");
+}
+function moveStudent(sid, tid){
+  for(const t of teamsAll()){ if(t.members.includes(sid) && t.id !== tid){ const m = t.members.filter(x => x !== sid); const sl = Object.assign({}, t.slots); delete sl[sid]; Store.set(ROOT + "pt/" + t.id, Object.assign({}, t, { members: m, slots: sl })); } }
+  const t = teamsAll().find(x => x.id === tid); if(!t) return;
+  if(!t.members.includes(sid)){ const used = new Set(Object.values(t.slots || {})); let s = 0; while(used.has(s)) s++; Store.set(ROOT + "pt/" + t.id, Object.assign({}, t, { members: t.members.concat([sid]), slots: Object.assign({}, t.slots, { [sid]: s }) })); }
+}
+function teamPanelHtml(sec){
+  const ts = teamsAll(); const inTeam = new Set(ts.flatMap(t => t.members));
+  const free = students().filter(s => !inTeam.has(s.id));
+  let h = '<section class="card" style="margin-top:18px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="font-size:20px">فرق المشروع (لآخر المسار)</h2><button class="btn sm dk" id="formT">' + (ts.length ? "كوّن الفرق من جديد" : "كوّن الفرق حسب الموضوع") + "</button></div>";
+  h += '<p class="muted small">كل فريق: نفس موضوع «بياناتي». 5 بالكثير. كل عضو إله جزء من الموقع.</p>';
+  if(free.length) h += '<div class="res info">مش بفريق: ' + free.map(s => "<bdi>" + esc(s.name) + "</bdi>" + (topicOf(s.id) ? "" : " (ما اختار موضوع)")).join("، ") + "</div>";
+  h += ts.map(t => '<div class="tm"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="tname" data-tn="' + t.id + '" value="' + esc(t.name || "") + '"><span class="muted small">' + esc((TOPICS.find(x => x.id === t.topic) || {}).t || "") + '</span><a class="btn sm ghost" target="_blank" href="#team?t=' + t.id + '">افتح موقعهم</a></div><table class="tmt"><tbody>' +
+    t.members.map(id => { const d = stDoc(id); const ts2 = d && d.sessionId === sessionId() && d.tasks && d.tasks[sec.id]; const x3 = Store.get(ROOT + "x3/" + id);
+      return "<tr><td><bdi>" + esc(nameOf(id)) + '</bdi></td><td><select data-slot="' + t.id + "|" + id + '">' + sec.parts.map((p, i) => '<option value="' + i + '"' + (t.slots && t.slots[id] === i ? " selected" : "") + ">" + esc(PARTS[p].t) + "</option>").join("") + '</select></td><td><select data-mv="' + id + '">' + ts.map(o => '<option value="' + o.id + '"' + (o.id === t.id ? " selected" : "") + ">" + esc(o.name) + "</option>").join("") + '</select></td><td class="small">' + (ts2 ? (ts2.s === "done" ? "✓ " : "") + (ts2.pass || 0) + "/" + (ts2.total || 0) : "—") + (x3 ? ' · <span title="' + esc(x3.rows.map(r => r.line + ": " + r.text).join(" | ")) + '">شرح ✓</span>' : "") + "</td></tr>"; }).join("") + "</tbody></table></div>").join("");
+  if(free.length && ts.length) h += '<div style="margin-top:10px" class="small">ضيفوا: ' + free.map(s => '<label style="margin-left:10px"><bdi>' + esc(s.name) + '</bdi> <select data-mv="' + s.id + '"><option value="">—</option>' + ts.map(o => '<option value="' + o.id + '">' + esc(o.name) + "</option>").join("") + "</select></label>").join("") + "</div>";
+  return h + "</section>";
+}
+function bindTeamPanel(){
+  if($("#formT")) $("#formT").onclick = () => { if(teamsAll().length && !confirm("بتكوّنوا الفرق من جديد؟ الفرق الحالية بتنمسح (الملفات بتضل).")) return; formTeams(); };
+  document.querySelectorAll("[data-tn]").forEach(i => i.onchange = () => { const t = teamsAll().find(x => x.id === i.dataset.tn); if(t) Store.set(ROOT + "pt/" + t.id, Object.assign({}, t, { name: i.value.trim() || t.name })); });
+  document.querySelectorAll("[data-slot]").forEach(sl => sl.onchange = () => { const [tid, sid] = sl.dataset.slot.split("|"); const t = teamsAll().find(x => x.id === tid); if(t) Store.set(ROOT + "pt/" + t.id, Object.assign({}, t, { slots: Object.assign({}, t.slots, { [sid]: parseInt(sl.value) }) })); });
+  document.querySelectorAll("[data-mv]").forEach(sl => sl.onchange = () => { if(sl.value) moveStudent(sl.dataset.mv, sl.value); });
+}
+
 
 boot();
 </script>
