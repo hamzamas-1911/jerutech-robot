@@ -60,9 +60,18 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .ed pre{position:absolute;inset:0;color:#fff;pointer-events:none;overflow:hidden}
 .ed textarea{position:relative;display:block;background:transparent;color:transparent;caret-color:#F0A030;resize:none;overflow:auto}
 .ed textarea::selection{background:rgba(240,160,48,.35);color:transparent}
-.ed .hl{position:absolute;left:0;right:0;pointer-events:none}
-.ed .hl.cur{background:rgba(240,160,48,.24);border-left:5px solid var(--orange)}
-.ed .hl.err{background:rgba(229,83,75,.30);border-left:5px solid #E5534B}
+.ed .hl{position:absolute;left:0;right:0;top:0;pointer-events:none;transition:transform .3s cubic-bezier(.3,.7,.3,1),opacity .2s}
+.ed .hl.cur{background:rgba(240,160,48,.30);border-left:6px solid var(--orange);box-shadow:inset 0 0 0 1px rgba(240,160,48,.55)}
+.ed .hl.err{background:rgba(229,83,75,.34);border-left:6px solid #E5534B}
+.ed .gut div{transition:background .2s,color .2s}
+.ed .hl.cur.ask{background:rgba(69,208,184,.16);border-left-color:#45D0B8;box-shadow:inset 0 0 0 2px rgba(69,208,184,.6);border-left-style:dashed}
+.ed .lps{position:absolute;inset:0;pointer-events:none}
+.ed .lp{position:absolute;right:10px;padding:0 9px;border-radius:999px;background:#2F6FB3;color:#fff;font-family:Tajawal,system-ui,sans-serif;font-weight:800;direction:rtl;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:top .3s cubic-bezier(.3,.7,.3,1)}
+.ed .lp.ex{background:#4A5C5A}
+.tk-spot{background:rgba(69,208,184,.38);border-radius:4px;box-shadow:0 0 0 2px rgba(69,208,184,.55)}
+.ed .gut div.on{background:var(--orange);color:var(--ink);font-weight:800}
+.ed .gut div.er{background:#E5534B;color:#fff;font-weight:800}
+.ed .gut div.nx{background:#45D0B8;color:var(--ink);font-weight:800}
 .ed.ro textarea{display:none}.ed.ro pre{position:relative;overflow:auto}
 .tk-k{color:#F6C76B;font-weight:700}.tk-s{color:#F0A030}.tk-n{color:#7FD3CF}.tk-f{color:#9EE6E1}.tk-c{color:#7F9C99;font-style:italic}.tk-b{color:#E8A0BF}
 /* viz */
@@ -134,6 +143,124 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .tbl th{background:var(--c);color:#fff;padding:3px 9px;font-weight:700}.tbl td{border:1px solid var(--line);padding:4px 9px;white-space:nowrap}
 .tbl td.ix{background:var(--soft);color:var(--muted);font-weight:700}.tbl tr.chg td{background:#FFE2A8}
 .xp .tbl{font-size:22px}
+/* work screen: task on the side, code on top, «شو صار؟» under it */
+.ws-head{display:flex;align-items:center;gap:10px 12px;margin-bottom:12px;flex-wrap:wrap}
+.ws-head h1{font-size:23px;color:var(--dark)}
+.ws{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:14px;align-items:start}
+.ws-x{grid-template-columns:240px minmax(0,1fr)}
+.ws-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ws-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.ws-split{display:none;flex:none;height:16px;cursor:row-resize;position:relative;touch-action:none;border-radius:8px}
+.ws-split::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:5px;margin:-2.5px 0 0 -32px;border-radius:9px;background:#C9D6D4;transition:background .15s,width .15s}
+.ws-split:hover::after,.ws-split:focus-visible::after,.ws-split.drag::after{background:var(--orange);width:110px}
+.ws-split:focus-visible{outline:2px solid var(--teal)}
+.ed .bar{gap:8px 10px;flex-wrap:wrap}
+.ws-acts.docked{margin:0 0 0 auto;direction:rtl;gap:6px;font-family:Tajawal,system-ui,sans-serif}
+.ws-acts.docked .btn{min-height:34px;padding:4px 14px;font-size:15px;border-radius:10px}
+.ws-acts.docked .btn.ghost{background:transparent;border-color:#3C6A67;color:#E8F6F4}
+.ws-acts.docked .muted{color:#9FC4C0}
+.ws-task .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ws-task h3+.prompt{margin-bottom:4px}
+@media (max-width:899px){.ws,.ws-x{grid-template-columns:1fr}}
+@media (min-width:900px) and (min-height:540px){
+  #app:has(.wsw:not(.wsw-web)){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .wsw:not(.wsw-web){flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-top:12px;padding-bottom:12px}
+  .wsw .ws{flex:1;min-height:0;align-items:stretch}
+  .wsw .ws-task{overflow:auto;min-height:0}
+  .wsw .ws-main{min-height:0}
+  .wsw .ws-code{flex:0 1 auto;max-height:50%;min-height:140px;display:flex;flex-direction:column}
+  .wsw .ws-code>div:first-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:auto;border-radius:16px}
+  .wsw .ws-code .ed{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .wsw .ws-code .ed .body{flex:1 1 auto;min-height:0;overflow:auto}
+  .wsw .ws-code .ws-acts{flex:none}
+  .wsw .ws-viz{flex:1 1 0;min-height:160px;display:flex;flex-direction:column;padding:12px 16px}
+  .wsw .ws-main{gap:0}
+  .ws-split{display:block!important}
+  .wsw .ws-viz>div{flex:1;min-height:0}
+  .wsw .vz-body{flex:1;min-height:0;align-items:stretch}
+  .wsw .vz-mem,.wsw .vz-out{overflow:auto;min-height:0}
+  .wsw .vz-note{max-height:40%;overflow:auto;flex:none}
+}
+.vz{display:flex;flex-direction:column;gap:10px;height:100%}
+.vz-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;flex:none}
+.vz-head h3{font-size:18px;margin:0}
+.vz-head .ctrls:first-of-type{flex:1;justify-content:flex-start}
+.vz .ctrls{margin:0;align-items:center}
+.vz .ctrls .btn.off{opacity:.4;cursor:default}
+.vz-note{background:#FFF9EE;border:1px solid #F3DDB5;border-right:6px solid var(--orange);border-radius:12px;padding:8px 12px;line-height:1.6;font-size:17px;min-height:46px}
+.vz-note.err{background:var(--redbg);border-color:#F2C3BF;border-right-color:#E5534B}
+.vz-note.anim{animation:noteIn .35s ease-out}
+.vz-note{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.vz-line{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.vz-say{flex:1 1 240px;min-width:0}
+.vz-line .ln{flex:none;background:var(--orange);color:var(--ink);font-weight:800;border-radius:8px;padding:1px 9px;font-size:.85em}
+.vz-note.err .ln{background:#E5534B;color:#fff}
+.vz-line .ln.ask{background:#45D0B8;color:var(--ink)}
+.vz-note.qn{background:#EAF6F4;border-color:#BFE5DF;border-right-color:#45D0B8}
+.vz-q{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;flex:1 1 260px}
+.vz-in{width:150px;max-width:100%;padding:6px 10px;border:2px solid #45D0B8;border-radius:10px;font-family:var(--mono);font-size:16px;background:#fff;min-height:38px}
+.xp .vz-in{font-size:20px;width:200px}
+.vz-fb{flex:0 1 auto;font-weight:800;border-radius:10px;padding:2px 10px}
+.vz-fb.ok{background:var(--greenbg);color:var(--green)}.vz-fb.no{background:var(--redbg);color:#8E1F19}
+.lpn{flex:none;background:#2F6FB3;color:#fff;font-weight:800;border-radius:999px;padding:1px 10px;font-size:.82em}.lpn.ex{background:#4A5C5A}
+.vz-tools{gap:6px}
+.vz-tools .btn.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.vz-spd{min-height:36px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:2px 6px;font-weight:700;font-size:14px}
+.vz-mem [data-nm]{cursor:default}
+.vz-mem .box:hover{outline:3px solid #45D0B8;outline-offset:1px}
+.vz-line .src{min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:pre;background:var(--code);color:#fff;padding:2px 10px;border-radius:8px}
+.vz-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,28%);gap:12px;align-items:start}
+.vz-mem{min-width:0;padding:2px 4px 6px}
+.vz-mem>.glob{margin-top:14px}
+.vz-out{min-width:0}
+.vz-ol{font-size:14px;font-weight:800;color:var(--muted);margin:2px 0 4px}
+.vz .out{margin-top:0}
+@media (max-width:899px){.vz-body{grid-template-columns:1fr}}
+.ws-w{grid-template-columns:minmax(260px,320px) minmax(0,1fr)}
+.ws-teamhead{margin-bottom:12px}
+.ws-tip{margin-top:6px}
+@media (min-width:1100px) and (min-height:540px){
+  #app:has(.wsw-web){height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  .wsw-web{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding-top:12px;padding-bottom:12px}
+  .wsw-web .ws{flex:1;min-height:0;align-items:stretch}
+  .wsw-web .ws-task{overflow:auto;min-height:0}
+  .wsw-web .ws-teamhead{flex:none;padding:10px 16px}
+  .wsw-web .ws-main{flex:1;min-height:0;display:flex;flex-direction:column}
+  .wsw-web .ws-tip{flex:none}
+  .wsw-web #wl,.wsw-web #xwl{flex:1;min-height:0;display:flex;flex-direction:column}
+  .wsw-web .wl{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) 190px minmax(0,1.15fr);gap:12px}
+  .wsw-web .wl.big{grid-template-columns:minmax(0,1fr) 220px minmax(0,1.1fr)}
+  .wsw-web .wl>section{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+  .wsw-web .wl-routes{flex:none;max-height:70px;overflow:auto}
+  .wsw-web .wl-frame,.wsw-web .wl.big .wl-frame{flex:1 1 auto;height:auto;min-height:120px}
+  .wsw-web .wl-jserr{flex:none;max-height:30%;overflow:auto}
+  .wsw-web .wl-reqs{flex:1;min-height:0;overflow:auto}
+  .wsw-web .wl-tabs{flex:none;max-height:120px;overflow:auto}
+  .wsw-web .wl-own{flex:none}
+  .wsw-web .wl-ed{flex:1 1 auto;min-height:110px;display:flex;flex-direction:column}
+  .wsw-web .wl-ed .ed{flex:1;min-height:0;display:flex;flex-direction:column}
+  .wsw-web .wl-ed .ed .body{flex:1;min-height:0;overflow:auto}
+  .wsw-web .wl-acts{flex:none;margin-top:8px}
+  .wsw-web .wl-acts .btn{min-height:38px;padding:6px 16px}
+  .wsw-web .wl-res{flex:0 1 auto;max-height:34%;overflow:auto;min-height:0}
+}
+.xp .vz-head h3{font-size:24px}.xp .vz-ol{font-size:18px}
+@media (max-height:819px){.xp .box .v{font-size:20px}.xp .lc .lv{font-size:20px;padding:6px 11px}.xp .dr{font-size:19px}.xp .note{font-size:18px}.xp .out{font-size:19px}.xp .tbl{font-size:18px}.xp .vz-head h3{font-size:20px}}
+/* what changed in this step */
+.box.chg{box-shadow:0 0 0 3px var(--orange);animation:pop .45s ease-out,glow 1s ease-out}
+.box.nw,.room.nw{animation:appear .45s ease-out}
+.lc.chg{position:relative;z-index:1;box-shadow:0 0 0 3px var(--orange);animation:pop .45s ease-out}
+.dr.chg,.tbl tr.chg td{animation:flashbg 1s ease-out}
+.was{display:block;font-family:var(--mono);font-size:14px;font-weight:700;color:#8A5208;text-decoration:line-through;opacity:.85;padding-top:4px;animation:appear .35s ease-out}
+.dr .was{display:inline;padding:0;margin-right:7px}
+.room .ret{animation:appear .45s ease-out}
+.out .new{border-radius:4px;animation:outIn .8s ease-out}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes glow{0%{box-shadow:0 0 0 3px var(--orange),0 0 0 3px rgba(240,160,48,.8)}100%{box-shadow:0 0 0 3px var(--orange),0 0 0 14px rgba(240,160,48,0)}}
+@keyframes appear{from{opacity:0;transform:translateY(10px) scale(.88)}to{opacity:1;transform:none}}
+@keyframes flashbg{0%{background:#F0A030}100%{background:#FFE2A8}}
+@keyframes noteIn{from{opacity:.2;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes outIn{0%{background:rgba(240,160,48,.9)}100%{background:rgba(240,160,48,.35)}}
 /* web lab */
 .wl{display:grid;grid-template-columns:minmax(0,1.05fr) 230px minmax(0,1.2fr);gap:14px;align-items:start}
 @media (max-width:1100px){.wl{grid-template-columns:1fr}}
@@ -156,7 +283,8 @@ code{font-family:var(--mono);background:var(--soft);padding:1px 6px;border-radiu
 .wl-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .wl-tab{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;min-height:34px}
 .wl-tab.on{border-color:var(--dark);background:var(--dark);color:#fff}.wl-tab.mine{box-shadow:inset 0 -3px 0 var(--orange)}
-.wl-tab.flash{animation:flash 1.4s}
+.wl-tab.flash,.wl-more.flash{animation:flash 1.4s}
+.wl-more{min-height:34px;max-width:100%;border:2px dashed var(--line);border-radius:10px;padding:2px 8px;font-size:13px;font-weight:700;background:#fff;color:var(--dark)}
 @keyframes flash{0%,100%{outline:0 solid transparent}25%{outline:4px solid var(--orange)}}
 .wl-own{margin:4px 0}.wl-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lnk{border:0;background:none;color:var(--dark);text-decoration:underline;font-weight:700;padding:0;font-family:var(--mono)}
@@ -1078,14 +1206,38 @@ function explainErr(e){
 /* ---------------- syntax highlight + editor ---------------- */
 const KW = new Set(["def","return","if","elif","else","for","in","while","and","or","not","True","False","None","import","from","break","continue","pass"]);
 const BI = new Set(["print","range","len","int","str","float","input","sum","max","min","list","append","dict"]);
-function hl(src){
+function hl(src, spot){
   return src.replace(/(#[^\n]*)|("(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|([&<>])/g, (m, c, s, n, w, x) => {
     if(c) return '<span class="tk-c">' + esc(c) + "</span>";
     if(s) return '<span class="tk-s">' + esc(s) + "</span>";
     if(n) return '<span class="tk-n">' + n + "</span>";
-    if(w){ if(KW.has(w)) return '<span class="tk-k">' + w + "</span>"; if(BI.has(w)) return '<span class="tk-f">' + w + "</span>"; return w; }
+    if(w){ const r = KW.has(w) ? '<span class="tk-k">' + w + "</span>" : BI.has(w) ? '<span class="tk-f">' + w + "</span>" : w; return spot && w === spot ? '<span class="tk-spot">' + r + "</span>" : r; }
     return esc(x);
   });
+}
+const SPLIT = '<div class="ws-split" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="الحد بين الكود و«شو صار؟»" title="اسحبوا لفوق أو لتحت. كبستين: يرجع زي ما كان."></div>';
+// drag the line between the code and «شو صار؟». Double click (or Enter): back to automatic.
+function bindSplit(root){
+  const sp = root.querySelector(".ws-split"), code = root.querySelector(".ws-code"); if(!sp || !code) return;
+  const main = sp.parentElement;
+  const apply = r => { if(r == null){ code.style.height = ""; code.style.maxHeight = ""; code.style.flex = ""; return; }
+    code.style.flex = "0 0 auto"; code.style.maxHeight = "none"; code.style.height = (r * 100).toFixed(1) + "%"; };
+  const set = r => { r = r == null ? null : Math.max(0.15, Math.min(0.8, r)); LS.set("lab_split", r); apply(r); };
+  apply(LS.get("lab_split", null));
+  sp.onpointerdown = e => { if(e.button > 0) return; e.preventDefault(); const box = main.getBoundingClientRect(); sp.classList.add("drag");
+    try{ sp.setPointerCapture(e.pointerId); }catch(x){}
+    sp.onpointermove = ev => set((ev.clientY - box.top) / box.height);
+    sp.onpointerup = sp.onpointercancel = () => { sp.onpointermove = null; sp.classList.remove("drag"); }; };
+  sp.ondblclick = () => set(null);
+  sp.onkeydown = e => { const cur = LS.get("lab_split", null) ?? code.getBoundingClientRect().height / main.getBoundingClientRect().height;
+    if(e.key === "ArrowUp" || e.key === "ArrowDown"){ e.preventDefault(); e.stopPropagation(); set(cur + (e.key === "ArrowDown" ? 0.05 : -0.05)); }
+    else if(e.key === "Enter"){ e.preventDefault(); set(null); } };
+}
+function calm(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+function scrollInto(pane, el){
+  if(!pane || !el || pane.scrollHeight <= pane.clientHeight + 2) return;
+  const y = el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop, h = el.offsetHeight;
+  if(y < pane.scrollTop || y + h > pane.scrollTop + pane.clientHeight) pane.scrollTo({ top: Math.max(0, y - 40), behavior: calm() ? "auto" : "smooth" });
 }
 class Editor {
   constructor(host, opt){
@@ -1122,18 +1274,46 @@ class Editor {
   ins(t){ this.ta.setRangeText(t, this.ta.selectionStart, this.ta.selectionEnd, "end"); this.paint(); this.o.onChange && this.o.onChange(this.ta.value); }
   paint(){
     const v = this.ta.value; const n = Math.max(1, v.split("\n").length);
-    this.pre.innerHTML = (this.o.lang === "html" ? hlHtml(v) : hl(v)) + "\n";
+    this.pre.innerHTML = (this.o.lang === "html" ? hlHtml(v) : hl(v, this.spotName)) + "\n";
     let g = ""; for(let i = 1; i <= n; i++) g += "<div>" + i + "</div>"; this.gut.innerHTML = g;
     const h = (n * this.lh + 24 + 4) + "px"; this.ta.style.height = h; this.ed.querySelector(".area").style.minHeight = h;
     if(this.o.ro) this.pre.style.minHeight = h;
-    this.placeMarks();
+    this.placeMarks(); this.markGut();
   }
-  mark(list){ this.marks = list || []; this.placeMarks(); }
+  mark(list){ this.marks = list || []; this.placeMarks(); this.markGut(); }
+  // one bar per kind that slides from line to line, so the eye can follow the jump (loops, calls, returns)
   placeMarks(){
     const top = 12 - (this.o.ro ? this.pre.scrollTop : this.ta.scrollTop);
-    this.hls.innerHTML = this.marks.filter(m => m.line > 0).map(m => '<div class="hl ' + m.kind + '" style="top:' + (top + (m.line - 1) * this.lh) + "px;height:" + this.lh + 'px"></div>').join("");
+    this._hl = this._hl || {};
+    for(const k of ["cur", "err"]){
+      const m = this.marks.find(x => x.kind === k && x.line > 0); let el = this._hl[k];
+      if(!m){ if(el){ el.style.opacity = "0"; el._off = true; } continue; }
+      const y = "translateY(" + (top + (m.line - 1) * this.lh) + "px)";
+      if(!el){ el = document.createElement("div"); el.className = "hl " + k; this.hls.appendChild(el); this._hl[k] = el; el._off = true; }
+      el.style.height = this.lh + "px";
+      if(el._off){ el.style.transition = "none"; el.style.transform = y; void el.offsetWidth; el.style.transition = ""; el._off = false; }
+      else el.style.transform = y;
+      el.style.opacity = "1"; el.classList.toggle("ask", !!m.ask);
+    }
+  }
+  spot(nm){ if(this.spotName === nm) return; this.spotName = nm; const v = this.ta.value; this.pre.innerHTML = (this.o.lang === "html" ? hlHtml(v) : hl(v, nm)) + "\n"; }
+  loops(list){
+    if(!this.lpBox){ this.lpBox = document.createElement("div"); this.lpBox.className = "lps"; this.hls.appendChild(this.lpBox); }
+    const top = 12 - (this.o.ro ? this.pre.scrollTop : this.ta.scrollTop), h = Math.round(this.lh * 0.78);
+    this.lpBox.innerHTML = (list || []).map(l => '<div class="lp' + (l.exit ? " ex" : "") + '" style="top:' + (top + (l.line - 1) * this.lh + (this.lh - h) / 2) + "px;height:" + h + "px;line-height:" + h + "px;font-size:" + Math.round(this.o.fs * 0.72) + 'px">' + esc(l.label) + "</div>").join("");
+  }
+  markGut(){
+    const g = this.gut.children; for(const d of g) d.className = "";
+    for(const m of this.marks){ const d = g[m.line - 1]; if(d) d.className = m.kind === "err" ? "er" : m.ask ? "nx" : "on"; }
+  }
+  // keep the running line in view when the code box scrolls on its own
+  reveal(line){
+    const sc = this.ed.querySelector(".body"); if(!line || !sc || sc.scrollHeight <= sc.clientHeight + 2) return;
+    const y = 12 + (line - 1) * this.lh, top = sc.scrollTop, h = sc.clientHeight;
+    if(y < top + this.lh * 0.5 || y + this.lh * 2 > top + h) sc.scrollTo({ top: Math.max(0, y - h / 3), behavior: calm() ? "auto" : "smooth" });
   }
   status(t){ this.stEl.textContent = t || ""; }
+  dock(el){ if(!el) return; el.classList.add("docked"); this.ed.querySelector(".bar").appendChild(el); }
 }
 
 /* ---------------- step-by-step visualisation ---------------- */
@@ -1167,6 +1347,14 @@ function listDiff(a, b){
     if(d.length === 1) return "الخانة <code>" + k + "[" + d[0] + "]</code> صارت <code>" + esc(B[d[0]][0]) + "</code>."; }
   return "";
 }
+function dictDiff(a, b){
+  if(a[2] !== "dict" || b[2] !== "dict" || !a[3] || !b[3]) return "";
+  const A = {}; a[3].forEach(r => A[r[0]] = r[1]); const k = esc(b[0]);
+  const added = b[3].filter(r => !(r[0] in A)), changed = b[3].filter(r => r[0] in A && A[r[0]] !== r[1]);
+  if(b[3].length === a[3].length + 1 && added.length === 1 && !changed.length) return "انضاف درج جديد: <code>" + k + "[" + esc(added[0][0]) + "] = " + esc(added[0][1]) + "</code>. صار فيه " + b[4] + " مفاتيح.";
+  if(!added.length && changed.length === 1 && b[3].length === a[3].length) return "الدرج <code>" + k + "[" + esc(changed[0][0]) + "]</code> صار <code>" + esc(changed[0][1]) + "</code>.";
+  return "";
+}
 function varsOf(fr){ const o = {}; (fr.vars || []).forEach(v => o[v[0]] = v); return o; }
 function noteFor(a, b){
   const parts = [];
@@ -1178,8 +1366,9 @@ function noteFor(a, b){
   for(const k in vb){ if(!va[k]){ const t = vb[k][2];
       parts.push(t === "func" ? "عرّفنا دالة اسمها <code>" + esc(k) + "</code>. لسا ما اشتغلت."
         : t === "list" && vb[k][3] ? (vb[k][4] ? "قائمة جديدة: <code>" + esc(k) + "</code> فيها " + khana(vb[k][4]) + "، وأول خانة رقمها 0." : "قائمة فاضية جديدة: <code>" + esc(k) + " = []</code>.")
+        : t === "dict" && vb[k][3] ? (vb[k][4] ? "قاموس جديد: <code>" + esc(k) + "</code> فيه " + vb[k][4] + " مفاتيح (أدراج)." : "قاموس فاضي جديد: <code>" + esc(k) + " = {}</code>.")
         : "علبة جديدة: <code>" + esc(k + " = " + vb[k][1]) + "</code>."); }
-    else if(va[k][1] !== vb[k][1]) parts.push(listDiff(va[k], vb[k]) || "<code>" + esc(k) + "</code> صارت <code>" + esc(vb[k][1]) + "</code>."); }
+    else if(va[k][1] !== vb[k][1]) parts.push(listDiff(va[k], vb[k]) || dictDiff(va[k], vb[k]) || "<code>" + esc(k) + "</code> صارت <code>" + esc(vb[k][1]) + "</code>."); }
   if(b.out.length > a.out.length) parts.push("انطبع: <code>" + esc(b.out.slice(a.out.length).replace(/\n$/, "") || " ") + "</code>");
   if(!parts.length) parts.push("سطر " + b.line + ".");
   return parts.join(" ");
@@ -1193,7 +1382,7 @@ function tableBox(v, old, c, isNew){
   items.forEach((it, i) => { const ch = !isNew && old && (i >= oi.length || oi[i][0] !== it[0]);
     h += '<tr class="' + (ch ? "chg" : "") + '"><td class="ix">' + i + "</td>" + keys.map(k => "<td>" + esc(val(it, k)) + "</td>").join("") + "</tr>"; });
   h += "</tbody></table>";
-  return '<div class="box lst' + (isNew ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div style="overflow:auto">' + h + '</div><div class="t">قائمة قواميس (جدول) · ' + khana(n) + "</div></div>";
+  return '<div class="box lst' + (isNew ? " nw" : "") + '" data-nm="' + esc(v[0]) + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div style="overflow:auto">' + h + '</div><div class="t">قائمة قواميس (جدول) · ' + khana(n) + "</div></div>";
 }
 function listBox(v, old, c, isNew){
   const items = v[3], n = v[4], oi = old && old[3] ? old[3] : [];
@@ -1202,53 +1391,217 @@ function listBox(v, old, c, isNew){
     return '<div class="lc' + (ch ? " chg" : "") + '"><div class="lv">' + esc(it[0]) + '</div><div class="li">' + i + "</div></div>"; }).join("");
   if(!items.length) cells = '<div class="lc emp"><div class="lv">فاضية</div><div class="li">&nbsp;</div></div>';
   if(n > items.length) cells += '<div class="lc"><div class="lv">…</div><div class="li">+' + (n - items.length) + "</div></div>";
-  return '<div class="box lst' + (isNew ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div class="cells">' + cells + '</div><div class="t">قائمة · ' + (n ? khana(n) : "فاضية") + "</div></div>";
+  return '<div class="box lst' + (isNew ? " nw" : "") + '" data-nm="' + esc(v[0]) + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div class="cells">' + cells + '</div><div class="t">قائمة · ' + (n ? khana(n) : "فاضية") + "</div></div>";
 }
 function dictBox(v, old, c, isNew){
   const oi = {}; (old && old[3] ? old[3] : []).forEach(r => oi[r[0]] = r[1]);
-  const rows = v[3].map(r => { const ch = !isNew && old && oi[r[0]] !== r[1];
-    return '<div class="dr' + (ch ? " chg" : "") + '"><span>' + esc(r[0]) + '</span><span class="da">→</span><span>' + esc(r[1]) + "</span></div>"; }).join("") || '<div class="dr"><span class="da">فاضي</span></div>';
-  return '<div class="box lst' + (isNew ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div style="padding:6px 0">' + rows + '</div><div class="t">قاموس · ' + v[4] + " مفاتيح</div></div>";
+  const rows = v[3].map(r => { const ch = !isNew && old && oi[r[0]] !== r[1]; const was = ch && oi[r[0]] !== undefined ? '<span class="was">' + esc(oi[r[0]]) + "</span>" : "";
+    return '<div class="dr' + (ch ? " chg" : "") + '"><span>' + esc(r[0]) + '</span><span class="da">→</span><span>' + was + esc(r[1]) + "</span></div>"; }).join("") || '<div class="dr"><span class="da">فاضي</span></div>';
+  return '<div class="box lst' + (isNew ? " nw" : "") + '" data-nm="' + esc(v[0]) + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div style="padding:6px 0">' + rows + '</div><div class="t">قاموس · ' + v[4] + " مفاتيح</div></div>";
+}
+let VZ_ACTIVE = null;
+function lafat(n){ return n === 1 ? "لفّة وحدة" : n === 2 ? "لفّتين" : n >= 3 && n <= 10 ? n + " لفّات" : n + " لفّة"; }
+// for/while headers and where their body ends (by indentation)
+function loopLines(src){
+  const L = {}, ind = s => (s.match(/^\s*/)[0].replace(/\t/g, "    ")).length;
+  src.forEach((s, i) => {
+    if(!/^\s*(for|while)\b.*:\s*(#.*)?$/.test(s)) return;
+    const base = ind(s); let end = i + 1;
+    for(let j = i + 1; j < src.length; j++){ const t = src[j]; if(!t.trim() || /^\s*#/.test(t)) continue; if(ind(t) <= base) break; end = j + 1; }
+    if(end > i + 1) L[i + 1] = { end };
+  });
+  return L;
+}
+// per display step: which loops are running, which round, and how many rounds in total
+function loopInfo(D, src){
+  const LL = loopLines(src), act = D.map(() => []);
+  if(!Object.keys(LL).length) return act;
+  const st = [], runs = [];
+  const depOf = d => (d.frames || []).length - (d.call ? 1 : 0);
+  const inBody = (r, x) => x > r.L && x <= LL[r.L].end;
+  D.forEach((d, j) => {
+    const x = d.line; if(!x) return;
+    const dep = depOf(d);
+    for(let k = dep + 1; k < st.length; k++) st[k] = [];
+    const s = st[dep] || (st[dep] = []);
+    while(s.length && !(x === s[s.length - 1].L || inBody(s[s.length - 1], x))) s.pop();
+    if(LL[x] && !d.call && !d.ret && d.kind !== "err"){
+      let r = s[s.length - 1];
+      if(!r || r.L !== x){ r = { L: x, dep, hits: [], it: [], exit: -1, open: false }; s.push(r); runs.push(r); }
+      r.hits.push(j);
+    }
+    for(let k = 0; k <= dep; k++) (st[k] || []).forEach(r => act[j].push(r));
+  });
+  for(const r of runs){
+    for(const h of r.hits){
+      let k = h + 1; while(k < D.length && depOf(D[k]) > r.dep) k++;
+      if(k >= D.length || D[k].kind === "err"){ r.open = true; r.it.push(h); continue; }
+      if(D[k].line && D[k].line > r.L && D[k].line <= LL[r.L].end) r.it.push(h); else r.exit = h;
+    }
+    if(r.exit < 0) r.open = true;
+  }
+  return act.map((rs, j) => rs.map(r => {
+    const n = r.it.filter(h => h <= j).length, total = r.it.length;
+    if(r.exit === j) return { line: r.L, exit: true, label: total ? "خلص التكرار · " + lafat(total) : "ولا لفّة" };
+    return { line: r.L, label: "لفّة " + n + (r.open ? "" : " من " + total) };
+  }));
+}
+const VZ_SC = { int: 1, float: 1, str: 1, bool: 1, none: 1 };
+// what to ask before step b: a simple box that changes, or what gets printed
+function vzAsk(a, b){
+  if(!a || !b || b.kind === "err" || b.call || b.ret) return null;
+  const fa = a.frames || [], fb = b.frames || []; if(!fb.length || fa.length !== fb.length) return null;
+  const pa = fa[fa.length - 1], pb = fb[fb.length - 1]; if(pa.name !== pb.name) return null;
+  const va = varsOf(pa), vb = varsOf(pb);
+  for(const k in vb){ const v = vb[k]; if(VZ_SC[v[2]] && (!va[k] || va[k][1] !== v[1])) return { kind: "var", name: k, ans: v[1] }; }
+  const ao = a.out || "", bo = b.out || "";
+  if(bo.length > ao.length && bo.startsWith(ao)) return { kind: "out", ans: bo.slice(ao.length) };
+  return null;
+}
+function vzNorm(s){ s = String(s == null ? "" : s).trim().replace(/\s+/g, " "); if(/^(['"]).*\1$/.test(s)) s = s.slice(1, -1); return s; }
+function vzMatch(g, q){
+  const a = vzNorm(q.ans), b = vzNorm(g);
+  if(a === b) return true;
+  if(/^(True|False|None)$/.test(a) && a.toLowerCase() === b.toLowerCase()) return true;
+  const x = parseFloat(a), y = parseFloat(b); return a !== "" && !isNaN(x) && !isNaN(y) && /^-?[\d.]+$/.test(a) && /^-?[\d.]+$/.test(b) && x === y;
 }
 class Viz {
-  constructor(host, editor, opt){ this.host = host; this.ed = editor; this.o = opt || {}; this.D = []; this.k = 0; this.render(); }
-  load(res){ this.res = res; this.D = buildDisplay(res); this.k = this.o.jump ? this.D.length - 1 : 0; this.render(); }
-  go(k){ this.k = Math.max(0, Math.min(this.D.length - 1, k)); this.render(); }
-  render(){
-    const D = this.D, d = D[this.k];
-    if(!d){ this.host.innerHTML = '<div class="empty">اكبسوا «شغّل» عشان تشوفوا شو صار جوّا الكود.</div>'; this.ed && this.ed.mark([]); return; }
-    const marks = []; if(d.line) marks.push({ line: d.line, kind: d.kind === "err" ? "err" : "cur" });
-    this.ed && this.ed.mark(marks);
-    let h = '<div class="ctrls">' +
+  constructor(host, editor, opt){
+    this.host = host; this.ed = editor; this.o = opt || {}; this.D = []; this.k = 0; this.src = []; this.loops = [];
+    this.pm = !!LS.get("lab_pm", false); this.spd = LS.get("lab_spd", 1100); this.resetAsk(); VZ_ACTIVE = this; this.render();
+  }
+  resetAsk(){ this.ask = null; this.fb = null; this.asked = new Set(); this.askCount = {}; this.pmOk = 0; this.pmN = 0; }
+  load(res, src){
+    this.stop(); this.res = res; this.src = String(src != null ? src : this.ed ? this.ed.value : "").split("\n");
+    this.D = buildDisplay(res); this.loops = loopInfo(this.D, this.src); this.k = this.o.jump ? this.D.length - 1 : 0;
+    this.resetAsk(); this.shownD = null; VZ_ACTIVE = this; this.render();
+  }
+  go(k){ this.ask = null; this.k = Math.max(0, Math.min(this.D.length - 1, k)); VZ_ACTIVE = this; this.render(); }
+  next(auto){
+    const last = this.D.length - 1; if(this.k >= last){ this.stop(); return; }
+    if(this.ask) return this.answer();
+    const t = this.k + 1;
+    if(this.pm && !this.asked.has(t)){
+      const q = vzAsk(this.D[this.k], this.D[t]); const ln = this.D[t].line;
+      if(q && (this.askCount[ln] || 0) < 2){ this.stop(); this.ask = Object.assign({ t }, q); this.render(); return; }
+    }
+    this.fb = null; this.go(t); if(auto && this.k >= last) this.stop();
+  }
+  answer(){
+    const a = this.ask; if(!a) return; const inp = this.q(".vz-in"), g = inp ? inp.value : "";
+    this.asked.add(a.t); const ln = this.D[a.t].line; this.askCount[ln] = (this.askCount[ln] || 0) + 1;
+    if(g.trim()){ const ok = vzMatch(g, a); this.pmN++; if(ok) this.pmOk++; this.fb = { t: a.t, ok, g, ans: a.ans, kind: a.kind, name: a.name }; } else this.fb = null;
+    this.go(a.t);
+  }
+  play(){ if(this.timer){ this.stop(); return; } if(!this.D.length) return; if(this.k >= this.D.length - 1) this.go(0);
+    const tick = () => { if(!document.body.contains(this.host)){ this.stop(); return; } this.next(true); if(this.timer) this.timer = setTimeout(tick, this.spd); };
+    this.timer = setTimeout(tick, 250); this.paintPlay(); }
+  stop(){ if(this.timer){ clearTimeout(this.timer); this.timer = null; } this.paintPlay(); }
+  paintPlay(){ const b = this.q('[data-v="a"]'); if(b){ b.textContent = this.timer ? "⏸ وقّف" : "▶ تلقائي"; b.classList.toggle("on", !!this.timer); } }
+  q(x){ return this.host.querySelector(x); }
+  skel(){
+    if(this.q(".vz")) return;
+    const sp = [[1800, "بطيء"], [1100, "عادي"], [600, "سريع"]].map(([v, t]) => '<option value="' + v + '"' + (+this.spd === v ? " selected" : "") + ">" + t + "</option>").join("");
+    this.host.innerHTML = '<div class="vz"><div class="vz-head"><h3>' + (this.o.title || "شو صار؟") + '</h3><div class="ctrls">' +
       '<button class="btn sm ghost" data-v="0">من الأول</button>' +
       '<button class="btn sm ghost" data-v="p">رجوع</button>' +
       '<button class="btn sm tl" data-v="n">الخطوة الجاية</button>' +
-      '<button class="btn sm pri" data-v="e">لآخر الكود</button>' +
-      '<span class="pill">خطوة ' + (this.k + 1) + " من " + D.length + "</span></div>";
-    h += '<div class="note">' + (d.err ? explainErr(d.err) : d.note) + "</div>";
-    h += this.framesHtml(d, D[this.k - 1]);
+      '<button class="btn sm pri" data-v="e">للآخر</button>' +
+      '<span class="pill vz-step"></span></div>' +
+      '<div class="ctrls vz-tools"><button class="btn sm ghost" data-v="a">▶ تلقائي</button><select class="vz-spd" aria-label="السرعة">' + sp + "</select>" +
+      '<button class="btn sm ghost vz-pmb" data-v="m" aria-pressed="false">توقّعوا أول</button><span class="pill vz-score"></span></div></div>' +
+      '<div class="note vz-note" aria-live="polite"></div>' +
+      '<div class="vz-body"><div class="vz-mem"></div><div class="vz-out"><div class="vz-ol">الطباعة (Output)</div><div class="out"></div></div></div></div>';
+    this.host.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const v = b.dataset.v; VZ_ACTIVE = this;
+      if(v === "a") return this.play();
+      if(v === "m"){ this.pm = !this.pm; LS.set("lab_pm", this.pm); if(!this.pm) this.ask = null; this.render(); return; }
+      this.stop();
+      if(v === "n") return this.next(false);
+      this.fb = null; this.go(v === "0" ? 0 : v === "p" ? this.k - 1 : this.D.length - 1); });
+    this.q(".vz-spd").onchange = e => { this.spd = +e.target.value; LS.set("lab_spd", this.spd); };
+    const mem = this.q(".vz-mem");
+    mem.addEventListener("pointerover", e => { const b = e.target.closest("[data-nm]"); const nm = b ? b.dataset.nm : null; if(nm !== this.spotNm){ this.spotNm = nm; this.ed && this.ed.spot(nm); } });
+    mem.addEventListener("pointerleave", () => { this.spotNm = null; this.ed && this.ed.spot(null); });
+  }
+  wait(t){ this.stop(); this.skel(); const n = this.q(".vz-note"); n.className = "note vz-note"; n.innerHTML = '<span class="muted">' + t + "</span>"; }
+  render(){
+    this.skel();
+    const D = this.D, d = D[this.k], note = this.q(".vz-note"), mem = this.q(".vz-mem"), out = this.q(".out"), pane = this.q(".vz-out");
+    const last = D.length - 1, stepEl = this.q(".vz-step"), ask = this.ask;
+    this.host.querySelectorAll(".vz-head [data-v]").forEach(b => { const v = b.dataset.v; if(v === "a" || v === "m") return;
+      b.classList.toggle("off", !d || ((v === "0" || v === "p") ? this.k <= 0 : this.k >= last)); });
+    const pmb = this.q(".vz-pmb"); pmb.classList.toggle("on", this.pm); pmb.setAttribute("aria-pressed", this.pm ? "true" : "false");
+    const sc = this.q(".vz-score"); sc.textContent = this.pm && this.pmN ? "صح: " + this.pmOk + " من " + this.pmN : ""; sc.style.display = sc.textContent ? "" : "none";
+    stepEl.textContent = d ? "خطوة " + (this.k + 1) + " من " + D.length : ""; stepEl.style.display = d ? "" : "none";
+    const none = '<span dir="rtl" style="color:#7F9C99;font-family:Tajawal,sans-serif">فاضي</span>';
+    if(!d){
+      note.className = "note vz-note"; note.innerHTML = '<span class="empty">اكبسوا «شغّل» عشان تشوفوا شو صار جوّا الكود، خطوة خطوة.</span>';
+      mem.innerHTML = ""; out.innerHTML = none; if(this.ed){ this.ed.mark([]); this.ed.loops([]); } return;
+    }
+    const lp = this.loops[this.k] || [];
+    // code: the bar on the line that ran (or, dashed, on the line about to run when we ask)
+    const ln = ask ? D[ask.t].line : d.line;
+    const marks = []; if(ln) marks.push({ line: ln, kind: d.kind === "err" && !ask ? "err" : "cur", ask: !!ask });
+    if(this.ed){ this.ed.mark(marks); this.ed.loops(lp); this.ed.reveal(ln); }
+    const srcOf = l => l && this.src[l - 1] != null ? this.src[l - 1].trim() : "";
+    const chip = (l, t) => '<div class="vz-line"><span class="ln' + (ask ? " ask" : "") + '">' + t + "</span>" + (srcOf(l) ? '<code class="src">' + esc(srcOf(l)) + "</code>" : "") + "</div>";
+    if(ask){
+      note.className = "note vz-note qn";
+      note.innerHTML = chip(ln, "الجاي: سطر " + ln) + '<div class="vz-q"><b>توقّعوا:</b> ' + (ask.kind === "var" ? "شو رح تصير <code>" + esc(ask.name) + "</code>؟" : "شو رح ينطبع؟") +
+        '<input class="vz-in" dir="ltr" autocomplete="off" spellcheck="false" aria-label="توقّعكم"><button class="btn sm pri" data-q="go">ورجيني</button></div>';
+      const inp = this.q(".vz-in"); inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); this.answer(); } };
+      this.q('[data-q="go"]').onclick = () => this.answer();
+      if(!calm()){ note.classList.remove("anim"); void note.offsetWidth; note.classList.add("anim"); }
+      setTimeout(() => { try{ inp.focus({ preventScroll: true }); }catch(e){} }, 30);
+      return;
+    }
+    // the note: which line ran (same colour as the bar in the code) + what it did
+    const lpHere = lp.find(x => x.line === d.line);
+    let fb = "";
+    if(this.fb && this.fb.t === this.k){ const f = this.fb;
+      fb = f.ok ? '<div class="vz-fb ok">✓ توقّعكم صح!</div>' : '<div class="vz-fb no">توقّعتوا <code>' + esc(f.g) + "</code>، والصح <code>" + esc(String(f.ans).trim()) + "</code>. شوفوا ليش.</div>"; }
+    note.className = "note vz-note" + (d.err ? " err" : "");
+    note.innerHTML = fb + (d.line ? chip(d.line, "سطر " + d.line).replace("</div>", (lpHere ? '<span class="lpn' + (lpHere.exit ? " ex" : "") + '">' + esc(lpHere.label) + "</span>" : "") + "</div>") : "") +
+      '<div class="vz-say">' + (d.err ? explainErr(d.err) : d.note) + "</div>";
+    if(!calm()){ note.classList.remove("anim"); void note.offsetWidth; note.classList.add("anim"); }
+    if(this.shownD === D && this.shownK === this.k) return;
+    this.shownD = D; this.shownK = this.k;
+    // memory: keep the scroll, then bring what changed into view
+    const st = mem.scrollTop; mem.innerHTML = this.framesHtml(d, D[this.k - 1]); mem.scrollTop = st;
+    const hit = mem.querySelector(".nw, .chg, .ret"); scrollInto(mem, hit && (hit.closest(".box") || hit));
+    // output: the new part lights up
     const prevOut = this.k > 0 ? (D[this.k - 1].out || "") : "";
-    const out = d.out || "";
-    const newPart = out.startsWith(prevOut) ? out.slice(prevOut.length) : "";
-    h += '<div class="small muted" style="margin-top:12px;font-weight:700">الطباعة (Output)</div><div class="out">' + (out ? esc(out.slice(0, out.length - newPart.length)) + (newPart ? '<span class="new">' + esc(newPart) + "</span>" : "") : '<span dir="rtl" style="color:#7F9C99;font-family:Tajawal,sans-serif">فاضي</span>') + "</div>";
-    this.host.innerHTML = h;
-    this.host.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { const v = b.dataset.v; this.go(v === "0" ? 0 : v === "p" ? this.k - 1 : v === "n" ? this.k + 1 : D.length - 1); });
+    const o = d.out || "";
+    const newPart = o.startsWith(prevOut) ? o.slice(prevOut.length) : "";
+    out.innerHTML = o ? esc(o.slice(0, o.length - newPart.length)) + (newPart ? '<span class="new">' + esc(newPart) + "</span>" : "") : none;
+    if(newPart && pane && pane.scrollHeight > pane.clientHeight + 2) pane.scrollTop = pane.scrollHeight;
   }
   framesHtml(d, p){
     const fr = d.frames || []; if(!fr.length) return "";
-    const box = (v, old) => { const c = TYPE_C[v[2]] || "#4A5C5A"; const ch = old && old[1] !== v[1] || (p && !old);
-      if(v[2] === "list" && v[3]) return listBox(v, old, c, p && !old);
-      if(v[2] === "dict" && v[3]) return dictBox(v, old, c, p && !old);
-      return '<div class="box' + (ch ? " chg" : "") + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div class="v">' + esc(v[2] === "func" ? "def" : v[1]) + '</div><div class="t">' + TYPE_T[v[2]] + "</div></div>"; };
+    const box = (v, old) => { const c = TYPE_C[v[2]] || "#4A5C5A"; const nw = !!(p && !old), ch = !!(old && old[1] !== v[1]);
+      if(v[2] === "list" && v[3]) return listBox(v, old, c, nw);
+      if(v[2] === "dict" && v[3]) return dictBox(v, old, c, nw);
+      const was = ch && v[2] !== "func" && String(old[1]).length <= 24 ? '<span class="was">' + esc(old[1]) + "</span>" : "";
+      return '<div class="box' + (nw ? " chg nw" : ch ? " chg" : "") + '" data-nm="' + esc(v[0]) + '" style="--c:' + c + '"><div class="n">' + esc(v[0]) + '</div><div class="v">' + was + esc(v[2] === "func" ? "def" : v[1]) + '</div><div class="t">' + TYPE_T[v[2]] + "</div></div>"; };
     const pf = p ? p.frames || [] : [];
     const one = (f, i) => { const old = pf[i] && pf[i].name === f.name ? varsOf(pf[i]) : {};
       const inner = f.vars.length ? '<div class="boxes">' + f.vars.map(v => box(v, old[v[0]])).join("") + "</div>" : '<div class="empty">لسا ما في علب.</div>';
       if(i === 0) return '<div class="glob"><span class="lab">البرنامج</span>' + inner;
       const ret = d.ret && i === fr.length - 1 ? '<span class="ret">رجّعت: <span class="ltr mono">' + esc(d.ret.v) + "</span></span>" : "";
-      return '<div class="room"><span class="lab">غرفة <bdi class="mono">' + esc(f.name) + "()</bdi></span>" + ret + inner; };
+      return '<div class="room' + (p && (p.frames || []).length < fr.length && i === fr.length - 1 ? " nw" : "") + '" data-nm="' + esc(f.name) + '"><span class="lab">غرفة <bdi class="mono">' + esc(f.name) + "()</bdi></span>" + ret + inner; };
     let h = ""; fr.forEach((f, i) => h += one(f, i)); fr.forEach(() => h += "</div>"); return h;
   }
 }
+
+// keys and presentation clickers: PageDown / → / ↓ next, PageUp / ← / ↑ back, Home / End
+document.addEventListener("keydown", e => {
+  const v = VZ_ACTIVE; if(!v || !v.D.length || !document.body.contains(v.host) || e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target, k = e.key, page = k === "PageDown" || k === "PageUp";
+  if(t && t.closest && (t.closest("input, select, .ws-split, [contenteditable]") || (!page && t.closest("textarea")))) return;
+  const a = { PageDown: "n", ArrowRight: "n", ArrowDown: "n", PageUp: "p", ArrowLeft: "p", ArrowUp: "p", Home: "0", End: "e" }[k]; if(!a) return;
+  e.preventDefault(); v.stop();
+  if(a === "n") v.next(false); else { v.fb = null; v.go(a === "0" ? 0 : a === "p" ? v.k - 1 : v.D.length - 1); }
+});
 
 /* ---------------- shared state ---------------- */
 let roster = null, control = null, teams = null, me = null, myDoc = null, msg = null;
@@ -1394,19 +1747,20 @@ class TaskUI {
     const ts = taskState(myDoc, t.id);
     const L = LVL[t.lvl]; const team = teamOf(me.id);
     let h = topBar((team != null && t.sec === "race" ? '<span class="pill" style="background:' + TEAM_COLORS[team % 10] + ';color:#fff">فريق ' + (team + 1) + "</span>" : "") + '<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
-    h += '<div class="wrap"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button>' +
-      '<h1 style="font-size:24px;color:var(--dark)">' + esc(t.title) + '</h1><span class="tag" style="color:' + L.c + ";background:" + L.bg + '">' + L.t + '</span><span class="pill">' + KIND[t.kind] + "</span>" + (t.pts ? '<span class="pill">' + ptsW(t.pts) + "</span>" : "") + '<span id="stat"></span></div>';
-    h += '<div class="task-grid">';
-    h += '<section class="card panel"><h3>المهمة</h3><div class="prompt">' + fmtT(t.prompt) + '</div><div id="answer"></div><div id="result"></div><div id="hints" style="margin-top:14px"></div><div id="mmsg"></div></section>';
-    h += '<section><div id="ed"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="acts"></div></section>';
-    h += '<section class="card viz"><h3>شو صار؟</h3><div id="viz"></div></section>';
+    h += '<div class="wrap wsw"><div class="ws-head"><button class="btn sm ghost" id="back">← رجوع</button>' +
+      '<h1>' + esc(t.title) + '</h1><span class="tag" style="color:' + L.c + ";background:" + L.bg + '">' + L.t + '</span><span class="pill">' + KIND[t.kind] + "</span>" + (t.pts ? '<span class="pill">' + ptsW(t.pts) + "</span>" : "") + '<span id="stat"></span></div>';
+    h += '<div class="ws">';
+    h += '<section class="card panel ws-task"><h3>المهمة</h3><div class="prompt">' + fmtT(t.prompt) + '</div><div id="answer"></div><div id="result"></div><div id="hints" style="margin-top:14px"></div><div id="mmsg"></div></section>';
+    h += '<div class="ws-main"><section class="ws-code"><div id="ed"></div><div class="ws-acts" id="acts"></div></section>' + SPLIT;
+    h += '<section class="card viz ws-viz"><div id="viz"></div></section></div>';
     h += "</div></div>";
-    app.innerHTML = h; setNet();
+    app.innerHTML = h; setNet(); bindSplit(app);
     $("#back").onclick = () => { saveMine(true); curTask = null; taskUI = null; renderStudent(); };
     const ro = ["predict", "choice"].includes(t.kind);
     if(t.kind === "parsons"){ this.order = (ts && ts.order) || t.start.slice(); $("#ed").innerHTML = '<div class="parsons" id="pars"></div>'; this.drawParsons(); this.ed = null; }
     else { this.ed = new Editor($("#ed"), { code: (ts && ts.code != null && !ro) ? ts.code : t.code, ro, name: "main.py", onChange: v => { const s = tsOf(t.id); s.code = v; if(s.s !== "done") s.s = s.fails >= 3 ? "stuck" : "work"; saveMine(); } }); }
     this.viz = new Viz($("#viz"), this.ed, {});
+    if(this.ed) this.ed.dock($("#acts"));
     this.drawAnswer(); this.drawActs(); this.drawHints(); this.showMsg(); this.update();
     if(!ts){ tsOf(t.id); saveMine(true); }
   }
@@ -1452,10 +1806,10 @@ class TaskUI {
     try{ await Py.load(); return true; }catch(e){ $("#result").innerHTML = '<div class="res no">بايثون ما اشتغل. اعملوا تحديث للصفحة، أو احكوا مع المرشد.</div>'; return false; } }
   async run(){
     const t = this.t; if(!(await this.ready())) return;
-    const ts = tsOf(t.id); if(ts.s === "done" && ["predict", "choice"].includes(t.kind)){ const r0 = await Py.trace(this.code()); this.viz.load(r0); return; }
+    const ts = tsOf(t.id); if(ts.s === "done" && ["predict", "choice"].includes(t.kind)){ const r0 = await Py.trace(this.code()); this.viz.load(r0, this.code()); return; }
     if(t.kind === "predict" && !flat(ts.ans)){ $("#result").innerHTML = '<div class="res no">اكتبوا توقّعكم أول.</div>'; return; }
     if(t.kind === "choice" && ts.pick == null){ $("#result").innerHTML = '<div class="res no">اختاروا جواب أول.</div>'; return; }
-    const res = await Py.trace(this.code()); this.viz.load(res);
+    const res = await Py.trace(this.code()); this.viz.load(res, this.code());
     if(t.tests){ ts.runs = (ts.runs || 0) + 1; saveMine(); $("#result").innerHTML = res.err ? '<div class="errbox">' + explainErr(res.err) + "</div>" : '<div class="res info">اشتغل. لما تكونوا جاهزين اكبسوا «افحصوا».</div>'; return; }
     let ok;
     if(t.kind === "predict") ok = flat(ts.ans) === flat(res.out);
@@ -1637,11 +1991,12 @@ function renderExplain(){
   const XM = explainM || CUR;
   const groups = XM.explain.concat([{ g: "مهمات الطلاب", items: XM.tasks.map(t => ({ t: t.id + " · " + t.title, c: t.kind === "parsons" ? t.lines.join("\n") : t.code, tid: t.id, web: t.kind === "web" ? { files: t.files, start: t.start, sel: t.edit[0] } : null })) }]);
   if(!explainSel){ explainSel = q ? groups[groups.length - 1].items.find(i => i.tid === q) || groups[0].items[0] : groups[0].items[0]; }
-  let h = topBar() + '<div class="wrap xp" style="max-width:1700px"><div style="display:grid;grid-template-columns:240px minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start">';
-  h += '<nav class="card xlist" aria-label="الأمثلة"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '" style="width:auto;display:inline-flex">' + esc(MEETINGS[k].label ? "عطلة" : "لقاء " + k) + "</button>").join("") + "</div>" + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
-  if(explainSel.web){
-    h = h.replace('grid-template-columns:240px minmax(0,1.2fr) minmax(0,1fr)', 'grid-template-columns:240px minmax(0,1fr)');
-    h += '<div><div id="xwl"></div><div class="small muted" style="margin-top:8px">بتقدر تعدّل الملفات هون قدام الصف. التغيير ما بينحفظ.</div></div></div></div>';
+  const web = !!explainSel.web;
+  let h = topBar() + (web ? '<div class="wrap xp wsw wsw-web" style="max-width:1760px"><div class="ws ws-x">'
+    : '<div class="wrap xp wsw" style="max-width:1700px"><div class="ws ws-x">');
+  h += '<nav class="card xlist ws-task" aria-label="الأمثلة"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">' + meetingKeys().map(k => '<button class="btn sm ' + (k === XM.n ? "dk" : "ghost") + '" data-xm="' + k + '" style="width:auto;display:inline-flex">' + esc(MEETINGS[k].label ? "عطلة" : "لقاء " + k) + "</button>").join("") + "</div>" + groups.map((g, gi) => '<div class="g">' + esc(g.g) + "</div>" + g.items.map((it, ii) => '<button data-x="' + gi + "-" + ii + '" class="' + (it === explainSel ? "on" : "") + '"><bdi>' + esc(it.t) + "</bdi></button>").join("")).join("") + "</nav>";
+  if(web){
+    h += '<div class="ws-main"><div id="xwl"></div><div class="small muted ws-tip">بتقدر تعدّل الملفات هون قدام الصف. التغيير ما بينحفظ.</div></div></div></div>';
     app.innerHTML = h; setNet();
     const files = Object.assign({}, explainSel.web.files); const order = Object.keys(files);
     new WebLab($("#xwl"), { big: true, files: () => files, order: () => order, start: explainSel.web.start || "/", selected: explainSel.web.sel || order[order.length - 1],
@@ -1650,14 +2005,14 @@ function renderExplain(){
     app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); explainSel = groups[g].items[i]; renderExplain(); });
     return;
   }
-  h += '<section><div id="xed"></div><div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="btn pri" id="xrun" style="font-size:20px">شغّل</button><button class="btn ghost" id="xreset">رجّع الكود</button></div><div class="small muted" style="margin-top:8px">بتقدر تعدّل الكود هون قدام الصف.</div></section>';
-  h += '<section class="card viz"><h3 style="font-size:24px">شو صار؟</h3><div id="xviz"></div></section></div></div>';
-  app.innerHTML = h; setNet();
-  const ed = new Editor($("#xed"), { code: explainSel.c, name: "main.py", fs: 26 });
-  const viz = new Viz($("#xviz"), ed, {});
+  h += '<div class="ws-main"><section class="ws-code"><div id="xed"></div><div class="ws-acts"><button class="btn pri" id="xrun" style="font-size:20px">شغّل</button><button class="btn ghost" id="xreset">رجّع الكود</button><span class="small muted">بتقدر تعدّل الكود هون قدام الصف.</span></div></section>' + SPLIT;
+  h += '<section class="card viz ws-viz"><div id="xviz"></div></section></div></div></div>';
+  app.innerHTML = h; setNet(); bindSplit(app);
+  const ed = new Editor($("#xed"), { code: explainSel.c, name: "main.py", fs: innerHeight < 820 ? 20 : 26 });
+  const viz = new Viz($("#xviz"), ed, {}); ed.dock(document.querySelector(".ws-code .ws-acts"));
   app.querySelectorAll("[data-xm]").forEach(b => b.onclick = () => { explainM = MEETINGS[parseInt(b.dataset.xm)]; explainSel = null; renderExplain(); });
   app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { const [g, i] = b.dataset.x.split("-").map(Number); explainSel = groups[g].items[i]; renderExplain(); });
-  $("#xrun").onclick = async () => { $("#xviz").innerHTML = '<div class="empty">بنجهّز بايثون…</div>'; try{ const r = await Py.trace(ed.value); viz.load(r); }catch(e){ $("#xviz").innerHTML = '<div class="res no">بايثون ما اشتغل. اعمل تحديث للصفحة.</div>'; } };
+  $("#xrun").onclick = async () => { viz.wait("بنجهّز بايثون…"); try{ const code = ed.value; const r = await Py.trace(code); viz.load(r, code); }catch(e){ viz.wait("بايثون ما اشتغل. اعمل تحديث للصفحة."); } };
   $("#xreset").onclick = () => { ed.value = explainSel.c; viz.D = []; viz.render(); };
 }
 
@@ -1726,8 +2081,8 @@ class WebLab {
       '<section class="card wl-back"><div class="wl-h"><b>الخادم</b><span class="muted small">بايثون · Backend</span></div>' +
       '<div class="wl-tabs"></div><div class="wl-own small muted"></div><div class="wl-ed"></div>' +
       '<div class="wl-acts"><button class="btn pri" data-w="run">شغّل الموقع</button>' + o.extra + '</div>' +
-      '<div class="wl-hit"></div><div class="wl-err"></div>' +
-      '<div class="small muted" style="margin-top:10px;font-weight:700">سجل الخادم (print)</div><div class="out wl-log"><span dir="rtl" style="color:#7F9C99;font-family:Tajawal,sans-serif">فاضي</span></div></section></div>';
+      '<div class="wl-res"><div class="wl-hit"></div><div class="wl-err"></div>' +
+      '<div class="small muted" style="margin-top:10px;font-weight:700">سجل الخادم (print)</div><div class="out wl-log"><span dir="rtl" style="color:#7F9C99;font-family:Tajawal,sans-serif">فاضي</span></div></div></section></div>';
     const q = s => this.host.querySelector(s);
     this.frame = q(".wl-frame"); this.url = q(".wl-url"); this.reqs = q(".wl-reqs");
     q('[data-w="go"]').onclick = () => this.go(this.url.value || "/", true);
@@ -1737,16 +2092,22 @@ class WebLab {
     this.tabs(); this.openFile(this.sel);
   }
   tabs(){
-    const el = this.host.querySelector(".wl-tabs"); const names = this.o.order();
-    el.innerHTML = names.map(n => { const m = this.o.meta(n);
-      return '<button class="wl-tab' + (n === this.sel ? " on" : "") + (m.canEdit ? " mine" : "") + '" data-f="' + esc(n) + '"><span class="ltr">' + esc(n) + "</span>" + (m.badge ? ' <bdi class="small">' + esc(m.badge) + "</bdi>" : "") + "</button>"; }).join("");
+    // many files (team site): my files, the open file and frontend.html stay as tabs; the rest go in a list
+    const el = this.host.querySelector(".wl-tabs"); const names = this.o.order(), many = names.length > 6;
+    const keep = n => !many || n === this.sel || n === "frontend.html" || this.o.meta(n).canEdit;
+    const tab = n => { const m = this.o.meta(n);
+      return '<button class="wl-tab' + (n === this.sel ? " on" : "") + (m.canEdit ? " mine" : "") + '" data-f="' + esc(n) + '"><span class="ltr">' + esc(n) + "</span>" + (m.badge ? ' <bdi class="small">' + esc(m.badge) + "</bdi>" : "") + "</button>"; };
+    const rest = names.filter(n => !keep(n));
+    el.innerHTML = names.filter(keep).map(tab).join("") + (rest.length ? '<select class="wl-more" aria-label="ملفات الفريق"><option value="">ملفات الفريق (' + rest.length + ")</option>" +
+      rest.map(n => { const m = this.o.meta(n); return '<option value="' + esc(n) + '">' + esc(n) + (m.badge ? " · " + esc(m.badge) : "") + "</option>"; }).join("") + "</select>" : "");
     el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => this.openFile(b.dataset.f));
+    const sel = el.querySelector(".wl-more"); if(sel) sel.onchange = () => { if(sel.value) this.openFile(sel.value); };
   }
   openFile(n){
     if(!(n in this.o.files())) n = this.o.order()[0];
     this.sel = n; this.tabs(); const m = this.o.meta(n);
     this.host.querySelector(".wl-own").innerHTML = m.note || "";
-    this.ed = new Editor(this.host.querySelector(".wl-ed"), { code: this.o.files()[n] || "", ro: !m.canEdit, name: n, fs: this.o.big ? 22 : 15, lang: /\.html$/.test(n) ? "html" : "py",
+    this.ed = new Editor(this.host.querySelector(".wl-ed"), { code: this.o.files()[n] || "", ro: !m.canEdit, name: n, fs: this.o.big ? (innerHeight < 820 ? 17 : 22) : 15, lang: /\.html$/.test(n) ? "html" : "py",
       onChange: v => { this.o.onEdit && this.o.onEdit(n, v); } });
   }
   sync(){ // teammates changed files: refresh tabs, and the open file if I can't edit it
@@ -1776,7 +2137,7 @@ class WebLab {
       const args = Object.entries(r.args || {}).map(([k, v]) => k + "=" + v).join(", ");
       hit.innerHTML = '<div class="res info">اشتغلت: <code>' + esc(r.route.fn + "(" + args + ")") + '</code> بملف <button class="lnk ltr" data-of="' + esc(r.route.file) + '">' + esc(r.route.file) + "</button> سطر " + r.route.line + "</div>";
       hit.querySelector("[data-of]").onclick = ev => this.openFile(ev.target.dataset.of);
-      const tab = this.host.querySelector('.wl-tab[data-f="' + CSS.escape(r.route.file) + '"]'); if(tab){ tab.classList.remove("flash"); void tab.offsetWidth; tab.classList.add("flash"); }
+      const tab = this.host.querySelector('.wl-tab[data-f="' + CSS.escape(r.route.file) + '"]') || this.host.querySelector(".wl-more"); if(tab){ tab.classList.remove("flash"); void tab.offsetWidth; tab.classList.add("flash"); }
     } else hit.innerHTML = "";
     const warn = (r.warn || []).map(w => '<div class="res info">' + esc(w) + "</div>").join("");
     er.innerHTML = (r.err ? '<div class="errbox">' + explainWebErr(r.err, r.routes) + "</div>" : "") + warn;
@@ -1838,8 +2199,9 @@ class WebTaskUI {
     this.t = t; const app = $("#app"); ensureMyDoc(); const ts = taskState(myDoc, t.id) || {}; const L = LVL[t.lvl];
     this.files = Object.assign({}, t.files, ts.files || {});
     let h = topBar('<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
-    h += '<div class="wrap" style="max-width:1700px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button><h1 style="font-size:24px;color:var(--dark)">' + esc(t.title) + '</h1><span class="tag" style="color:' + L.c + ";background:" + L.bg + '">' + L.t + '</span><span class="pill">' + KIND[t.kind] + '</span><span id="stat"></span></div>';
-    h += '<section class="card" style="margin-bottom:14px"><div class="prompt">' + fmtT(t.prompt) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="chk">افحصوا</button><button class="btn ghost" id="rst">من الأول</button></div><div id="result"></div><div id="hints" style="margin-top:10px"></div><div id="mmsg"></div></section><div id="wl"></div></div>';
+    h += '<div class="wrap wsw wsw-web" style="max-width:1760px"><div class="ws-head"><button class="btn sm ghost" id="back">← رجوع</button><h1>' + esc(t.title) + '</h1><span class="tag" style="color:' + L.c + ";background:" + L.bg + '">' + L.t + '</span><span class="pill">' + KIND[t.kind] + '</span><span id="stat"></span></div>';
+    h += '<div class="ws ws-w"><section class="card panel ws-task"><h3>المهمة</h3><div class="prompt">' + fmtT(t.prompt) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn pri" id="chk">افحصوا</button><button class="btn ghost" id="rst">من الأول</button></div><div id="result"></div><div id="hints" style="margin-top:10px"></div><div id="mmsg"></div></section>' +
+      '<div class="ws-main"><div id="wl"></div></div></div></div>';
     app.innerHTML = h; setNet();
     $("#back").onclick = () => { saveMine(true); curTask = null; taskUI = null; WL_ACTIVE = null; renderStudent(); };
     $("#chk").onclick = () => this.check();
@@ -1880,12 +2242,12 @@ class MyDataUI {
     this.sec = sec; const app = $("#app"); const d = projDoc(me.id) || {};
     this.doc = Object.assign({ topic: "", code: "", ok: {} }, JSON.parse(JSON.stringify(d)));
     let h = topBar('<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
-    h += '<div class="wrap"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button><h1 style="font-size:24px;color:var(--dark)">' + esc(sec.title) + '</h1><span id="stat"></span></div>';
-    h += '<section class="card" style="margin-bottom:14px"><h3 style="font-size:18px">1. الموضوع</h3><p class="muted small" style="margin:4px 0 10px">بلقاء 10 اللي إلهم نفس الموضوع بيصيروا فريق، وبيبنوا موقع من بياناتهم.</p><div class="topics" id="topics"></div></section>';
-    h += '<div class="task-grid"><section class="card panel"><h3>المطلوب</h3><div class="prompt">' + fmtT(sec.prompt || "") + '</div><div id="result"></div></section>' +
-      '<section><div id="ed"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn tl" id="run">شغّلوا</button><button class="btn pri" id="chk">افحصوا</button></div></section>' +
-      '<section class="card viz"><h3>شو صار؟</h3><div id="viz"></div></section></div></div>';
-    app.innerHTML = h; setNet();
+    h += '<div class="wrap wsw"><div class="ws-head"><button class="btn sm ghost" id="back">← رجوع</button><h1>' + esc(sec.title) + '</h1><span id="stat"></span></div>';
+    h += '<div class="ws"><section class="card panel ws-task"><h3>1. الموضوع</h3><p class="muted small" style="margin:4px 0 10px">بلقاء 10 اللي إلهم نفس الموضوع بيصيروا فريق، وبيبنوا موقع من بياناتهم.</p><div class="topics" id="topics"></div>' +
+      '<h3 style="margin-top:18px">2. المطلوب</h3><div class="prompt">' + fmtT(sec.prompt || "") + '</div><div id="result"></div></section>' +
+      '<div class="ws-main"><section class="ws-code"><div id="ed"></div><div class="ws-acts"><button class="btn tl" id="run">شغّلوا</button><button class="btn pri" id="chk">افحصوا</button></div></section>' + SPLIT +
+      '<section class="card viz ws-viz"><div id="viz"></div></section></div></div></div>';
+    app.innerHTML = h; setNet(); bindSplit(app);
     $("#back").onclick = () => { this.save(true); curTask = null; taskUI = null; renderStudent(); };
     this.drawTopics(); this.mountEd();
     $("#run").onclick = () => this.run(); $("#chk").onclick = () => this.check(); this.update();
@@ -1901,7 +2263,7 @@ class MyDataUI {
   mountEd(){
     if(!this.doc.code && this.doc.topic) this.doc.code = myStarter(this.doc.topic);
     this.ed = new Editor($("#ed"), { code: this.doc.code || "# اختاروا موضوع فوق أول.\n", name: "my_data.py", onChange: v => { this.doc.code = v; this.save(); } });
-    this.viz = new Viz($("#viz"), this.ed, { jump: true });
+    this.viz = new Viz($("#viz"), this.ed, { jump: true }); this.ed.dock(document.querySelector(".ws-code .ws-acts"));
   }
   save(now){ clearTimeout(this.t0); const f = () => { this.doc.at = Date.now(); this.doc.name = me.name; Store.set(ROOT + "proj/" + me.id, this.doc); }; if(now) f(); else this.t0 = setTimeout(f, 4000); }
   async ready(){ if(Py.ready) return true; $("#result").innerHTML = '<div class="res info">بنجهّز بايثون… لحظة.</div>'; try{ await Py.load(); return true; }catch(e){ $("#result").innerHTML = '<div class="res no">بايثون ما اشتغل. اعملوا تحديث للصفحة.</div>'; return false; } }
@@ -1958,17 +2320,18 @@ class TeamUI {
     const app = $("#app"); const team = this.team(); this.tid = team && team.id;
     const view = !!this.opt.view;
     let h = view ? topBar('<span class="pill">عرض</span>') : topBar('<span class="pill"><bdi>' + esc(me.name) + "</bdi></span>");
-    h += '<div class="wrap" style="max-width:1760px">';
-    if(!view) h += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap"><button class="btn sm ghost" id="back">← رجوع</button><h1 style="font-size:24px;color:var(--dark)">' + esc(this.sec.title) + "</h1></div>";
+    h += '<div class="wrap wsw wsw-web" style="max-width:1760px">';
+    if(!view) h += '<div class="ws-head"><button class="btn sm ghost" id="back">← رجوع</button><h1>' + esc(this.sec.title) + "</h1></div>";
     if(!team){ h += '<div class="lock">لسا مش بفريق. المرشد بيكوّن الفرق حسب موضوع «بياناتي».</div></div>'; app.innerHTML = h; setNet(); if($("#back")) $("#back").onclick = () => { curTask = null; taskUI = null; renderStudent(); }; return; }
     this.ensureStarters(team);
     const part = view ? null : partOf(team, me.id, this.sec);
-    h += '<section class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="font-size:' + (view ? 34 : 22) + 'px">' + esc(team.name || "فريق") + ' <span class="muted small">· ' + esc((TOPICS.find(x => x.id === team.topic) || {}).t || "") + "</span></h2>" +
+    const head = '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 style="font-size:' + (view ? 34 : 22) + 'px">' + esc(team.name || "فريق") + ' <span class="muted small">· ' + esc((TOPICS.find(x => x.id === team.topic) || {}).t || "") + "</span></h2>" +
       '<div class="members">' + team.members.map(id => { const p = partOf(team, id, this.sec); return '<span class="pill"><bdi>' + esc(nameOf(id)) + "</bdi>" + (p ? " · " + esc(PARTS[p].t) : "") + "</span>"; }).join("") + "</div></div>";
+    h += view ? '<section class="card ws-teamhead">' + head : '<div class="ws ws-w"><section class="card panel ws-task">' + head;
     if(part){ const P = PARTS[part];
       h += '<div class="part"><div><b>جزئك: ' + esc(P.t) + '</b> <code>' + esc(P.path) + '</code> · الملفات: ' + P.files.map(f => '<code>' + esc(f) + "</code>").join(" و") + '</div><ol class="steps">' + P.steps.map(s => "<li>" + fmtT(s) + "</li>").join("") + '</ol><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri sm" id="pchk">افحصوا جزئي</button>' + (this.sec.frontend ? '<button class="btn tl sm" id="apiP">انسخ وصف الـ API للتشات بوت</button><button class="btn ghost sm" id="ex3">اشرح 3 أسطر</button>' : "") + '</div><div id="pres"></div></div>'; }
     else if(!view) h += '<div class="res info">لسا ما إلك جزء. احكوا مع المرشد.</div>';
-    h += '</section><div id="wl"></div><div id="modal"></div></div>';
+    h += view ? '</section><div class="ws-main"><div id="wl"></div></div><div id="modal"></div></div>' : '</section><div class="ws-main"><div id="wl"></div></div></div><div id="modal"></div></div>';
     app.innerHTML = h; setNet();
     if($("#back")) $("#back").onclick = () => { this.flush(); curTask = null; taskUI = null; WL_ACTIVE = null; renderStudent(); };
     if($("#pchk")) $("#pchk").onclick = () => this.check(part);
